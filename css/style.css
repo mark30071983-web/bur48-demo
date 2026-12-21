@@ -1,39 +1,33 @@
 /* ==========================================================================
-   Буровые технологии (bur48.ru) — Mobile-First Индустриальная дизайн-система
-   Фоны: #121519 / #1B2026 и #FFFFFF / #F4F6F8
-   Акценты: #F2B705 (CTA, чёрный текст), #1E6FA8 (вода/слои грунта)
+   Буровые технологии (bur48.ru) — Концепция «ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ»
+   Полевой инженерный планшет · Токены стилей · Mobile-first
    ========================================================================== */
 
 :root {
-  --bg-dark: #121519;
-  --bg-dark-alt: #1B2026;
-  --bg-dark-surface: #222831;
-  --border-dark: #2E3642;
+  /* Утверждённая геологическая палитра */
+  --bg-paper: #F2EFE8;
+  --bg-layer: #EAE5DA;
+  --ink: #1C2321;
+  --ink-muted: #525B58;
+  --water: #0B6E75;
+  --water-deep: #084F55;
+  --clay: #B56E45;
+  --sand: #D8C3A0;
+  --line: #C9C1B2;
+  --line-strong: #9A9284;
 
-  --bg-white: #FFFFFF;
-  --bg-light: #F4F6F8;
-  --border-light: #DCE2E9;
+  --error: #9E3424;
+  --success: #084F55;
 
-  --text-dark: #14181F;
-  --text-muted: #525E6D;
-  --text-light: #F5F7FA;
-  --text-light-muted: #AEB7C2;
+  /* Типографика */
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --accent-yellow: #F2B705;
-  --accent-yellow-hover: #DDA600;
-  --accent-blue: #1E6FA8;
-  --accent-blue-soft: #E8F2F9;
-
-  --error-color: #C9302C;
-  --success-color: #1B7A46;
-
-  --font-main: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --container-max: 1200px;
-  --header-height: 68px;
-  --transition: 0.18s ease;
+  /* Геометрия и сетка */
+  --radius: 2px;
+  --container-max: 1280px;
+  --header-h: 92px;
+  --ease: 0.22s ease;
 }
 
 *,
@@ -44,26 +38,28 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 16px);
+  scroll-padding-top: calc(var(--header-h) + 12px);
 }
 
 body {
   margin: 0;
-  font-family: var(--font-main);
+  font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
-  color: var(--text-dark);
-  background-color: var(--bg-white);
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg-paper);
+  /* Тонкая инженерная миллиметровка на фоне всего планшета */
+  background-image:
+    linear-gradient(to right, rgba(201, 193, 178, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 193, 178, 0.32) 1px, transparent 1px),
+    linear-gradient(to right, rgba(201, 193, 178, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 193, 178, 0.14) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
   -webkit-font-smoothing: antialiased;
 }
 
-body.has-estimate-bar {
-  padding-bottom: 84px;
-}
-
-img,
-video,
-svg {
+svg,
+img {
   display: block;
   max-width: 100%;
 }
@@ -82,11 +78,12 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-yellow);
+  outline: 2px solid var(--water);
   outline-offset: 2px;
 }
 
-.num {
+.mono {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -94,11 +91,12 @@ textarea {
   position: absolute;
   left: -9999px;
   top: 0;
-  z-index: 1000;
-  padding: 12px 16px;
-  background: var(--accent-yellow);
-  color: var(--bg-dark);
-  font-weight: 700;
+  z-index: 200;
+  padding: 10px 14px;
+  background: var(--water-deep);
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
 }
 
 .skip-link:focus {
@@ -114,1610 +112,1095 @@ textarea {
 }
 
 /* ==========================================================================
-   Кнопки
+   Кнопки (чёткие грани, без жёлтого, без тяжёлых теней)
    ========================================================================== */
 
-.btn {
+.btn-aqua,
+.btn-hairline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
   padding: 10px 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  font-weight: 700;
-  font-size: 0.95rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.92rem;
   line-height: 1.2;
   cursor: pointer;
-  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
-  text-align: center;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
 }
 
-.btn-sm {
+.btn-aqua {
+  background-color: var(--water);
+  color: var(--bg-paper);
+  border: 1px solid var(--water-deep);
+}
+
+.btn-aqua:hover {
+  background-color: var(--water-deep);
+}
+
+.btn-hairline {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.btn-hairline:hover {
+  background-color: var(--ink);
+  color: var(--bg-paper);
+}
+
+.btn-compact {
   min-height: 40px;
   padding: 8px 14px;
-  font-size: 0.875rem;
+  font-size: 0.86rem;
 }
 
-.btn-lg {
-  min-height: 50px;
-  padding: 13px 22px;
-  font-size: 1rem;
-}
-
-.btn-block {
+.btn-full {
   width: 100%;
 }
 
-.btn-primary {
-  background-color: var(--accent-yellow);
-  color: var(--bg-dark);
-  border-color: var(--accent-yellow);
-}
-
-.btn-primary:hover {
-  background-color: var(--accent-yellow-hover);
-  border-color: var(--accent-yellow-hover);
-}
-
-.btn-primary.is-added {
-  background-color: var(--bg-dark);
-  border-color: var(--bg-dark);
-  color: var(--accent-yellow);
-}
-
-.btn-outline-light {
-  background-color: transparent;
-  color: var(--text-light);
-  border-color: rgba(255, 255, 255, 0.35);
-}
-
-.btn-outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: var(--text-light);
-}
-
-.btn-outline-dark {
-  background-color: transparent;
-  color: var(--text-dark);
-  border-color: var(--border-light);
-}
-
-.btn-outline-dark:hover {
-  border-color: var(--bg-dark);
-  background-color: var(--bg-light);
-}
-
-.btn-ghost-light {
-  background-color: transparent;
-  color: var(--text-light-muted);
-  border-color: var(--border-dark);
-}
-
-.btn-ghost-light:hover {
-  color: var(--text-light);
-  border-color: var(--text-light-muted);
-}
-
 /* ==========================================================================
-   1. Шапка и мобильное меню
+   Шапка: полевой штамп + телеметрия глубины при скролле
    ========================================================================== */
 
-.site-header {
+.survey-header {
   position: sticky;
   top: 0;
-  z-index: 90;
-  background-color: var(--bg-dark);
-  color: var(--text-light);
-  border-bottom: 1px solid var(--border-dark);
+  z-index: 100;
+  background-color: var(--bg-paper);
+  border-bottom: 1px solid var(--ink);
 }
 
-.header-inner {
+.header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: var(--header-height);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 10px 16px;
 }
 
-.brand {
+.survey-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
-.brand-logo {
+.survey-mark {
   flex-shrink: 0;
-  width: 38px;
-  height: 38px;
 }
 
-.brand-text {
+.brand-meta {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
 }
 
-.brand-name {
-  font-size: 0.98rem;
-  font-weight: 800;
+.brand-title {
+  font-size: 0.94rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
-.brand-sub {
-  font-size: 0.75rem;
-  color: var(--text-light-muted);
+.brand-coords {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
 }
 
-.main-nav {
+.survey-nav {
   display: none;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.86rem;
+  font-weight: 500;
 }
 
-.header-actions {
+.survey-nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-block: 4px;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--ease), color var(--ease);
+}
+
+.survey-nav a span {
+  font-size: 0.72rem;
+  color: var(--water);
+}
+
+.survey-nav a:hover {
+  color: var(--water-deep);
+  border-bottom-color: var(--water);
+}
+
+.header-tools {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.header-phones {
+.header-phone {
   display: none;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.2;
-}
-
-.phone-main {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-light);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
   white-space: nowrap;
 }
 
-.phone-main:hover {
-  color: var(--accent-yellow);
+.header-phone:hover {
+  color: var(--water);
 }
 
-.phone-sub {
-  font-size: 0.78rem;
-  color: var(--text-light-muted);
-  white-space: nowrap;
-}
-
-.phone-sub:hover {
-  color: var(--text-light);
-}
-
-.header-cta {
+.header-action {
   display: none;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
 }
 
-.burger-btn {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  background: var(--bg-dark-alt);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-sm);
+.menu-toggle {
+  min-height: 36px;
+  padding: 6px 10px;
+  background: var(--bg-layer);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   cursor: pointer;
 }
 
-.burger-btn span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background-color: var(--text-light);
-  transition: transform var(--transition), opacity var(--transition);
+.menu-toggle[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--bg-paper);
 }
 
-.burger-btn[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+/* Полоса телеметрии глубины в нижней кромке шапки */
+.depth-telemetry {
+  background-color: var(--bg-layer);
+  border-top: 1px solid var(--line);
 }
 
-.burger-btn[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
-}
-
-.burger-btn[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-.mobile-menu {
-  background-color: var(--bg-dark-alt);
-  border-top: 1px solid var(--border-dark);
-  padding-block: 16px 24px;
-}
-
-.mobile-nav-list {
-  list-style: none;
-  margin: 0 0 18px;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-}
-
-.mobile-nav-list a {
-  display: block;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-dark);
-  font-weight: 600;
-}
-
-.mobile-menu-label {
-  margin: 0 0 10px;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-light-muted);
-}
-
-.mobile-service-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.mobile-service-links a {
-  padding: 6px 10px;
-  background: var(--bg-dark);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-sm);
-  font-size: 0.85rem;
-}
-
-.mobile-phone-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.phone-pill {
+.telemetry-inner {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-dark);
-  border: 1px solid var(--border-dark);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.mobile-note {
-  margin: 12px 0 0;
-  font-size: 0.8rem;
-  color: var(--text-light-muted);
-}
-
-/* ==========================================================================
-   2. Hero + плашка быстрого расчёта
-   ========================================================================== */
-
-.hero {
-  position: relative;
-  background-color: var(--bg-dark);
-  color: var(--text-light);
-  padding-top: 32px;
-  padding-bottom: 28px;
+  gap: 10px;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 6px 16px;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
   overflow: hidden;
 }
 
-.hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.telemetry-item strong {
+  color: var(--water-deep);
 }
 
-/* Спокойный индустриальный фон-фолбэк, пока видео/постер не добавлены */
-.hero-fallback-bg {
-  position: absolute;
-  inset: 0;
-  background-color: var(--bg-dark);
-  background-image:
-    linear-gradient(180deg, rgba(18, 21, 25, 0.2) 0%, rgba(18, 21, 25, 0.85) 100%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.03) 0,
-      rgba(255, 255, 255, 0.03) 1px,
-      transparent 1px,
-      transparent 48px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(30, 111, 168, 0.08) 0,
-      rgba(30, 111, 168, 0.08) 1px,
-      transparent 1px,
-      transparent 48px
-    );
+.telemetry-sep {
+  color: var(--line-strong);
 }
 
-.hero-video {
+#telemetry-layer {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.telemetry-track {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: rgba(201, 193, 178, 0.45);
+}
+
+.telemetry-fill {
+  display: block;
+  width: 0%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  background-color: var(--water);
+  transition: width 0.08s linear;
 }
 
-.hero-video.is-ready {
-  opacity: 1;
+/* Мобильное меню */
+.mobile-drawer {
+  background-color: var(--bg-paper);
+  border-top: 1px solid var(--line);
 }
 
-/* Затемнение зоны текста для читаемости с 0-й секунды */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 21, 25, 0.88) 0%,
-    rgba(18, 21, 25, 0.72) 52%,
-    rgba(18, 21, 25, 0.92) 100%
-  );
+.drawer-inner {
+  padding: 16px;
+  display: grid;
+  gap: 16px;
 }
 
-.hero-container {
-  position: relative;
-  z-index: 2;
-  padding-bottom: 28px;
+.drawer-links {
+  display: grid;
 }
 
-.hero-content {
-  max-width: 660px;
+.drawer-links a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
 }
 
-.eyebrow {
-  display: inline-block;
-  margin: 0 0 12px;
-  padding: 4px 10px;
-  border-left: 3px solid var(--accent-yellow);
-  background-color: rgba(27, 32, 38, 0.92);
+.drawer-links a span {
   font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--accent-yellow);
+  color: var(--water);
+}
+
+.drawer-contacts {
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.drawer-address {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Боковая шкала глубин (показывается на >= 1280px) */
+.rail-scale {
+  display: none;
+}
+
+/* ==========================================================================
+   HERO: Асимметричный «ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ»
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  border-bottom: 1px solid var(--ink);
+  overflow: clip;
+}
+
+.hero-grid {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Левая текстовая зона с чётким обрамлением планшета */
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  padding: 24px 16px 24px;
+  background-color: rgba(242, 239, 232, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-stamp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.sheet-stamp span:first-child {
+  color: var(--water-deep);
+  font-weight: 600;
 }
 
 .hero-title {
   margin: 0 0 14px;
-  font-size: clamp(1.85rem, 6vw, 3.1rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 6.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
 
-.hero-offer {
+.hero-lead {
   margin: 0 0 22px;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #E3E8EE;
+  max-width: 52ch;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
 }
 
-.hero-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.hero-meta-row {
+.hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
-.hero-badge {
-  font-size: 0.875rem;
-  color: var(--text-light-muted);
-}
-
-.hero-badge strong {
-  color: var(--text-light);
-}
-
-.hero-replay-btn {
-  padding: 5px 10px;
-  background: var(--bg-dark-alt);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-sm);
-  color: var(--text-light-muted);
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-.hero-replay-btn:hover {
-  color: var(--text-light);
-  border-color: var(--accent-yellow);
-}
-
-/* Плашка быстрого расчёта */
-.quick-bar-wrap {
-  position: relative;
-  z-index: 2;
-}
-
-.quick-bar {
+.hero-facts {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 16px;
-  background-color: var(--bg-dark-alt);
-  border: 1px solid var(--border-dark);
-  border-top: 3px solid var(--accent-yellow);
-  border-radius: var(--radius-md);
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
-.quick-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.hero-facts > div {
+  padding: 10px 10px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg-paper);
 }
 
-.quick-field label {
-  font-size: 0.78rem;
+.hero-facts dt {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.hero-facts dd {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--text-light-muted);
-}
-
-.quick-field select {
-  min-height: 44px;
-  padding: 8px 12px;
-  background-color: var(--bg-dark);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-sm);
-  color: var(--text-light);
-}
-
-.quick-submit {
-  display: flex;
-  align-items: flex-end;
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   Общие секции и медиа-фреймы с фолбэком
+   ЖИВОЙ SVG-РАЗРЕЗ ГРУНТА + ВСТРОЕННАЯ ПРИБОРНАЯ ПАНЕЛЬ
    ========================================================================== */
 
-.section {
-  padding-block: 52px;
+.strata-stage {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bg-layer);
 }
 
-.section-white {
-  background-color: var(--bg-white);
-  color: var(--text-dark);
+.strata-frame-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 9px 16px;
+  background-color: var(--bg-layer);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
 }
 
-.section-light {
-  background-color: var(--bg-light);
-  color: var(--text-dark);
+.strata-frame-head strong {
+  color: var(--ink);
 }
 
-.section-dark {
-  background-color: var(--bg-dark);
-  color: var(--text-light);
+.strata-canvas-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ink);
+  background-color: var(--bg-paper);
 }
 
-.section-dark-alt {
-  background-color: var(--bg-dark-alt);
-  color: var(--text-light);
+.geo-svg {
+  width: 100%;
+  height: auto;
+  min-height: 310px;
+  display: block;
 }
 
-.section-head {
+/* Типографика и состояния внутри SVG */
+.svg-scale-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.svg-layer-name {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.svg-layer-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-muted);
+}
+
+.svg-pipe-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.svg-callout-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--bg-paper);
+  letter-spacing: 0.03em;
+}
+
+/* Подсветка активного водоносного слоя и плавное движение воды */
+.geo-layer {
+  transition: transform 0.16s ease-out;
+  will-change: transform;
+}
+
+.aquifer-tint {
+  opacity: 0.03;
+  transition: opacity 0.35s ease;
+}
+
+.geo-layer.is-active .aquifer-tint {
+  opacity: 0.22;
+}
+
+.water-flow {
+  opacity: 0.18;
+  transition: opacity 0.35s ease;
+}
+
+.geo-layer.is-active .water-flow {
+  opacity: 0.92;
+}
+
+.flow-line {
+  fill: none;
+  stroke: var(--water);
+  stroke-width: 1.8;
+  stroke-dasharray: 22 14 8 14;
+  stroke-linecap: round;
+  animation: waterDrift 6.5s linear infinite;
+}
+
+.flow-line-slow {
+  stroke: var(--water-deep);
+  stroke-width: 1.4;
+  stroke-dasharray: 14 18 24 12;
+  animation-duration: 9.5s;
+}
+
+@keyframes waterDrift {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -116;
+  }
+}
+
+/* Плавный ход обсадной трубы при переключении горизонта */
+.pipe-animated {
+  transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), y 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.callout-animated {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Приборная панель полевого замера (встроена прямо в разрез)
+   ========================================================================== */
+
+.instrument-panel {
+  background-color: var(--bg-paper);
+  border-top: 1px solid var(--ink);
+}
+
+.panel-top-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-control {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-control:last-child {
+  border-bottom: 0;
+}
+
+.panel-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.horizon-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ink);
+  background-color: var(--bg-layer);
+}
+
+.switch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  background: transparent;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.switch-btn:last-child {
+  border-right: 0;
+}
+
+.switch-btn span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.switch-btn.is-active {
+  background-color: var(--water);
+  color: var(--bg-paper);
+}
+
+.switch-btn.is-active span {
+  color: rgba(242, 239, 232, 0.86);
+}
+
+.panel-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.panel-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.readout-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg-paper);
+}
+
+.readout-cell:nth-child(2n) {
+  border-right: 0;
+}
+
+.readout-cell-accent {
+  background-color: var(--bg-layer);
+  border-left: 3px solid var(--water);
+}
+
+.readout-key {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.readout-val {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.readout-cell-accent .readout-val {
+  color: var(--water-deep);
+}
+
+.panel-footer {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-bottom: 28px;
+  padding: 14px 16px;
+  background-color: var(--bg-layer);
 }
 
-.section-kicker {
+.panel-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Реестр работ (инженерный список-таблица вместо сетки карточек)
+   ========================================================================== */
+
+.ledger-section {
+  padding-block: 52px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.ledger-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.kicker {
   margin: 0 0 6px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-blue);
-}
-
-.section-kicker-accent {
-  color: var(--accent-yellow);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--water-deep);
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.5rem, 4.5vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.18;
+  font-size: clamp(1.45rem, 4vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-.section-lead {
+.ledger-note {
   margin: 0;
-  max-width: 560px;
-  color: var(--text-muted);
-  font-size: 0.98rem;
-}
-
-.section-lead-dark {
-  color: var(--text-light-muted);
-}
-
-/* Контейнер фото с чистым инженерным фолбэком */
-.media-frame {
-  position: relative;
-  overflow: hidden;
-  background-color: #1F262E;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.04) 0,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px,
-      transparent 24px
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(255, 255, 255, 0.04) 0,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px,
-      transparent 24px
-    );
-}
-
-.media-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.media-frame.is-fallback img {
-  display: none;
-}
-
-.media-frame.is-fallback::after {
-  content: attr(data-fallback-label);
-  position: absolute;
-  inset: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  border: 1px dashed rgba(242, 183, 5, 0.55);
-  border-radius: var(--radius-sm);
-  color: var(--text-light-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* ==========================================================================
-   3. Карта глубин и разрез грунта
-   ========================================================================== */
-
-.depth-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.depth-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 20px;
-  background-color: var(--bg-light);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-}
-
-.depth-controls {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-dark);
-}
-
-.select-control,
-.input-control {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  color: var(--text-dark);
-  transition: border-color var(--transition);
-}
-
-.select-control:focus,
-.input-control:focus {
-  border-color: var(--accent-blue);
-  outline: none;
-}
-
-.textarea-control {
-  min-height: 88px;
-  resize: vertical;
-}
-
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-}
-
-.segmented-btn {
-  min-height: 38px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  font-weight: 700;
+  max-width: 52ch;
   font-size: 0.88rem;
-  color: var(--text-muted);
-  cursor: pointer;
+  color: var(--ink-muted);
 }
 
-.segmented-btn.is-active {
-  background-color: var(--accent-yellow);
-  color: var(--bg-dark);
-}
-
-.depth-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.metric-card {
-  padding: 14px;
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-}
-
-.metric-card-accent {
-  border-left: 3px solid var(--accent-yellow);
-}
-
-.metric-label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.metric-value {
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--text-dark);
-}
-
-.depth-note {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-.depth-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* Схема слоёв грунта */
-.strata-card {
-  padding: 20px;
-  background-color: var(--bg-dark);
-  color: var(--text-light);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--radius-md);
-}
-
-.strata-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.strata-district {
-  font-weight: 800;
-}
-
-.strata-type {
-  font-size: 0.85rem;
-  color: var(--accent-yellow);
-  font-weight: 700;
-}
-
-.strata-diagram {
-  position: relative;
-  display: grid;
-  gap: 8px;
-  padding-left: 28px;
-}
-
-.strata-borehole {
-  position: absolute;
-  left: 8px;
-  top: 4px;
-  bottom: 4px;
-  width: 10px;
-  background-color: #2B333E;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.borehole-pipe {
-  position: absolute;
-  inset: 0 2px;
-  background-color: #8D99A6;
-}
-
-.borehole-water {
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  bottom: 0;
-  height: 35%;
-  background-color: var(--accent-blue);
-  transition: height 0.25s ease;
-}
-
-.strata-diagram[data-mode="sand"] .borehole-water {
-  bottom: 52%;
-  height: 22%;
-}
-
-.strata-layer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-dark);
-  background-color: var(--bg-dark-alt);
-}
-
-.strata-layer.layer-soil {
-  border-left: 4px solid #7C6F5B;
-}
-
-.strata-layer.layer-sand {
-  border-left: 4px solid #C89F4B;
-}
-
-.strata-layer.layer-clay {
-  border-left: 4px solid #596573;
-}
-
-.strata-layer.layer-limestone {
-  border-left: 4px solid var(--accent-blue);
-}
-
-.strata-layer.is-target {
-  background-color: #162838;
-  border-color: var(--accent-blue);
-}
-
-.strata-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.strata-info strong {
-  font-size: 0.92rem;
-}
-
-.strata-info span {
-  font-size: 0.78rem;
-  color: var(--text-light-muted);
-}
-
-.strata-depth {
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--accent-yellow);
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   4. Карточки видов работ
-   ========================================================================== */
-
-.services-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-.service-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.service-media {
-  aspect-ratio: 16 / 10;
-}
-
-.service-num {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 8px;
-  background-color: var(--bg-dark);
-  color: var(--accent-yellow);
-  font-size: 0.8rem;
-  font-weight: 800;
-  border-radius: 3px;
-}
-
-.service-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px;
-}
-
-.service-title {
-  margin: 0 0 8px;
-  font-size: 1.12rem;
-  font-weight: 800;
-}
-
-.service-desc {
-  margin: 0 0 16px;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  flex: 1;
-}
-
-.service-price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  padding-top: 12px;
-  margin-bottom: 14px;
-  border-top: 1px solid var(--border-light);
-}
-
-.service-price-label {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.service-price {
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: var(--text-dark);
-}
-
-.service-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.services-footnote {
-  margin: 18px 0 0;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   5. Собственный автопарк
-   ========================================================================== */
-
-.fleet-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-  align-items: center;
-}
-
-.fleet-lead {
-  margin: 12px 0 22px;
-  color: var(--text-light-muted);
-}
-
-.fleet-list {
+.works-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--ink);
+  background-color: var(--bg-paper);
+}
+
+.work-row {
   display: grid;
-  gap: 12px;
+  grid-template-columns: 36px 1fr;
+  gap: 6px 14px;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  transition: background-color var(--ease);
 }
 
-.fleet-list li {
-  padding: 14px 16px;
-  background-color: var(--bg-dark-alt);
-  border: 1px solid var(--border-dark);
-  border-left: 3px solid var(--accent-yellow);
-  border-radius: var(--radius-sm);
+.work-row:hover {
+  background-color: var(--bg-layer);
 }
 
-.fleet-list strong {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 0.98rem;
+.work-code {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clay);
 }
 
-.fleet-list span {
-  display: block;
+.work-main h3 {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.work-main p {
+  margin: 0;
   font-size: 0.88rem;
-  color: var(--text-light-muted);
+  color: var(--ink-muted);
 }
 
-.fleet-media {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-dark);
+.work-price {
+  grid-column: 2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
-.fleet-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
+.work-link {
+  grid-column: 2;
   font-size: 0.82rem;
-  color: var(--text-light-muted);
+  font-weight: 600;
+  color: var(--water-deep);
+  justify-self: start;
+  border-bottom: 1px solid var(--water);
 }
 
 /* ==========================================================================
-   6. Портфолио объектов
+   Форма полевого замера (152-ФЗ) и контакты
    ========================================================================== */
 
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.request-section {
+  padding-block: 52px;
+  background-color: var(--bg-layer);
+  border-bottom: 1px solid var(--ink);
 }
 
-.filter-btn {
-  min-height: 38px;
-  padding: 6px 14px;
-  background-color: var(--bg-light);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-dark);
-  cursor: pointer;
-}
-
-.filter-btn.is-active {
-  background-color: var(--accent-yellow);
-  border-color: var(--accent-yellow);
-  color: var(--bg-dark);
-}
-
-.portfolio-grid {
+.request-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 28px;
 }
 
-.case-card {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background-color: var(--bg-white);
-}
-
-.case-card[hidden] {
-  display: none;
-}
-
-.case-media {
-  aspect-ratio: 16 / 10;
-}
-
-.case-tag {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  padding: 4px 10px;
-  background-color: var(--bg-dark);
-  color: var(--text-light);
-  font-size: 0.76rem;
-  font-weight: 700;
-  border-radius: 3px;
-}
-
-.case-body {
-  padding: 16px;
-}
-
-.case-title {
-  margin: 0 0 12px;
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.case-specs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-light);
-}
-
-.case-specs dt {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-}
-
-.case-specs dd {
-  margin: 2px 0 0;
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-/* ==========================================================================
-   7. Цифры и гарантии
-   ========================================================================== */
-
-.kpi-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-}
-
-.kpi-card {
-  padding: 20px;
-  background-color: var(--bg-dark);
-  border: 1px solid var(--border-dark);
-  border-top: 3px solid var(--accent-yellow);
-  border-radius: var(--radius-md);
-}
-
-.kpi-value {
-  display: block;
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--accent-yellow);
-}
-
-.kpi-label {
-  display: block;
-  margin-top: 6px;
-  font-weight: 700;
-  color: var(--text-light);
-}
-
-.kpi-desc {
-  margin: 8px 0 0;
-  font-size: 0.86rem;
-  color: var(--text-light-muted);
-}
-
-.reviews-placeholder {
-  margin-top: 20px;
-  padding: 18px 20px;
-  background-color: var(--bg-dark);
-  border: 1px dashed var(--border-dark);
-  border-radius: var(--radius-md);
-}
-
-.reviews-placeholder strong {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--text-light);
-}
-
-.reviews-placeholder p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-light-muted);
-}
-
-/* ==========================================================================
-   FAQ
-   ========================================================================== */
-
-.faq-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-.faq-list {
-  display: grid;
-  gap: 10px;
-}
-
-.faq-item {
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 0 18px;
-}
-
-.faq-item summary {
-  padding: 16px 0;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq-item summary::after {
-  content: "+";
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--accent-blue);
-  flex-shrink: 0;
-}
-
-.faq-item[open] summary::after {
-  content: "−";
-}
-
-.faq-item p {
-  margin: 0 0 16px;
-  font-size: 0.94rem;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   8. Форма заявки и контакты
-   ========================================================================== */
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
-}
-
-.contact-lead {
+.request-lead {
   margin: 12px 0 22px;
-  color: var(--text-muted);
+  color: var(--ink-muted);
+  max-width: 48ch;
 }
 
-.contact-details {
-  display: grid;
-  gap: 12px;
+.contacts-table {
   margin: 0;
+  border-top: 1px solid var(--ink);
 }
 
-.contact-details > div {
-  padding: 12px 14px;
-  background-color: var(--bg-light);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-}
-
-.contact-details dt {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.contact-details dd {
-  margin: 4px 0 0;
-  font-weight: 700;
-}
-
-.contact-details a:hover {
-  color: var(--accent-blue);
-}
-
-.lead-card {
-  padding: 22px;
-  background-color: var(--bg-light);
-  border: 1px solid var(--border-light);
-  border-top: 3px solid var(--accent-yellow);
-  border-radius: var(--radius-md);
-}
-
-.lead-card-title {
-  margin: 0 0 6px;
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-.lead-card-sub {
-  margin: 0 0 18px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.lead-form {
+.contacts-table > div {
   display: grid;
-  gap: 14px;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
 }
 
-.form-estimate-summary {
-  padding: 12px 14px;
-  background-color: var(--accent-blue-soft);
-  border: 1px solid #BFD9EC;
-  border-radius: var(--radius-sm);
+.contacts-table dt {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
 }
 
-.form-estimate-label {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent-blue);
-}
-
-.form-estimate-text {
-  margin: 4px 0 0;
-  font-size: 0.88rem;
+.contacts-table dd {
+  margin: 0;
   font-weight: 600;
 }
 
-.consent-group {
+.contacts-table a:hover {
+  color: var(--water);
+}
+
+.field-form {
+  padding: 20px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--ink);
+  display: grid;
+  gap: 14px;
+}
+
+.form-stamp {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--water-deep);
+}
+
+.form-summary {
+  padding: 10px 12px;
+  background-color: var(--bg-layer);
+  border-left: 3px solid var(--water);
+  font-size: 0.78rem;
+  display: grid;
+  gap: 3px;
+}
+
+.form-summary span {
+  color: var(--ink-muted);
+}
+
+.form-field {
+  display: grid;
+  gap: 5px;
+}
+
+.form-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background-color: #FAF8F3;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.form-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--water);
+  outline: none;
+}
+
+.form-field input.is-invalid {
+  border-color: var(--error);
+}
+
+.consent-row {
   display: grid;
   gap: 4px;
 }
 
-.checkbox-label {
+.consent-check {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.84rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
   cursor: pointer;
 }
 
-.checkbox-label input {
-  margin-top: 3px;
+.consent-check input {
   width: 18px;
   height: 18px;
+  margin-top: 2px;
   flex-shrink: 0;
-  accent-color: var(--bg-dark);
+  accent-color: var(--water-deep);
 }
 
-.checkbox-label a {
-  color: var(--accent-blue);
+.consent-check a {
+  color: var(--water-deep);
   text-decoration: underline;
 }
 
-.field-error {
-  min-height: 0;
-  font-size: 0.8rem;
+.err-msg {
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--error-color);
-}
-
-.input-control.is-invalid {
-  border-color: var(--error-color);
+  color: var(--error);
 }
 
 .form-status {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.form-status.is-success {
-  background-color: #E7F5ED;
-  border: 1px solid #B5DFC7;
-  color: var(--success-color);
+  padding: 12px;
+  border: 1px solid var(--water);
+  background-color: var(--bg-layer);
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
 .form-status.is-error {
-  background-color: #FCECEC;
-  border: 1px solid #F2BDBD;
-  color: var(--error-color);
-}
-
-.form-fallback-note {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  text-align: center;
-}
-
-.form-fallback-note a {
-  font-weight: 700;
-  color: var(--text-dark);
+  border-color: var(--error);
+  color: var(--error);
 }
 
 /* ==========================================================================
    Футер
    ========================================================================== */
 
-.site-footer {
-  background-color: var(--bg-dark);
-  color: var(--text-light);
-  border-top: 1px solid var(--border-dark);
-  padding-top: 44px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  padding-bottom: 32px;
-}
-
-.footer-desc {
-  margin: 12px 0 0;
-  font-size: 0.88rem;
-  color: var(--text-light-muted);
-  max-width: 320px;
-}
-
-.footer-heading {
-  margin: 0 0 12px;
+.survey-footer {
+  padding-block: 20px;
+  background-color: var(--bg-paper);
   font-size: 0.82rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-yellow);
+  color: var(--ink-muted);
 }
 
-.footer-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-  font-size: 0.9rem;
-  color: var(--text-light-muted);
-}
-
-.footer-links a:hover {
-  color: var(--text-light);
-}
-
-.footer-bottom {
+.footer-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding-block: 18px;
-  border-top: 1px solid var(--border-dark);
-  font-size: 0.82rem;
-  color: var(--text-light-muted);
+  gap: 8px 20px;
+}
+
+.footer-row a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
 }
 
 /* ==========================================================================
-   Нижняя графитовая панель накопительной сметы
+   Адаптив: планшеты и десктоп (асимметрия Hero + заход разреза под текст)
    ========================================================================== */
 
-.estimate-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 95;
-  background-color: var(--bg-dark-alt);
-  color: var(--text-light);
-  border-top: 2px solid var(--accent-yellow);
-  padding-block: 12px;
-}
-
-.estimate-bar-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 16px;
-}
-
-.estimate-bar-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.estimate-bar-count {
-  font-size: 0.8rem;
-  color: var(--text-light-muted);
-}
-
-.estimate-bar-total {
-  font-size: 1rem;
-  color: var(--accent-yellow);
-}
-
-.estimate-bar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ==========================================================================
-   Адаптив (Mobile-First)
-   ========================================================================== */
-
-@media (min-width: 640px) {
-  .container {
+@media (min-width: 768px) {
+  .container,
+  .header-bar,
+  .telemetry-inner {
     padding-inline: 24px;
   }
 
-  .hero-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .services-grid,
-  .portfolio-grid,
-  .kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 768px) {
-  .header-phones {
-    display: flex;
-  }
-
-  .header-cta {
+  .header-phone,
+  .header-action {
     display: inline-flex;
   }
 
-  .quick-bar {
-    grid-template-columns: repeat(2, 1fr);
+  .panel-top-row {
+    grid-template-columns: 1.15fr 0.85fr;
   }
 
-  .depth-controls {
-    grid-template-columns: 1fr 1fr;
+  .panel-control {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
   }
 
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .panel-control:last-child {
+    border-right: 0;
+  }
+
+  .panel-readouts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .readout-cell {
+    border-bottom: 0;
+  }
+
+  .readout-cell:nth-child(2n) {
+    border-right: 1px solid var(--line);
+  }
+
+  .readout-cell:last-child {
+    border-right: 0;
+  }
+
+  .panel-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .work-row {
+    grid-template-columns: 44px 1.6fr 160px 100px;
+    align-items: center;
+  }
+
+  .work-price,
+  .work-link {
+    grid-column: auto;
+    justify-self: end;
   }
 }
 
 @media (min-width: 1024px) {
-  .section {
-    padding-block: 72px;
-  }
-
-  .main-nav {
-    display: block;
-  }
-
-  .nav-list {
+  .survey-nav {
     display: flex;
-    align-items: center;
-    gap: 20px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font-size: 0.9rem;
-    font-weight: 600;
   }
 
-  .nav-list a {
-    color: var(--text-light-muted);
-    transition: color var(--transition);
-  }
-
-  .nav-list a:hover {
-    color: var(--accent-yellow);
-  }
-
-  .burger-btn,
-  .mobile-menu {
+  .menu-toggle,
+  .mobile-drawer {
     display: none;
   }
 
-  .hero {
-    padding-top: 64px;
-    padding-bottom: 40px;
+  /* Асимметрия Hero: разрез на всю ширину с заходом под левую текстовую колонку */
+  .hero-grid {
+    position: relative;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: start;
+    padding-inline: 24px;
+    padding-bottom: 36px;
   }
 
-  /* На десктопе техника справа, левая зона текста спокойная и читаемая */
-  .hero-scrim {
-    background: linear-gradient(
-      90deg,
-      rgba(18, 21, 25, 0.94) 0%,
-      rgba(18, 21, 25, 0.82) 45%,
-      rgba(18, 21, 25, 0.32) 100%
-    );
+  .hero-copy {
+    grid-column: 1 / 6;
+    grid-row: 1;
+    margin-top: 28px;
+    padding: 26px 26px 24px;
+    border: 1px solid var(--ink);
+    background-color: rgba(242, 239, 232, 0.94);
   }
 
-  .hero-container {
-    padding-bottom: 52px;
+  /* Разрез начинается с 4-й колонки (заходит под текст) и раскрывается вправо и вниз */
+  .strata-stage {
+    grid-column: 4 / 13;
+    grid-row: 1;
+    margin-top: 14px;
+    border: 1px solid var(--ink);
   }
 
-  .quick-bar {
-    grid-template-columns: 1.2fr 1fr 1fr auto;
-    align-items: end;
+  .strata-frame-head {
+    padding-left: 240px;
   }
 
-  .section-head {
+  .ledger-head {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-end;
   }
 
-  .depth-layout {
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: stretch;
-  }
-
-  .services-grid,
-  .portfolio-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .fleet-layout {
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 40px;
-  }
-
-  .kpi-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .faq-layout {
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 40px;
-  }
-
-  .contact-layout {
+  .request-grid {
     grid-template-columns: 0.95fr 1.05fr;
-    gap: 40px;
+    gap: 44px;
     align-items: start;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1.3fr 1fr 1fr 1fr;
   }
 }
 
+@media (min-width: 1360px) {
+  /* Вертикальная шкала погружения вдоль правого края окна */
+  .rail-scale {
+    position: fixed;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 80;
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    height: 220px;
+    pointer-events: none;
+  }
+
+  .rail-marks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--ink-muted);
+    text-align: right;
+  }
+
+  .rail-line {
+    position: relative;
+    width: 2px;
+    background-color: var(--line);
+  }
+
+  .rail-cursor {
+    position: absolute;
+    left: -4px;
+    top: 0%;
+    width: 10px;
+    height: 2px;
+    background-color: var(--water-deep);
+  }
+}
+
+/* Бережное отключение движения при prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .flow-line,
+  .flow-line-slow {
+    animation: none;
+  }
+
+  .pipe-animated,
+  .callout-animated,
+  .geo-layer {
+    transition: none;
   }
 }
