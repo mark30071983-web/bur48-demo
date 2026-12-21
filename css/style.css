@@ -1,33 +1,32 @@
 /* ==========================================================================
-   Буровые технологии (bur48.ru) — Концепция «ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ»
-   Полевой инженерный планшет · Токены стилей · Mobile-first
+   Буровые технологии (bur48.ru) — Концепция «ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ» v2
+   Современный архитектурно-картографический стиль без перекрытий и «нулевых»
    ========================================================================== */
 
 :root {
-  /* Утверждённая геологическая палитра */
+  /* Утверждённая палитра */
   --bg-paper: #F2EFE8;
   --bg-layer: #EAE5DA;
+  --bg-surface: #FAF8F4;
   --ink: #1C2321;
-  --ink-muted: #525B58;
+  --ink-muted: #55605D;
   --water: #0B6E75;
   --water-deep: #084F55;
   --clay: #B56E45;
   --sand: #D8C3A0;
   --line: #C9C1B2;
-  --line-strong: #9A9284;
-
+  --hairline: rgba(28, 35, 33, 0.12);
+  --hairline-strong: rgba(28, 35, 33, 0.22);
   --error: #9E3424;
-  --success: #084F55;
 
   /* Типографика */
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Геометрия и сетка */
-  --radius: 2px;
-  --container-max: 1280px;
-  --header-h: 92px;
-  --ease: 0.22s ease;
+  --header-h: 58px;
+  --container-max: 1320px;
+  --radius: 4px;
+  --ease: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -38,7 +37,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 body {
@@ -48,13 +47,6 @@ body {
   line-height: 1.5;
   color: var(--ink);
   background-color: var(--bg-paper);
-  /* Тонкая инженерная миллиметровка на фоне всего планшета */
-  background-image:
-    linear-gradient(to right, rgba(201, 193, 178, 0.32) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 193, 178, 0.32) 1px, transparent 1px),
-    linear-gradient(to right, rgba(201, 193, 178, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 193, 178, 0.14) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -87,6 +79,17 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -95,7 +98,6 @@ textarea {
   padding: 10px 14px;
   background: var(--water-deep);
   color: var(--bg-paper);
-  font-family: var(--font-mono);
   font-size: 0.85rem;
 }
 
@@ -112,50 +114,43 @@ textarea {
 }
 
 /* ==========================================================================
-   Кнопки (чёткие грани, без жёлтого, без тяжёлых теней)
+   Кнопки (лаконичные, без громоздких чёрных рамок)
    ========================================================================== */
 
-.btn-aqua,
-.btn-hairline {
+.btn-primary,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 10px 20px;
   border-radius: var(--radius);
-  font-weight: 600;
   font-size: 0.92rem;
+  font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
+  border: 1px solid transparent;
   transition: background-color var(--ease), color var(--ease), border-color var(--ease);
 }
 
-.btn-aqua {
+.btn-primary {
   background-color: var(--water);
   color: var(--bg-paper);
-  border: 1px solid var(--water-deep);
 }
 
-.btn-aqua:hover {
+.btn-primary:hover {
   background-color: var(--water-deep);
 }
 
-.btn-hairline {
-  background-color: var(--bg-paper);
+.btn-secondary {
+  background-color: rgba(250, 248, 244, 0.75);
   color: var(--ink);
-  border: 1px solid var(--ink);
+  border-color: var(--hairline-strong);
 }
 
-.btn-hairline:hover {
-  background-color: var(--ink);
-  color: var(--bg-paper);
-}
-
-.btn-compact {
-  min-height: 40px;
-  padding: 8px 14px;
-  font-size: 0.86rem;
+.btn-secondary:hover {
+  border-color: var(--ink);
+  background-color: var(--bg-surface);
 }
 
 .btn-full {
@@ -163,95 +158,107 @@ textarea {
 }
 
 /* ==========================================================================
-   Шапка: полевой штамп + телеметрия глубины при скролле
+   Шапка (одна воздушная полоса 58px + встроенный датчик глубины)
    ========================================================================== */
 
-.survey-header {
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg-paper);
-  border-bottom: 1px solid var(--ink);
+  background-color: rgba(242, 239, 232, 0.94);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.header-bar {
+.header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   max-width: var(--container-max);
+  min-height: var(--header-h);
   margin-inline: auto;
-  padding: 10px 16px;
+  padding-inline: 16px;
 }
 
-.survey-brand {
+.brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
 
-.survey-mark {
+.brand-mark {
   flex-shrink: 0;
 }
 
-.brand-meta {
+.brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
 }
 
-.brand-title {
-  font-size: 0.94rem;
+.brand-name {
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
 .brand-coords {
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
 }
 
-.survey-nav {
+/* Живой индикатор глубины в шапке */
+.header-telemetry {
   display: none;
   align-items: center;
-  gap: 22px;
-  font-size: 0.86rem;
-  font-weight: 500;
-}
-
-.survey-nav a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding-block: 4px;
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--ease), color var(--ease);
-}
-
-.survey-nav a span {
+  gap: 8px;
+  padding: 5px 10px;
+  background-color: var(--bg-layer);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
   font-size: 0.72rem;
-  color: var(--water);
+  color: var(--ink-muted);
 }
 
-.survey-nav a:hover {
+.telemetry-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--water);
+  flex-shrink: 0;
+}
+
+.header-telemetry strong {
   color: var(--water-deep);
-  border-bottom-color: var(--water);
+  font-weight: 600;
 }
 
-.header-tools {
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.header-nav a:hover {
+  color: var(--water-deep);
+}
+
+.header-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .header-phone {
   display: none;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--ink);
   white-space: nowrap;
 }
 
@@ -259,73 +266,24 @@ textarea {
   color: var(--water);
 }
 
-.header-action {
-  display: none;
+.menu-btn {
   min-height: 36px;
   padding: 6px 12px;
-  font-size: 0.82rem;
-}
-
-.menu-toggle {
-  min-height: 36px;
-  padding: 6px 10px;
-  background: var(--bg-layer);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius);
+  background: var(--bg-surface);
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
   cursor: pointer;
 }
 
-.menu-toggle[aria-expanded="true"] {
-  background: var(--ink);
-  color: var(--bg-paper);
-}
-
-/* Полоса телеметрии глубины в нижней кромке шапки */
-.depth-telemetry {
-  background-color: var(--bg-layer);
-  border-top: 1px solid var(--line);
-}
-
-.telemetry-inner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding: 6px 16px;
-  font-size: 0.74rem;
-  color: var(--ink-muted);
-  overflow: hidden;
-}
-
-.telemetry-item strong {
-  color: var(--water-deep);
-}
-
-.telemetry-sep {
-  color: var(--line-strong);
-}
-
-#telemetry-layer {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.telemetry-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.header-progress {
   height: 2px;
-  background-color: rgba(201, 193, 178, 0.45);
+  background: transparent;
+  width: 100%;
 }
 
-.telemetry-fill {
+.header-progress-fill {
   display: block;
   width: 0%;
   height: 100%;
@@ -333,10 +291,9 @@ textarea {
   transition: width 0.08s linear;
 }
 
-/* Мобильное меню */
 .mobile-drawer {
   background-color: var(--bg-paper);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hairline);
 }
 
 .drawer-inner {
@@ -351,255 +308,391 @@ textarea {
 
 .drawer-links a {
   display: flex;
-  align-items: baseline;
   gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 11px 0;
+  border-bottom: 1px solid var(--hairline);
   font-weight: 600;
 }
 
-.drawer-links a span {
+.drawer-links span {
   font-size: 0.78rem;
   color: var(--water);
 }
 
-.drawer-contacts {
+.drawer-meta {
   display: grid;
-  gap: 8px;
-  font-size: 0.92rem;
-}
-
-.drawer-address {
-  font-size: 0.82rem;
+  gap: 6px;
+  font-size: 0.88rem;
   color: var(--ink-muted);
 }
 
-/* Боковая шкала глубин (показывается на >= 1280px) */
-.rail-scale {
-  display: none;
-}
-
 /* ==========================================================================
-   HERO: Асимметричный «ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ»
+   HERO: Архитектурная композиция «Разрез» (влезает в 1 экран, 0 перекрытий)
    ========================================================================== */
 
-.hero-section {
+.hero {
   position: relative;
-  border-bottom: 1px solid var(--ink);
   overflow: clip;
+  border-bottom: 1px solid var(--hairline);
+  /* Едва заметная миллиметровая сетка, не мешающая типографике */
+  background-image:
+    linear-gradient(to right, rgba(201, 193, 178, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 193, 178, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.hero-grid {
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-shell {
+  position: relative;
+  z-index: 1;
   max-width: var(--container-max);
   margin-inline: auto;
+  padding: 20px 16px 28px;
   display: grid;
   grid-template-columns: 1fr;
+  gap: 24px;
 }
 
-/* Левая текстовая зона с чётким обрамлением планшета */
-.hero-copy {
-  position: relative;
-  z-index: 3;
-  padding: 24px 16px 24px;
-  background-color: rgba(242, 239, 232, 0.92);
-  border-bottom: 1px solid var(--line);
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.sheet-stamp {
+.hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  margin-bottom: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
 
-.sheet-stamp span:first-child {
+.meta-tag {
   color: var(--water-deep);
   font-weight: 600;
 }
 
 .hero-title {
-  margin: 0 0 14px;
-  font-size: clamp(1.9rem, 6.2vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
   color: var(--ink);
+  max-width: 17ch;
 }
 
 .hero-lead {
-  margin: 0 0 22px;
-  max-width: 52ch;
-  font-size: 0.98rem;
+  margin: 0 0 18px;
+  max-width: 48ch;
+  font-size: 0.96rem;
   color: var(--ink-muted);
 }
 
-.hero-cta-row {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
-.hero-facts {
+/* Встроенная приборная панель полевого замера */
+.field-instrument {
+  background-color: rgba(250, 248, 244, 0.88);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.instrument-bar {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.hero-facts > div {
-  padding: 10px 10px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background-color: var(--bg-paper);
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--bg-layer);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.hero-facts dt {
-  font-size: 0.72rem;
+.seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 12px;
+  border: 0;
+  border-right: 1px solid var(--hairline);
+  background: transparent;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.seg-btn:last-child {
+  border-right: 0;
+}
+
+.seg-btn span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.seg-btn.is-active {
+  background-color: var(--water);
+  color: var(--bg-paper);
+}
+
+.district-wrap {
+  display: flex;
+  align-items: stretch;
+}
+
+.district-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background-color: transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.instrument-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.metric {
+  padding: 10px 12px;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.metric:nth-child(2n) {
+  border-right: 0;
+}
+
+.metric-highlight {
+  background-color: rgba(11, 110, 117, 0.06);
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
   color: var(--ink-muted);
 }
 
-.hero-facts dd {
-  margin: 2px 0 0;
-  font-size: 0.92rem;
+.metric-val {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--ink);
 }
 
-/* ==========================================================================
-   ЖИВОЙ SVG-РАЗРЕЗ ГРУНТА + ВСТРОЕННАЯ ПРИБОРНАЯ ПАНЕЛЬ
-   ========================================================================== */
-
-.strata-stage {
-  position: relative;
-  z-index: 1;
-  background-color: var(--bg-layer);
+.metric-highlight .metric-val {
+  color: var(--water-deep);
 }
 
-.strata-frame-head {
+.instrument-foot {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 6px 16px;
-  padding: 9px 16px;
-  background-color: var(--bg-layer);
-  border-bottom: 1px solid var(--line);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  background-color: rgba(234, 229, 218, 0.55);
+}
+
+.instrument-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  flex: 1 1 220px;
+}
+
+.link-transfer {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--water);
+  background: transparent;
+  color: var(--water-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.link-transfer:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 14px;
+  font-size: 0.74rem;
   color: var(--ink-muted);
 }
 
-.strata-frame-head strong {
+.trust-strip strong {
   color: var(--ink);
+  font-weight: 600;
 }
 
-.strata-canvas-wrap {
-  position: relative;
-  width: 100%;
+/* ==========================================================================
+   ПРАВАЯ ЗОНА: ЧИСТЫЙ ЖИВОЙ SVG-РАЗРЕЗ
+   ========================================================================== */
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.strata-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.caption-badge {
+  color: var(--water-deep);
+  font-weight: 600;
+}
+
+.strata-frame {
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
   overflow: hidden;
-  border-bottom: 1px solid var(--ink);
   background-color: var(--bg-paper);
 }
 
 .geo-svg {
   width: 100%;
   height: auto;
-  min-height: 310px;
   display: block;
 }
 
-/* Типографика и состояния внутри SVG */
-.svg-scale-text {
+/* Тексты и анимации внутри SVG */
+.svg-surface-tag {
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  fill: var(--ink);
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--ink-muted);
+  letter-spacing: 0.06em;
 }
 
-.svg-layer-name {
+.svg-scale-text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--ink-muted);
+}
+
+.svg-layer-title {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   fill: var(--ink);
 }
 
 .svg-layer-sub {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   fill: var(--ink-muted);
 }
 
-.svg-pipe-label {
+.svg-pipe-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   fill: var(--ink);
 }
 
 .svg-callout-text {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.8px;
   font-weight: 600;
   fill: var(--bg-paper);
   letter-spacing: 0.03em;
 }
 
-/* Подсветка активного водоносного слоя и плавное движение воды */
 .geo-layer {
-  transition: transform 0.16s ease-out;
+  transition: transform 0.18s ease-out;
   will-change: transform;
 }
 
-.aquifer-tint {
-  opacity: 0.03;
-  transition: opacity 0.35s ease;
+.aquifer-glow {
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-.geo-layer.is-active .aquifer-tint {
-  opacity: 0.22;
+.geo-layer.is-active .aquifer-glow {
+  opacity: 1;
 }
 
 .water-flow {
-  opacity: 0.18;
-  transition: opacity 0.35s ease;
+  opacity: 0.14;
+  transition: opacity 0.4s ease;
 }
 
 .geo-layer.is-active .water-flow {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .flow-line {
   fill: none;
   stroke: var(--water);
-  stroke-width: 1.8;
-  stroke-dasharray: 22 14 8 14;
+  stroke-width: 1.5;
+  stroke-dasharray: 24 14 8 14;
   stroke-linecap: round;
-  animation: waterDrift 6.5s linear infinite;
+  animation: waterCurrent 7s linear infinite;
 }
 
 .flow-line-slow {
   stroke: var(--water-deep);
-  stroke-width: 1.4;
-  stroke-dasharray: 14 18 24 12;
-  animation-duration: 9.5s;
+  stroke-width: 1.2;
+  stroke-dasharray: 14 20 22 14;
+  animation-duration: 10s;
 }
 
-@keyframes waterDrift {
+@keyframes waterCurrent {
   from {
     stroke-dashoffset: 0;
   }
   to {
-    stroke-dashoffset: -116;
+    stroke-dashoffset: -120;
   }
 }
 
-/* Плавный ход обсадной трубы при переключении горизонта */
 .pipe-animated {
   transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), y 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -609,156 +702,15 @@ textarea {
 }
 
 /* ==========================================================================
-   Приборная панель полевого замера (встроена прямо в разрез)
-   ========================================================================== */
-
-.instrument-panel {
-  background-color: var(--bg-paper);
-  border-top: 1px solid var(--ink);
-}
-
-.panel-top-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  border-bottom: 1px solid var(--line);
-}
-
-.panel-control {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.panel-control:last-child {
-  border-bottom: 0;
-}
-
-.panel-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-}
-
-.horizon-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--ink);
-  background-color: var(--bg-layer);
-}
-
-.switch-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 8px 10px;
-  border: 0;
-  border-right: 1px solid var(--ink);
-  background: transparent;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-  transition: background-color var(--ease), color var(--ease);
-}
-
-.switch-btn:last-child {
-  border-right: 0;
-}
-
-.switch-btn span {
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
-.switch-btn.is-active {
-  background-color: var(--water);
-  color: var(--bg-paper);
-}
-
-.switch-btn.is-active span {
-  color: rgba(242, 239, 232, 0.86);
-}
-
-.panel-select {
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 12px;
-  background-color: var(--bg-paper);
-  border: 1px solid var(--ink);
-  border-radius: var(--radius);
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-
-.panel-readouts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border-bottom: 1px solid var(--line);
-}
-
-.readout-cell {
-  padding: 12px 16px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background-color: var(--bg-paper);
-}
-
-.readout-cell:nth-child(2n) {
-  border-right: 0;
-}
-
-.readout-cell-accent {
-  background-color: var(--bg-layer);
-  border-left: 3px solid var(--water);
-}
-
-.readout-key {
-  display: block;
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-}
-
-.readout-val {
-  display: block;
-  margin-top: 3px;
-  font-size: 1.04rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.readout-cell-accent .readout-val {
-  color: var(--water-deep);
-}
-
-.panel-footer {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
-  background-color: var(--bg-layer);
-}
-
-.panel-note {
-  margin: 0;
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-}
-
-/* ==========================================================================
-   Реестр работ (инженерный список-таблица вместо сетки карточек)
+   Реестр услуг (чистые тонкие разделители)
    ========================================================================== */
 
 .ledger-section {
-  padding-block: 52px;
-  border-bottom: 1px solid var(--ink);
+  padding-block: 56px;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.ledger-head {
+.section-head {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -767,21 +719,21 @@ textarea {
 
 .kicker {
   margin: 0 0 6px;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   color: var(--water-deep);
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.45rem, 4vw, 2.15rem);
-  font-weight: 700;
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-.ledger-note {
+.section-note {
   margin: 0;
   max-width: 52ch;
   font-size: 0.88rem;
@@ -792,37 +744,36 @@ textarea {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--ink);
-  background-color: var(--bg-paper);
+  border-top: 1px solid var(--hairline-strong);
 }
 
 .work-row {
   display: grid;
-  grid-template-columns: 36px 1fr;
+  grid-template-columns: 34px 1fr;
   gap: 6px 14px;
-  padding: 16px 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--hairline);
   align-items: baseline;
   transition: background-color var(--ease);
 }
 
 .work-row:hover {
-  background-color: var(--bg-layer);
+  background-color: rgba(234, 229, 218, 0.55);
 }
 
-.work-code {
-  font-size: 0.8rem;
+.work-num {
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--clay);
 }
 
-.work-main h3 {
+.work-info h3 {
   margin: 0 0 4px;
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
-.work-main p {
+.work-info p {
   margin: 0;
   font-size: 0.88rem;
   color: var(--ink-muted);
@@ -830,28 +781,30 @@ textarea {
 
 .work-price {
   grid-column: 2;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: var(--ink);
 }
 
 .work-link {
   grid-column: 2;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--water-deep);
   justify-self: start;
-  border-bottom: 1px solid var(--water);
+}
+
+.work-link:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================================
-   Форма полевого замера (152-ФЗ) и контакты
+   Форма полевого замера (152-ФЗ)
    ========================================================================== */
 
 .request-section {
-  padding-block: 52px;
+  padding-block: 56px;
   background-color: var(--bg-layer);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .request-grid {
@@ -863,49 +816,50 @@ textarea {
 .request-lead {
   margin: 12px 0 22px;
   color: var(--ink-muted);
-  max-width: 48ch;
+  max-width: 46ch;
 }
 
-.contacts-table {
+.contacts-list {
   margin: 0;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--hairline-strong);
 }
 
-.contacts-table > div {
+.contacts-list > div {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: 118px 1fr;
   gap: 12px;
   padding: 12px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hairline);
   align-items: baseline;
 }
 
-.contacts-table dt {
-  font-size: 0.72rem;
-  color: var(--ink-muted);
+.contacts-list dt {
+  font-size: 0.7rem;
   letter-spacing: 0.05em;
+  color: var(--ink-muted);
 }
 
-.contacts-table dd {
+.contacts-list dd {
   margin: 0;
   font-weight: 600;
 }
 
-.contacts-table a:hover {
+.contacts-list a:hover {
   color: var(--water);
 }
 
 .field-form {
-  padding: 20px;
-  background-color: var(--bg-paper);
-  border: 1px solid var(--ink);
+  padding: 22px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
   display: grid;
   gap: 14px;
 }
 
-.form-stamp {
+.form-head {
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--hairline);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -914,11 +868,11 @@ textarea {
 
 .form-summary {
   padding: 10px 12px;
-  background-color: var(--bg-layer);
+  background-color: rgba(11, 110, 117, 0.08);
   border-left: 3px solid var(--water);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   display: grid;
-  gap: 3px;
+  gap: 2px;
 }
 
 .form-summary span {
@@ -931,7 +885,7 @@ textarea {
 }
 
 .form-field label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
@@ -942,13 +896,13 @@ textarea {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
-  background-color: #FAF8F3;
-  border: 1px solid var(--line-strong);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--hairline-strong);
   border-radius: var(--radius);
 }
 
 .form-field textarea {
-  min-height: 84px;
+  min-height: 82px;
   resize: vertical;
 }
 
@@ -998,13 +952,15 @@ textarea {
 .form-status {
   padding: 12px;
   border: 1px solid var(--water);
-  background-color: var(--bg-layer);
+  background-color: rgba(11, 110, 117, 0.08);
+  border-radius: var(--radius);
   font-size: 0.88rem;
   font-weight: 500;
 }
 
 .form-status.is-error {
   border-color: var(--error);
+  background-color: rgba(158, 52, 36, 0.07);
   color: var(--error);
 }
 
@@ -1012,78 +968,65 @@ textarea {
    Футер
    ========================================================================== */
 
-.survey-footer {
+.site-footer {
   padding-block: 20px;
-  background-color: var(--bg-paper);
   font-size: 0.82rem;
   color: var(--ink-muted);
 }
 
-.footer-row {
+.footer-inner {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 20px;
 }
 
-.footer-row a {
+.footer-inner a {
   color: var(--ink);
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--hairline-strong);
 }
 
 /* ==========================================================================
-   Адаптив: планшеты и десктоп (асимметрия Hero + заход разреза под текст)
+   Адаптив (Laptop-first 1366×768 и Mobile-first 360–430)
    ========================================================================== */
 
 @media (min-width: 768px) {
   .container,
-  .header-bar,
-  .telemetry-inner {
+  .header-inner {
     padding-inline: 24px;
   }
 
-  .header-phone,
-  .header-action {
+  .header-phone {
     display: inline-flex;
   }
 
-  .panel-top-row {
-    grid-template-columns: 1.15fr 0.85fr;
+  .instrument-bar {
+    grid-template-columns: 1.35fr 0.65fr;
   }
 
-  .panel-control {
+  .segmented {
     border-bottom: 0;
-    border-right: 1px solid var(--line);
+    border-right: 1px solid var(--hairline);
   }
 
-  .panel-control:last-child {
-    border-right: 0;
-  }
-
-  .panel-readouts {
+  .instrument-metrics {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .readout-cell {
+  .metric {
     border-bottom: 0;
   }
 
-  .readout-cell:nth-child(2n) {
-    border-right: 1px solid var(--line);
+  .metric:nth-child(2n) {
+    border-right: 1px solid var(--hairline);
   }
 
-  .readout-cell:last-child {
+  .metric:last-child {
     border-right: 0;
   }
 
-  .panel-footer {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
   .work-row {
-    grid-template-columns: 44px 1.6fr 160px 100px;
+    grid-template-columns: 40px 1.6fr 155px 110px;
     align-items: center;
   }
 
@@ -1095,99 +1038,38 @@ textarea {
 }
 
 @media (min-width: 1024px) {
-  .survey-nav {
+  .header-telemetry,
+  .header-nav {
     display: flex;
   }
 
-  .menu-toggle,
+  .menu-btn,
   .mobile-drawer {
     display: none;
   }
 
-  /* Асимметрия Hero: разрез на всю ширину с заходом под левую текстовую колонку */
-  .hero-grid {
-    position: relative;
-    grid-template-columns: repeat(12, 1fr);
-    align-items: start;
-    padding-inline: 24px;
-    padding-bottom: 36px;
+  /* Чистая 2-колоночная асимметрия: слева типографика + прибор, справа полный разрез */
+  .hero-shell {
+    grid-template-columns: minmax(430px, 0.92fr) minmax(520px, 1.08fr);
+    align-items: center;
+    gap: 32px;
+    padding: 24px 24px 32px;
+    min-height: calc(100svh - var(--header-h));
   }
 
-  .hero-copy {
-    grid-column: 1 / 6;
-    grid-row: 1;
-    margin-top: 28px;
-    padding: 26px 26px 24px;
-    border: 1px solid var(--ink);
-    background-color: rgba(242, 239, 232, 0.94);
-  }
-
-  /* Разрез начинается с 4-й колонки (заходит под текст) и раскрывается вправо и вниз */
-  .strata-stage {
-    grid-column: 4 / 13;
-    grid-row: 1;
-    margin-top: 14px;
-    border: 1px solid var(--ink);
-  }
-
-  .strata-frame-head {
-    padding-left: 240px;
-  }
-
-  .ledger-head {
+  .section-head {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-end;
   }
 
   .request-grid {
-    grid-template-columns: 0.95fr 1.05fr;
+    grid-template-columns: 0.92fr 1.08fr;
     gap: 44px;
     align-items: start;
   }
 }
 
-@media (min-width: 1360px) {
-  /* Вертикальная шкала погружения вдоль правого края окна */
-  .rail-scale {
-    position: fixed;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 80;
-    display: flex;
-    align-items: stretch;
-    gap: 6px;
-    height: 220px;
-    pointer-events: none;
-  }
-
-  .rail-marks {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    font-size: 0.65rem;
-    color: var(--ink-muted);
-    text-align: right;
-  }
-
-  .rail-line {
-    position: relative;
-    width: 2px;
-    background-color: var(--line);
-  }
-
-  .rail-cursor {
-    position: absolute;
-    left: -4px;
-    top: 0%;
-    width: 10px;
-    height: 2px;
-    background-color: var(--water-deep);
-  }
-}
-
-/* Бережное отключение движения при prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
