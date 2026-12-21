@@ -1,1525 +1,1112 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Буровые технологии — скважины и вода под ключ в Липецке</title>
-<meta name="description" content="Бурение, обустройство и ремонт скважин, водоснабжение, водоочистка, канализация и ГНБ в Липецке и области. Допуск СРО, без посредников, гарантия до 5 лет, бесплатный выезд, рассрочка 0%.">
-<meta name="theme-color" content="#04060c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%2304060c'/%3E%3Cpath d='M15 4l5 8h-3v9h-4v-9h-3z' fill='%23f5b544'/%3E%3Cpath d='M8 23h14M8 26h14' stroke='%2322d3ee' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Буровые технологии — скважины и вода под ключ в Липецке">
-<meta property="og:description" content="Бурение, обустройство, ремонт скважин и монтаж воды. Допуск СРО, гарантия до 5 лет, бесплатный выезд, рассрочка 0%.">
-<meta property="og:url" content="https://bur48.ru/">
-<meta property="og:locale" content="ru_RU">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Буровые технологии","url":"https://bur48.ru/","telephone":"+74742397868","email":"info@bur48.ru","priceRange":"от 2800 ₽/м","address":{"@type":"PostalAddress","streetAddress":"Трубный проезд, 7, офис 316","addressLocality":"Липецк","addressCountry":"RU"},"openingHours":"Mo-Su 09:00-19:00","areaServed":"Липецкая область","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"33"}}
-</script>
-<style>
-:root{
-  --cy:#22d3ee; --bl:#38bdf8; --vi:#8b5cf6; --mg:#e879f9; --am:#f5b544;
-  --gr:#4ade80; --rd:#fb7185; --st:#94a3b8;
-  --bg0:#04060c; --bg1:#080d18;
-  --ink:#eaf2ff; --mut:#93a4c0; --mut2:#8ca0c2;
-  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.09);
-  --glass:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 42%,rgba(255,255,255,.06));
-  --tg:#2aabee; --wa:#25d366;
-  --hh:60px; --bar:64px;
-  --fm:ui-monospace,'Cascadia Code','SF Mono',Consolas,monospace;
-  --sec:var(--cy);
-  --card-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4),0 18px 44px -20px rgba(0,0,0,.85);
-}
-*{margin:0;padding:0;box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-html,body{max-width:100%;overflow-x:hidden}
-body{background:var(--bg0);color:var(--ink);font:16px/1.55 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
-  padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));overflow-wrap:break-word}
-svg{display:block;max-width:100%}
-a{color:var(--cy);text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-::selection{background:var(--mg);color:#12041a}
-*{scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.5) rgba(8,13,24,.9)}
-::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-track{background:rgba(8,13,24,.9)}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cy),var(--vi));border:2px solid rgba(8,13,24,.9);border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--mg),var(--vi))}
-.wrap{width:min(1140px,100% - 28px);margin-inline:auto}
-.cosmos{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-  radial-gradient(900px 520px at 88% -80px,rgba(34,211,238,.16),transparent 62%),
-  radial-gradient(760px 480px at -12% 22%,rgba(139,92,246,.16),transparent 60%),
-  radial-gradient(820px 560px at 58% 112%,rgba(232,121,249,.12),transparent 62%),
-  radial-gradient(520px 340px at 30% 60%,rgba(245,181,68,.06),transparent 60%),
-  linear-gradient(180deg,var(--bg0),var(--bg1) 55%,var(--bg0))}
-.hudgrid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
-  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 78%)}
-header{position:fixed;inset:0 0 auto;z-index:80;height:var(--hh);background:rgba(5,8,15,.98);border-bottom:1px solid var(--line2)}
-header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--cy),var(--vi),var(--mg),transparent);opacity:.6}
-.bar{height:var(--hh);display:flex;align-items:center;gap:10px}
-.logo{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:800;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
-.logo .mark{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
-  background:linear-gradient(150deg,rgba(34,211,238,.22),rgba(139,92,246,.2));border:1px solid rgba(34,211,238,.4);
-  box-shadow:0 0 16px -4px rgba(34,211,238,.7),inset 0 1px 0 rgba(255,255,255,.25)}
-.logo small{display:block;font-size:9px;font-weight:600;color:var(--mut2);letter-spacing:.18em;text-transform:uppercase;line-height:1.1}
-nav{display:flex;gap:2px;margin-left:8px}
-nav a,nav button{color:var(--mut);font-size:13px;padding:7px 11px;border-radius:9px;background:none;border:none;cursor:pointer;white-space:nowrap;position:relative;transition:.18s}
-nav a.on{color:var(--cy)}
-nav a.on::after{content:'';position:absolute;left:11px;right:11px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cy),var(--vi))}
-.hact{margin-left:auto;display:flex;align-items:center;gap:8px}
-.htel{font-family:var(--fm);font-size:13px;color:var(--ink);white-space:nowrap}
-.ib{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
-  background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:.18s}
-.ib.tg{color:var(--tg)}
-.ib.mx{background:none;border:none;padding:0;border-radius:50%}
-.ib.mx .maxic{width:34px;height:34px}
-#burger{display:none;width:37px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--glass);cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
-#burger span{width:15px;height:2px;background:var(--cy);position:relative;display:block}
-#burger span::before,#burger span::after{content:'';position:absolute;left:0;width:15px;height:2px;background:var(--cy);transition:.2s}
-#burger span::before{top:-5px}#burger span::after{top:5px}
-#burger[aria-expanded=true] span{background:transparent}
-#burger[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}
-#burger[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
-#prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg))}
-@media(max-width:920px){
-  nav{position:fixed;left:0;right:0;top:var(--hh);flex-direction:column;background:rgba(5,8,15,.99);
-    border-bottom:1px solid var(--line);padding:8px 16px 12px;display:none}
-  nav.open{display:flex}
-  nav a,nav button{padding:13px 8px;font-size:15px;text-align:left;border-bottom:1px solid var(--line2)}
-  nav a.on::after{display:none}
-  #burger{display:flex}.htel{display:none}
-}
-@media(max-width:400px){.logo small{display:none}.logo{font-size:13px}}
-.maxic{width:22px;height:22px;border-radius:50%;flex-shrink:0;box-shadow:0 0 12px -2px rgba(105,80,255,.9),inset 0 1px 0 rgba(255,255,255,.35);transition:.18s}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;padding:12px 20px;
-  border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.01em;transition:transform .16s,box-shadow .22s,filter .2s;white-space:nowrap;position:relative}
-.btn-p{background:linear-gradient(120deg,var(--cy),var(--bl) 46%,var(--vi));color:#041018;
-  box-shadow:0 0 26px -6px rgba(34,211,238,.9),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.25)}
-.btn-g{background:var(--glass);border:1px solid var(--line);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-.btn-mx{background:linear-gradient(150deg,rgba(47,123,255,.22),rgba(138,63,240,.22));border:1px solid rgba(122,92,255,.6);color:#fff;
-  box-shadow:0 0 22px -6px rgba(122,92,255,.9),inset 0 1px 0 rgba(255,255,255,.2)}
-.btn-sm{padding:8px 14px;font-size:13px}
-.btn-xs{padding:7px 12px;font-size:12px}
-.btn-bl{width:100%}
-:focus-visible{outline:2px solid var(--mg);outline-offset:2px;border-radius:10px}
-section{position:relative;scroll-margin-top:calc(var(--hh) + 12px)}
-.eye{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sec);margin-bottom:12px}
-.eye::before{content:'';width:24px;height:2px;background:currentColor}
-h2{font-size:clamp(22px,3.2vw,32px);letter-spacing:-.03em;font-weight:800;line-height:1.12}
-h2 em{font-style:normal;background:linear-gradient(100deg,var(--cy),var(--vi),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
-.rv.in{opacity:1;transform:none}
-#top{padding:calc(var(--hh) + 26px) 0 20px;--sec:var(--cy)}
-.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center}
-.hbadge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--gr);
-  background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.35);padding:5px 13px;border-radius:999px}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--gr);animation:pl 2.2s infinite;flex-shrink:0}
-@keyframes pl{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-h1{font-size:clamp(26px,4.6vw,48px);line-height:1.06;letter-spacing:-.04em;font-weight:800;margin:14px 0 12px}
-h1 .w{background:linear-gradient(100deg,var(--cy),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 .s{background:linear-gradient(100deg,var(--am),var(--mg));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hsub{color:var(--mut);font-size:15.5px;max-width:54ch}
-.hcta{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 14px}
-.htrust{display:flex;gap:7px;flex-wrap:wrap}
-.htrust span{font-size:12px;color:var(--mut);background:var(--glass);border:1px solid var(--line2);padding:4px 11px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.htrust b{color:var(--am);font-family:var(--fm)}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бурение скважин на воду в Липецке и области — Буровые технологии</title>
+  <meta name="description" content="Бурение песчаных и артезианских скважин, обустройство, ремонт, сервис, водоснабжение и водоочистка в Липецке и Липецкой области. Собственная техника, оплата по факту глубины.">
+  <meta name="theme-color" content="#121519">
 
-/* ===== ИНЖЕНЕРНЫЙ ВИДЖЕТ: КАРТА ГЛУБИН ===== */
-.dmap{--dm:#f5b544;position:relative;width:100%;background:var(--glass);border:1px solid var(--line);border-radius:20px;
-  padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.45),0 26px 60px -26px rgba(0,0,0,.9)}
-.dmap::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 32%);opacity:.7}
-.dmap::after{content:'';position:absolute;left:50%;top:-100px;transform:translateX(-50%);width:320px;height:190px;border-radius:50%;
-  background:var(--dm);filter:blur(72px);opacity:.15;pointer-events:none;transition:background .55s ease}
-.dm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
-.dm-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:10px;letter-spacing:.15em;
-  color:var(--dm);border:1px solid color-mix(in srgb,var(--dm) 42%,transparent);
-  background:color-mix(in srgb,var(--dm) 10%,transparent);padding:5px 11px;border-radius:999px;line-height:1.35;transition:color .4s,border-color .4s,background .4s}
-.dm-badge i{width:6px;height:6px;border-radius:50%;background:var(--dm);box-shadow:0 0 8px var(--dm);flex-shrink:0;animation:pl 2.4s infinite}
-.dm-base{font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;color:var(--mut2);white-space:nowrap}
-.dm-ctrl{display:grid;grid-template-columns:1fr auto;gap:10px;position:relative;z-index:1}
-.dm-sel{display:flex;flex-direction:column;gap:5px;min-width:0}
-.dm-sel>span{font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2)}
-.dm-sel select{width:100%;background-color:rgba(4,6,12,.72);border:1px solid var(--line);border-radius:11px;
-  padding:10px 34px 10px 12px;font-size:14px;color:var(--ink);cursor:pointer;appearance:none;-webkit-appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2322d3ee' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 12px center;transition:.18s}
-.dm-sel select:hover{border-color:color-mix(in srgb,var(--dm) 55%,transparent)}
-.dm-sel select:focus{outline:none;border-color:var(--dm);box-shadow:0 0 0 3px color-mix(in srgb,var(--dm) 16%,transparent)}
-.dm-sel select option{background:#0b1220;color:#eaf2ff}
-.dm-tabs{display:flex;gap:4px;background:rgba(4,6,12,.6);border:1px solid var(--line2);border-radius:12px;padding:4px;align-self:end}
-.dm-tabs button{flex:1;background:none;border:none;color:var(--mut);padding:9px 13px;border-radius:9px;cursor:pointer;
-  font-size:12.5px;font-weight:600;transition:.2s;white-space:nowrap}
-.dm-tabs button.on{background:color-mix(in srgb,var(--dm) 20%,transparent);color:var(--ink);
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dm) 58%,transparent)}
-.dm-scheme{display:flex;gap:10px;position:relative;z-index:1}
-.dm-ruler{width:34px;flex-shrink:0;position:relative;height:222px}
-.dm-ruler i{position:absolute;right:8px;transform:translateY(-50%);font-family:var(--fm);font-size:9.5px;
-  color:var(--mut2);font-style:normal;white-space:nowrap}
-.dm-ruler i::after{content:'';position:absolute;right:-8px;top:50%;width:6px;height:1px;background:var(--line)}
-.dm-field{position:relative;flex:1;min-width:0;height:222px;border-radius:12px;overflow:hidden;
-  border:1px solid var(--line2);background:#070f18}
-.dm-layer{position:absolute;left:0;right:0;transition:top .75s cubic-bezier(.22,.75,.25,1),height .75s cubic-bezier(.22,.75,.25,1)}
-.dm-layer b{position:absolute;left:8px;top:5px;font-family:var(--fm);font-size:8.5px;letter-spacing:.11em;
-  font-weight:600;color:rgba(234,242,255,.52);text-transform:uppercase;pointer-events:none}
-.dm-layer.soil{background:linear-gradient(180deg,#2c2318,#241c13)}
-.dm-layer.clay{background:linear-gradient(180deg,#1a2430,#151e28)}
-.dm-layer.sand{background:linear-gradient(180deg,#4b3a1d,#3a2d17)}
-.dm-layer.sand::after{content:'';position:absolute;inset:0;opacity:.5;
-  background-image:radial-gradient(rgba(245,181,68,.35) 1px,transparent 1px);background-size:9px 9px}
-.dm-layer.rock{background:linear-gradient(180deg,#27343e,#1e2932)}
-.dm-layer.rock::after{content:'';position:absolute;inset:0;opacity:.55;
-  background-image:linear-gradient(rgba(148,163,184,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.1) 1px,transparent 1px);
-  background-size:100% 13px,26px 13px}
-.dm-grid{position:absolute;inset:0;pointer-events:none;z-index:2;
-  background-image:linear-gradient(rgba(148,163,184,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);
-  background-size:100% 8.3333%,25% 100%}
-.dm-aq{position:absolute;left:0;right:0;z-index:3;pointer-events:none;overflow:hidden;
-  background:color-mix(in srgb,var(--dm) 9%,transparent);
-  border-top:1px dashed color-mix(in srgb,var(--dm) 55%,transparent);
-  border-bottom:1px dashed color-mix(in srgb,var(--dm) 55%,transparent);
-  transition:top .75s cubic-bezier(.22,.75,.25,1),height .75s cubic-bezier(.22,.75,.25,1),background .45s}
-.dm-aq::after{content:'';position:absolute;inset:-40% -60%;opacity:.35;
-  background:repeating-linear-gradient(115deg,transparent 0 12px,color-mix(in srgb,var(--dm) 40%,transparent) 12px 14px);
-  animation:dmDrift 9s linear infinite}
-@keyframes dmDrift{to{transform:translateX(52px)}}
-.dm-casing{position:absolute;left:50%;top:0;width:13px;margin-left:-6.5px;height:0;z-index:4;
-  border-radius:0 0 3px 3px;overflow:visible;
-  background:linear-gradient(90deg,#4d5a66,#cfd9e2 42%,#8b9aa6 62%,#414d58);
-  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 20px -5px var(--dm);
-  transition:height .8s cubic-bezier(.22,.75,.25,1),box-shadow .45s}
-.dm-casing i{position:absolute;left:3px;right:3px;top:0;height:24%;border-radius:2px;overflow:hidden;
-  background:linear-gradient(180deg,transparent,var(--dm));opacity:.85;animation:dmFlow 2.6s linear infinite}
-@keyframes dmFlow{0%{transform:translateY(-40%);opacity:0}18%{opacity:.9}100%{transform:translateY(340%);opacity:0}}
-.dm-casing::after{content:'';position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);
-  width:17px;height:9px;border-radius:0 0 7px 7px;background:var(--dm);box-shadow:0 0 14px var(--dm);transition:background .45s,box-shadow .45s}
-.dm-water{position:absolute;left:0;right:0;top:0;height:0;z-index:5;transition:top .8s cubic-bezier(.22,.75,.25,1)}
-.dm-water::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--dm);
-  box-shadow:0 0 12px var(--dm),0 0 28px color-mix(in srgb,var(--dm) 55%,transparent);transition:background .45s,box-shadow .45s}
-.dm-water::after{content:'';position:absolute;left:50%;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
-  border:1px solid var(--dm);animation:dmPulse 2.8s ease-out infinite}
-@keyframes dmPulse{0%{transform:scale(.45);opacity:.75}100%{transform:scale(1.6);opacity:0}}
-.dm-wlabel{position:absolute;right:6px;top:0;transform:translateY(-50%);font-family:var(--fm);font-size:11px;font-weight:700;
-  color:#06131c;background:var(--dm);padding:3px 8px;border-radius:7px;white-space:nowrap;
-  box-shadow:0 0 16px -3px var(--dm);transition:background .45s}
-.dm-legend{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--fm);font-size:10px;color:var(--mut2);position:relative;z-index:1}
-.dm-legend span{display:inline-flex;align-items:center;gap:6px}
-.dm-legend i{width:9px;height:9px;border-radius:3px;flex-shrink:0}
-.dm-tel{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:1}
-.dm-cell{background:rgba(4,6,12,.5);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;min-width:0}
-.dm-cell>span{display:block;font-family:var(--fm);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut2);margin-bottom:4px}
-.dm-cell b{display:block;font-family:var(--fm);font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
-.dm-cell.price{border-color:color-mix(in srgb,var(--dm) 42%,transparent);background:color-mix(in srgb,var(--dm) 8%,transparent);transition:border-color .45s,background .45s}
-.dm-cell.price b{color:var(--dm);transition:color .45s}
-.dm-note{font-size:11px;color:var(--mut2);line-height:1.45;position:relative;z-index:1}
-@media(max-width:880px){
-  .hero{grid-template-columns:1fr;gap:18px}
-  #top{padding:calc(var(--hh) + 18px) 0 12px}
-  h1{margin:12px 0 10px}
-  .hcta{margin:14px 0 10px}
-  .dmap{max-width:none}
-}
-@media(max-width:520px){
-  .dm-ctrl{grid-template-columns:1fr}
-  .dm-tabs{align-self:stretch}
-}
-@media(max-width:420px){
-  .dm-badge{font-size:9px;letter-spacing:.1em}
-  .dm-cell b{font-size:12.5px}
-  .dm-ruler{width:30px}
-  .dm-field,.dm-ruler{height:200px}
-}
-@media(max-width:340px){
-  .dm-tel{grid-template-columns:1fr}
-}
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Буровые технологии">
+  <meta property="og:title" content="Бурение и обустройство скважин в Липецкой области — Буровые технологии">
+  <meta property="og:description" content="Собственный автопарк, без посредников, оплата по факту глубины, бесплатный выезд инженера.">
+  <meta property="og:image" content="assets/video/hero-poster.webp">
 
-@keyframes lev{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes gnd{0%,100%{transform:scaleX(1);opacity:.6}50%{transform:scaleX(.8);opacity:.32}}
-#works{padding:26px 0 6px;--sec:var(--cy)}
-.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.shead p{font-size:13px;color:var(--mut2);max-width:46ch}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 14px;perspective:1400px}
-@media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:340px){.grid{grid-template-columns:1fr}}
-.slot{position:relative;perspective:900px}
-.float{animation:lev 7s ease-in-out infinite;animation-delay:var(--fd,0s);transform-style:preserve-3d}
-.ground{position:absolute;left:14%;right:14%;bottom:-13px;height:16px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);
-  background:radial-gradient(ellipse,color-mix(in srgb,var(--hue) 26%,rgba(0,0,0,.62)) 0%,transparent 72%);
-  filter:blur(7px);animation:gnd 7s ease-in-out infinite;animation-delay:var(--fd,0s)}
-.card{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;text-align:left;
-  display:flex;flex-direction:column;gap:8px;position:relative;color:var(--ink);
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;
-  box-shadow:var(--card-shadow);transition:transform .18s ease-out,border-color .25s;
-  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;outline:none;overflow:hidden}
-.card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 30%);opacity:.7}
-.card::after{content:'';position:absolute;right:-8px;top:-8px;width:82px;height:82px;border-radius:50%;background:var(--hue);filter:blur(46px);opacity:.16;pointer-events:none}
-.card:focus{outline:none;box-shadow:var(--card-shadow);border-color:var(--line)}
-.card:focus-visible{outline:2px solid var(--mg);outline-offset:2px}
-.card:active{box-shadow:var(--card-shadow);border-color:var(--line);background:var(--glass)}
-.card.has-est{border-color:color-mix(in srgb,var(--hue) 55%,transparent)}
-@media(hover:hover) and (pointer:fine){
-  .card:hover{border-color:var(--hue);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.4),0 26px 54px -20px rgba(0,0,0,.9),0 0 30px -10px var(--hue)}
-  .card:hover::after{opacity:.3}
-  .card:hover .go{color:var(--hue);gap:9px}
-  .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-  .btn-g:hover{border-color:rgba(34,211,238,.55)}
-  .ib.tg:hover{background:var(--tg);color:#fff;border-color:var(--tg)}
-  .ib.mx:hover .maxic{transform:scale(1.06)}
-  nav a:hover,nav button:hover{color:var(--ink);background:rgba(148,163,184,.08)}
-  .opt:hover{border-color:var(--hue,var(--cy))}
-  .stepper button:hover{border-color:var(--hue,var(--cy));color:var(--hue,var(--cy))}
-  .back:hover{border-color:rgba(34,211,238,.6);color:var(--cy)}
-  .sh-x:hover{color:var(--rd);border-color:rgba(251,113,133,.5)}
-  .tel:hover{color:var(--cy)}
-  .eitem .acts button:hover{color:var(--ink);border-color:var(--cy)}
-  .eitem .acts button.del:hover{color:var(--rd);border-color:rgba(251,113,133,.5)}
-  .case:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--hue) 50%,transparent);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 28px 56px -22px rgba(0,0,0,.92),0 0 30px -14px var(--hue)}
-  .case:hover::after{opacity:.3}
-  .case:hover .case-open{color:var(--hue);border-color:color-mix(in srgb,var(--hue) 55%,transparent)}
-  .case:hover .case-open svg{transform:translateX(3px)}
-  .dm-tabs button:hover:not(.on){color:var(--ink);background:rgba(148,163,184,.08)}
-}
-.card .idx{position:absolute;top:12px;right:14px;font-family:var(--fm);font-size:10.5px;color:var(--mut2);letter-spacing:.1em;transform:translateZ(12px)}
-.card .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--hue);flex-shrink:0;
-  background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.02));border:1px solid var(--line);
-  box-shadow:0 0 16px -6px var(--hue),inset 0 1px 0 rgba(255,255,255,.22);transform:translateZ(30px)}
-.card b{font-size:14.5px;line-height:1.25;letter-spacing:-.01em;transform:translateZ(20px)}
-.card .from{font-family:var(--fm);font-size:13px;color:var(--hue);font-weight:700;transform:translateZ(16px)}
-.card .in-est{display:none;align-self:flex-start;font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.04em;
-  padding:3px 10px;border-radius:999px;color:var(--hue);border:1px solid color-mix(in srgb,var(--hue) 60%,transparent);
-  background:color-mix(in srgb,var(--hue) 14%,transparent);transform:translateZ(18px)}
-.card .in-est.on{display:inline-block}
-.card p{font-size:12.5px;color:var(--mut);line-height:1.42;flex:1;transform:translateZ(10px)}
-.card .go{font-size:12px;color:var(--mut2);display:flex;align-items:center;gap:5px;transition:.2s;transform:translateZ(14px)}
-.card.info{border-style:dashed}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px;--sec:var(--vi)}
-.stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;align-items:center;gap:13px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 44px -24px rgba(0,0,0,.85);position:relative;overflow:hidden;
-  animation:lev 8s ease-in-out infinite;animation-delay:var(--fd,0s)}
-.stat::after{content:'';position:absolute;left:-24px;bottom:-30px;width:80px;height:80px;border-radius:50%;background:var(--hue);filter:blur(44px);opacity:.12;pointer-events:none}
-.ring{width:60px;height:60px;flex-shrink:0;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .tr{stroke:rgba(148,163,184,.15)}
-.ring .fg{stroke:var(--hue);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.3,1)}
-.ring .rv2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:11px;font-weight:700;color:var(--hue)}
-.stat .tx{flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
-.stat .tx b{font-size:13.5px;display:block;letter-spacing:-.01em}
-.stat .tx span{font-size:11.5px;color:var(--mut2);line-height:1.4;display:block;margin-top:2px}
-.stat .tx a{font-size:11.5px}
-@media(max-width:760px){
-  .strip{grid-template-columns:repeat(2,1fr);gap:12px}
-  .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
-  .ring{width:54px;height:54px}
-  .stat .tx{width:100%}
-  .stat .tx b{font-size:13px}
-  .stat .tx span{font-size:11px}
-}
-@media(max-width:300px){.strip{grid-template-columns:1fr}}
-.trust2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
-@media(max-width:760px){.trust2{grid-template-columns:1fr}}
-.hl{border-radius:14px;padding:15px 17px;font-size:13.5px;border:1px solid;line-height:1.5}
-.hl.ok{background:rgba(74,222,128,.06);border-color:rgba(74,222,128,.3);color:#c9f2da}
-.hl.sand{background:rgba(245,181,68,.06);border-color:rgba(245,181,68,.3);color:#f3dfb8}
-.hl.steel{background:rgba(148,163,184,.06);border-color:var(--line);color:var(--mut)}
-.hl b{display:block;color:var(--ink);margin-bottom:4px;font-size:14.5px}
-.hl a{font-weight:600}
+  <!-- Шрифт Manrope (с безопасным системным фолбэком) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-/* ===== ПОРТФОЛИО: карточки-кейсы ===== */
-#portfolio{padding:26px 0 8px;--sec:var(--am)}
-.pf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.pf-head p{font-size:13px;color:var(--mut2);max-width:60ch;margin-top:7px;line-height:1.5}
-.pf-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-.pf-chip{background:var(--glass);border:1px solid var(--line2);color:var(--mut);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:12.5px;transition:.15s}
-.pf-chip.on{background:linear-gradient(120deg,var(--am),#e8873a);color:#1a0f04;border-color:transparent;font-weight:700}
-.pf-count{margin-left:auto;font-family:var(--fm);font-size:11.5px;color:var(--mut2)}
-.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;align-items:stretch}
-@media(max-width:640px){.pf-grid{grid-template-columns:1fr}}
-.case{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px 18px 16px;border-radius:18px;
-  background:var(--glass);border:1px solid var(--line);overflow:hidden;
-  box-shadow:var(--card-shadow);transition:transform .24s cubic-bezier(.2,.7,.3,1),border-color .24s,box-shadow .24s}
-.case::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--hue) 20%,var(--hue) 80%,transparent)}
-.case::after{content:'';position:absolute;left:50%;top:-78px;transform:translateX(-50%);width:230px;height:150px;border-radius:50%;
-  background:var(--hue);filter:blur(58px);opacity:.17;pointer-events:none;transition:opacity .25s}
-.case-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
-.case-badge{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:#06131c;background:var(--hue);padding:4px 11px;border-radius:999px;white-space:nowrap;
-  box-shadow:0 0 16px -6px var(--hue)}
-.case-num{font-family:var(--fm);font-size:11px;color:var(--mut2);letter-spacing:.16em;flex-shrink:0}
-.case-place{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--mut);line-height:1.45;position:relative;z-index:1}
-.case-place svg{flex-shrink:0;margin-top:3px;color:var(--hue)}
-.case-title{font-size:clamp(18px,2.1vw,21px);font-weight:800;letter-spacing:-.025em;line-height:1.2;position:relative;z-index:1;margin-top:2px}
-.case-tags{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
-.case-tags span{font-family:var(--fm);font-size:11.5px;color:var(--ink);background:rgba(148,163,184,.08);
-  border:1px solid color-mix(in srgb,var(--hue) 34%,transparent);padding:5px 10px;border-radius:9px;line-height:1.3}
-.case-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line2);display:flex;align-items:center;
-  justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
-.case-photo{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mut2);line-height:1.35;flex:1;min-width:150px}
-.case-photo svg{flex-shrink:0;opacity:.85;color:var(--mut2)}
-.case-open{display:inline-flex;align-items:center;gap:6px;background:rgba(148,163,184,.07);border:1px solid var(--line);
-  color:var(--mut);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:600;transition:.2s;flex-shrink:0}
-.case-open svg{transition:transform .2s}
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
 
-/* просмотр кейса */
-#view{position:fixed;inset:0;z-index:130;display:none;background:rgba(3,5,10,.94);backdrop-filter:blur(6px)}
-#view.on{display:flex;flex-direction:column}
-.vw-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line2);flex-shrink:0}
-.vw-top .t{flex:1;min-width:0}
-.vw-top .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vw-top .t span{font-size:11px;color:var(--mut2);font-family:var(--fm)}
-.vw-stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:16px 56px;min-height:0}
-@media(max-width:600px){.vw-stage{padding:14px 12px}}
-.vw-frame{position:relative;width:min(680px,100%);max-height:100%;overflow-y:auto;border-radius:18px;
-  border:1px solid var(--line);background:linear-gradient(170deg,rgba(18,28,44,.96),rgba(8,13,24,.98));
-  box-shadow:0 30px 80px -30px #000}
-.vw-frame::before{content:'';position:sticky;display:block;left:0;right:0;top:0;height:2px;z-index:2;
-  background:linear-gradient(90deg,transparent,var(--hue,#22d3ee) 20%,var(--hue,#22d3ee) 80%,transparent)}
-.vw-inner{padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
-.vw-inner::after{content:'';position:absolute;left:50%;top:-90px;transform:translateX(-50%);width:280px;height:170px;border-radius:50%;
-  background:var(--hue,#22d3ee);filter:blur(64px);opacity:.18;pointer-events:none}
-.vw-inner>*{position:relative;z-index:1}
-.vw-title{font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.16}
-.vw-scope{font-size:13.5px;color:var(--mut);line-height:1.6}
-.vw-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(max-width:520px){.vw-facts{grid-template-columns:1fr}}
-.vw-facts div{background:rgba(148,163,184,.06);border:1px solid var(--line2);border-radius:12px;padding:11px 13px}
-.vw-facts span{display:block;font-size:10.5px;font-family:var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);margin-bottom:4px}
-.vw-facts b{font-size:14px}
-.vw-photo{display:flex;align-items:center;gap:10px;padding:14px;border:1px dashed var(--line);border-radius:12px;
-  font-size:12px;color:var(--mut2);line-height:1.45;background:rgba(148,163,184,.03)}
-.vw-photo svg{flex-shrink:0;color:var(--hue,#22d3ee);opacity:.9}
-.vw-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
-  background:rgba(5,8,15,.82);border:1px solid var(--line);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
-.vw-nav.prev{left:8px}.vw-nav.next{right:8px}
-@media(max-width:600px){.vw-nav{top:auto;bottom:-4px;transform:none;width:40px;height:40px}.vw-nav.prev{left:12px}.vw-nav.next{right:12px}}
-.vw-foot{flex-shrink:0;border-top:1px solid var(--line2);background:rgba(5,8,15,.92);padding:13px 16px calc(13px + env(safe-area-inset-bottom));
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.vw-foot .meta{flex:1;min-width:170px;font-size:12.5px;color:var(--mut)}
-.vw-foot .meta b{color:var(--ink);display:block;font-size:13.5px}
-.vw-foot .meta i{font-style:normal;font-family:var(--fm);color:var(--am)}
-@media(max-width:600px){.vw-foot{padding-left:60px;padding-right:60px}}
+  <!-- Schema.org: LocalBusiness + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://bur48.ru/#organization",
+        "name": "Буровые технологии",
+        "url": "https://bur48.ru/",
+        "logo": "https://bur48.ru/assets/img/logo.svg",
+        "image": "https://bur48.ru/assets/img/park.jpg",
+        "description": "Бурение песчаных и артезианских скважин, обустройство, ремонт, сервисное обслуживание, водоснабжение и водоочистка в Липецке и Липецкой области.",
+        "telephone": [
+          "+7-910-742-78-68",
+          "+7-4742-39-78-68"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "RU",
+          "addressRegion": "Липецкая область",
+          "addressLocality": "Липецк",
+          "streetAddress": "Трубный проезд, 7"
+        },
+        "areaServed": {
+          "@type": "AdministrativeArea",
+          "name": "Липецкая область"
+        },
+        "priceRange": "от 2 800 ₽/м"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://bur48.ru/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как рассчитывается итоговая стоимость бурения скважины?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Предварительно мы оцениваем ориентировочную глубину по геологии вашего района Липецкой области. Итоговая сумма рассчитывается по фактически пробуренным метрам после вскрытия водоносного горизонта и замера."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чем отличается песчаная скважина от артезианской?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Песчаная скважина бурится на верхний песчаный водоносный горизонт, обычно имеет меньшую глубину и подходит для дачи или небольшого дома. Артезианская (на известняк) глубже, обеспечивает более стабильный дебит и рассчитана на круглогодичное водоснабжение с высоким расходом."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько времени занимает бурение и обустройство?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Точный срок зависит от глубины, геологического разреза и выбранного варианта обустройства. Выезд инженера для осмотра подъезда и разметки точки бурения выполняется бесплатно, после чего согласовывается график работ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли бурить скважину зимой или в межсезонье?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, полноприводная буровая техника позволяет выполнять работы круглый год. Зимой промёрзший грунт дополнительно упрощает заезд тяжёлой техники на участок без повреждения газона и дорожек."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что нужно подготовить на участке до приезда буровой бригады?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Необходимо обеспечить подъезд шириной не менее 3–3,5 м, свободное пространство над точкой бурения без линий электропередач и, при наличии, указать прохождение подземных коммуникаций. Детали инженер уточняет на бесплатном осмотре."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-#faq{padding:26px 0 8px;--sec:var(--am)}
-.faq-list{max-width:860px;margin-top:16px}
-details.q{background:var(--glass);border:1px solid var(--line2);border-radius:12px;margin-bottom:8px;overflow:hidden}
-details.q[open]{border-color:rgba(34,211,238,.5)}
-details.q summary{padding:13px 15px;cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
-details.q summary::-webkit-details-marker{display:none}
-details.q summary::after{content:'+';color:var(--cy);font-size:18px;line-height:1}
-details.q[open] summary::after{transform:rotate(45deg)}
-details.q .a{padding:0 15px 14px;font-size:13.5px;color:var(--mut)}
-#contacts{padding:22px 0 28px;--sec:var(--mg)}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
-.ccard{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:19px;position:relative;overflow:hidden;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 50px -26px rgba(0,0,0,.85)}
-.ccard::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.12),transparent 28%)}
-.ccard h3{font-size:15px;margin-bottom:11px;position:relative}
-.tel{font-family:var(--fm);font-size:19px;color:var(--ink);display:block;margin:3px 0;letter-spacing:-.02em;position:relative}
-.crow{font-size:13px;color:var(--mut);margin-top:8px;display:flex;gap:9px;align-items:flex-start;position:relative}
-.crow svg{flex-shrink:0;margin-top:3px}
-.cbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative}
-.cbtns .btn{flex:1;min-width:108px}
-.chint{font-size:11.5px;color:var(--mut2);margin-top:9px;position:relative;line-height:1.45}
-.geo-chips{display:flex;gap:6px;flex-wrap:wrap;position:relative}
-.geo-chips span{font-size:12px;background:rgba(148,163,184,.07);border:1px solid var(--line2);padding:4px 11px;border-radius:999px;color:var(--mut)}
-.geo-chips span.main{border-color:rgba(34,211,238,.5);color:var(--cy)}
-footer{border-top:1px solid var(--line2);padding:20px 0 24px;font-size:12px;color:var(--mut2);position:relative}
-footer::before{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--vi),transparent);opacity:.5}
-.frow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-.linkbtn{background:none;border:none;color:var(--cy);cursor:pointer;font-size:12px;text-decoration:underline;padding:0}
-#ebar{position:fixed;left:0;right:0;bottom:0;z-index:70;height:calc(var(--bar) + env(safe-area-inset-bottom));
-  padding:0 0 env(safe-area-inset-bottom);background:rgba(5,8,15,.98);border-top:1px solid var(--line)}
-#ebar::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg),var(--am))}
-.ebar-in{height:var(--bar);display:flex;align-items:center;gap:12px}
-.ebar-sum{flex:1;min-width:0}
-.ebar-sum .l1{font-size:11px;color:var(--mut2);font-family:var(--fm);letter-spacing:.06em;text-transform:uppercase;
-  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ebar-sum .l1 b{color:var(--cy)}
-.ebar-sum .l2{font-family:var(--fm);font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ebar-sum .l2 small{font-size:11px;color:var(--am);font-weight:600}
-#ebar.pulse .l2{animation:bump .5s}
-@keyframes bump{30%{transform:scale(1.06);color:var(--cy)}}
-.ebar-cta{display:flex;gap:8px;flex-shrink:0;align-items:center}
-@media(max-width:480px){.ebar-sum .l2{font-size:17px}.ebar-cta .ib.tg{display:none}}
-#scrim{position:fixed;inset:0;background:rgba(3,5,10,.72);z-index:90;opacity:0;pointer-events:none;transition:.28s}
-#scrim.on{opacity:1;pointer-events:auto}
-#sheet{position:fixed;z-index:100;left:0;right:0;bottom:0;height:min(92dvh,860px);
-  background:linear-gradient(180deg,rgba(12,20,36,.99),rgba(5,8,15,.99));
-  border:1px solid var(--line);border-bottom:none;border-radius:22px 22px 0 0;display:flex;flex-direction:column;
-  transform:translateY(103%);transition:transform .42s cubic-bezier(.3,.9,.3,1);box-shadow:0 -30px 80px -30px #000}
-#sheet::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mg))}
-#sheet.on{transform:none}
-@media(min-width:760px){
-  #sheet{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-46%) scale(.97);width:min(640px,calc(100vw - 40px));
-    height:min(84dvh,820px);border-radius:20px;border-bottom:1px solid var(--line);opacity:0;pointer-events:none}
-  #sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-  #sheet::before{border-radius:20px 20px 0 0}
-}
-.sh-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line2);flex-shrink:0}
-.back{display:inline-flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--line);color:var(--ink);
-  padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:.18s}
-.sh-head .t{flex:1;min-width:0}
-.sh-head .t b{font-size:15.5px;display:block;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-head .t span{font-size:11px;color:var(--mut2);font-family:var(--fm);letter-spacing:.08em;text-transform:uppercase}
-.sh-x{width:33px;height:33px;border-radius:11px;background:var(--glass);border:1px solid var(--line);color:var(--mut);cursor:pointer;flex-shrink:0;font-size:15px}
-.sh-body{flex:1;overflow-y:auto;padding:17px;overscroll-behavior:contain}
-.sh-foot{flex-shrink:0;border-top:1px solid var(--line2);padding:13px 16px calc(13px + env(safe-area-inset-bottom));background:rgba(5,8,15,.6)}
-.sh-foot .row{display:flex;align-items:center;gap:12px}
-.sh-foot .pr{flex:1;min-width:0}
-.sh-foot .pr .a{font-family:var(--fm);font-size:22px;font-weight:700;color:var(--cy);letter-spacing:-.02em;line-height:1.1}
-.sh-foot .pr .a.bump{animation:bump .45s}
-.sh-foot .pr .b{font-size:11px;color:var(--mut2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sh-intro{font-size:14px;color:var(--mut);margin-bottom:13px}
-.specs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}
-.specs span{font-size:11.5px;background:rgba(148,163,184,.07);border:1px solid var(--line2);padding:4px 10px;border-radius:999px;color:var(--mut)}
-.specs b{color:var(--ink);font-family:var(--fm);font-weight:600}
-.qstep{margin-bottom:17px}
-.qstep .qh{display:flex;align-items:center;gap:9px;margin-bottom:9px}
-.qstep .qn{width:24px;height:24px;border-radius:8px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
-  border:1px solid var(--hue,var(--cy));color:var(--hue,var(--cy));font-family:var(--fm);font-size:11px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.qstep .qh b{font-size:14px}
-.opts{display:grid;gap:8px}
-.opts.two{grid-template-columns:1fr 1fr}
-@media(max-width:430px){.opts.two{grid-template-columns:1fr}}
-.opt{display:flex;align-items:flex-start;gap:10px;background:var(--glass);border:1px solid var(--line2);border-radius:13px;
-  padding:12px 13px;cursor:pointer;text-align:left;transition:.18s;width:100%;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
-  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.opt.on{border-color:var(--hue,var(--cy));background:linear-gradient(150deg,color-mix(in srgb,var(--hue,var(--cy)) 14%,transparent),rgba(255,255,255,.03));
-  box-shadow:inset 0 0 0 1px var(--hue,var(--cy)),inset 0 1px 0 rgba(255,255,255,.18)}
-.opt .rd{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut2);flex-shrink:0;margin-top:2px;position:relative;transition:.18s}
-.opt.on .rd{border-color:var(--hue,var(--cy))}
-.opt.on .rd::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--hue,var(--cy))}
-.opt .ck{width:18px;height:18px;border-radius:6px;border:2px solid var(--mut2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:.18s}
-.opt.on .ck{border-color:var(--hue,var(--cy));background:var(--hue,var(--cy))}
-.opt.on .ck::after{content:'✓';font-size:11px;font-weight:800;color:#041018}
-.opt .tx{flex:1;min-width:0;overflow-wrap:anywhere}
-.opt .tx b{font-size:13.5px;display:block}
-.opt .tx small{font-size:11.5px;color:var(--mut2);display:block;line-height:1.4;margin-top:1px}
-.opt .pp{font-family:var(--fm);font-size:12.5px;color:var(--hue,var(--cy));font-weight:700;white-space:nowrap;flex-shrink:0}
-.slider-row{display:flex;align-items:center;gap:13px;padding:4px 0}
-.slider-row input{flex:1}
-.slider-row .sv{font-family:var(--fm);font-size:16px;font-weight:700;color:var(--hue,var(--cy));min-width:66px;text-align:right}
-.qhint{font-size:11.5px;color:var(--mut2);margin-top:6px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:none;cursor:pointer;--p:50%}
-input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;
-  background:linear-gradient(90deg,var(--hue,var(--cy)) 0 var(--p),rgba(148,163,184,.14) var(--p) 100%);
-  box-shadow:inset 0 2px 5px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.08)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;margin-top:-7px;
-  background:radial-gradient(circle at 32% 28%,#ffffff 0%,var(--hue,var(--cy)) 48%,color-mix(in srgb,var(--hue,var(--cy)) 40%,#000) 100%);
-  border:2px solid rgba(255,255,255,.85);
-  box-shadow:0 7px 14px rgba(0,0,0,.6),0 0 16px var(--hue,var(--cy)),inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.6)}
-input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:rgba(148,163,184,.14);box-shadow:inset 0 2px 5px rgba(0,0,0,.7)}
-input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--hue,var(--cy))}
-input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,var(--hue,var(--cy)) 60%);border:2px solid #fff;box-shadow:0 7px 14px rgba(0,0,0,.6),0 0 16px var(--hue,var(--cy))}
-.stepper{display:flex;align-items:center;gap:11px}
-.stepper button{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:18px;font-weight:700;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 6px 14px -6px rgba(0,0,0,.6);transition:.16s}
-.stepper .sv{font-family:var(--fm);font-size:17px;font-weight:700;min-width:42px;text-align:center;color:var(--hue,var(--cy))}
-.qnote{font-size:12px;color:var(--mut2);background:rgba(245,181,68,.06);border:1px solid rgba(245,181,68,.28);border-radius:11px;padding:10px 13px;margin-top:4px}
-.eitem{background:var(--glass);border:1px solid var(--line2);border-left:3px solid var(--hue,var(--cy));border-radius:13px;padding:13px 14px;margin-bottom:9px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden}
-.eitem .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.eitem b{font-size:14px;overflow-wrap:anywhere}
-.eitem .pp{font-family:var(--fm);font-size:14px;font-weight:700;color:var(--hue,var(--cy));white-space:nowrap}
-.eitem .params{font-size:12px;color:var(--mut2);margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
-.eitem .acts{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
-.eitem .acts button{background:rgba(148,163,184,.07);border:1px solid var(--line2);color:var(--mut);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:11.5px;transition:.15s}
-.etotal{background:linear-gradient(150deg,rgba(34,211,238,.1),rgba(139,92,246,.08),rgba(232,121,249,.06));border:1px solid var(--line);border-radius:14px;padding:15px;margin:13px 0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-.etotal .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut);padding:3px 0}
-.etotal .r.big{font-size:15px;color:var(--ink);border-top:1px solid var(--line2);margin-top:7px;padding-top:10px}
-.etotal .r.big b{font-family:var(--fm);font-size:22px;color:var(--cy)}
-.etotal .r b{font-family:var(--fm)}
-.msg-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.msg-hint{font-size:11px;color:var(--mut2);margin-top:8px;line-height:1.4}
-.empty{text-align:center;padding:28px 10px;color:var(--mut2)}
-.empty svg{margin:0 auto 13px;opacity:.7}
-.empty p{font-size:14px;margin-bottom:15px}
-.empty .quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:5px}
-.field label i{color:var(--rd);font-style:normal}
-.field input{width:100%;background:rgba(4,6,12,.6);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:16px;
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.4);transition:.18s}
-.field input:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.14),inset 0 2px 6px rgba(0,0,0,.4);outline:none}
-.field.err input{border-color:var(--rd);box-shadow:0 0 0 3px rgba(251,113,133,.14)}
-.emsg{display:none;color:#ffb4c0;font-size:11.5px;margin-top:4px}
-.field.err .emsg{display:block}
-.consent{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--mut2);cursor:pointer;margin:2px 0 13px}
-.consent input{width:17px;height:17px;flex-shrink:0;margin-top:2px;accent-color:var(--cy)}
-.consent.err{color:#ffb4c0}
-.success .okico{width:56px;height:56px;border-radius:50%;background:linear-gradient(140deg,var(--gr),var(--cy));display:flex;align-items:center;justify-content:center;margin-bottom:13px}
-.success h3{font-size:18px;margin-bottom:6px}
-.success p{font-size:13.5px;color:var(--mut)}
-.success .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.pstep{display:flex;gap:13px;padding:10px 0}
-.pstep .n{width:40px;height:40px;border-radius:12px;background:var(--glass);border:1px solid rgba(34,211,238,.4);color:var(--cy);font-family:var(--fm);font-weight:700;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.pstep b{font-size:14.5px;display:block}
-.pstep p{font-size:13px;color:var(--mut)}
-#toasts{position:fixed;right:12px;bottom:calc(var(--bar) + 12px + env(safe-area-inset-bottom));z-index:150;display:grid;gap:8px;max-width:min(360px,calc(100vw - 24px))}
-@media(max-width:760px){#toasts{left:12px;right:12px;max-width:none}}
-.toast{background:rgba(12,20,36,.97);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:12px;
-  padding:11px 13px;font-size:13px;display:flex;gap:10px;align-items:center;box-shadow:0 16px 40px -18px #000;animation:tin .3s}
-.toast.ok{border-left-color:var(--gr)}.toast.warn{border-left-color:var(--am)}.toast.bad{border-left-color:var(--rd)}
-.toast button{background:none;border:1px solid var(--line);color:var(--cy);padding:3px 10px;border-radius:999px;cursor:pointer;font-size:11.5px;white-space:nowrap}
-.toast.out{animation:tout .28s forwards}
-@keyframes tin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes tout{to{opacity:0;transform:translateY(14px)}}
-.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;z-index:110;
-  width:min(600px,calc(100vw - 28px));max-height:80dvh;overflow:auto;background:linear-gradient(170deg,rgba(12,20,36,.99),rgba(5,8,15,.99));
-  border:1px solid var(--line);border-radius:18px;padding:23px;transition:.28s}
-.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
-.modal h3{font-size:17px;margin-bottom:10px}
-.modal p{font-size:13px;color:var(--mut);margin-bottom:8px}
-.modal p b{color:var(--ink)}
-.modal .cr{display:flex;justify-content:flex-end;margin-top:12px}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  .rv{opacity:1;transform:none}
-  .float,.stat{animation:none}
-}
-</style>
+  <!--
+    Яндекс.Метрика: после уточнения ID счётчика замените [НУЖНО УТОЧНИТЬ]
+    на числовой ID и раскомментируйте стандартный код счётчика, а также
+    укажите этот же ID в js/data.js (METRIKA_ID).
+  -->
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="maxg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2f7bff"/><stop offset=".5" stop-color="#5b5bf0"/><stop offset="1" stop-color="#8a3ff0"/>
-    </linearGradient>
-    <symbol id="maxBadge" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="24" fill="url(#maxg)"/>
-      <path fill="#fff" fill-rule="evenodd" d="M24 9.5c8.3 0 14.5 5.8 14.5 13 0 7.2-6.2 13-14.5 13-1.7 0-3.3-.2-4.8-.7L11.5 38.5l1.8-6.6c-2.4-2.4-3.8-5.6-3.8-9.4 0-7.2 6.2-13 14.5-13Zm0 7.6c-3.4 0-6.1 2.5-6.1 5.6s2.7 5.6 6.1 5.6 6.1-2.5 6.1-5.6-2.7-5.6-6.1-5.6Z"/>
-    </symbol>
-    <symbol id="pinIcon" viewBox="0 0 14 14">
-      <path d="M7 1.4c2.5 0 4.4 1.9 4.4 4.3 0 3-4.4 6.9-4.4 6.9S2.6 8.7 2.6 5.7C2.6 3.3 4.5 1.4 7 1.4Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="7" cy="5.7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    </symbol>
-    <symbol id="camIcon" viewBox="0 0 18 18">
-      <path d="M2 5.5h3l1.2-1.8h5.6L13 5.5h3v9H2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-      <circle cx="9" cy="10" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4"/>
-    </symbol>
-  </defs>
-</svg>
-<div class="cosmos" aria-hidden="true"></div>
-<div class="hudgrid" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
 
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#top">
-      <span class="mark"><svg width="18" height="18" viewBox="0 0 30 30" fill="none"><path d="M15 4l5 8h-3v9h-4v-9h-3z" fill="#f5b544"/><path d="M8 23h14M8 26h14" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/></svg></span>
-      <span>Буровые технологии<small>Липецк · bur48.ru</small></span>
-    </a>
-    <nav id="nav" aria-label="Разделы">
-      <a href="#works">Виды работ</a>
-      <a href="#portfolio">Объекты</a>
-      <button data-open="process">Как работаем</button>
-      <a href="#faq">Вопросы</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <div class="hact">
-      <a class="htel" href="tel:+74742397868">+7 (4742) 39-78-68</a>
-      <button class="ib tg" data-tg aria-label="Telegram" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3.1 14.6c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.2 12.9l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.4 1z"/></svg></button>
-      <button class="ib mx" data-mx aria-label="MAX" title="MAX"><svg class="maxic"><use href="#maxBadge"/></svg></button>
-      <button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
-    </div>
-  </div>
-  <div id="prog"></div>
-</header>
+  <!-- ================= 1. ШАПКА ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Буровые технологии — на главную">
+        <img class="brand-logo" src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span class="brand-text">
+          <strong class="brand-name">Буровые технологии</strong>
+          <span class="brand-sub">Липецк и область</span>
+        </span>
+      </a>
 
-<main>
-<section id="top">
-  <div class="wrap hero">
-    <div>
-      <span class="hbadge rv"><i class="dot"></i> Выезд специалиста на участок — бесплатно</span>
-      <h1 class="rv" data-d="50">Скважина и вода в доме <span class="w">под ключ</span> — <span class="s">без посредников</span></h1>
-      <p class="hsub rv" data-d="100">Бурение на песок и известняк, обустройство кессоном, водоочистка и ввод в дом по Липецкой области. Фиксируем условия в договоре, оплата бурения — по фактической глубине.</p>
-      <div class="hcta rv" data-d="150">
-        <a class="btn btn-p" href="#works">Рассчитать стоимость</a>
-        <a class="btn btn-g" href="tel:+74742397868">Позвонить</a>
-      </div>
-      <div class="htrust rv" data-d="200">
-        <span><b>900+</b> объектов</span><span>допуск <b>СРО</b></span><span><b>4,9</b> на Яндекс.Картах</span><span>гарантия <b>до 5 лет</b></span><span>рассрочка <b>0%</b></span>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#depth-map">Карта глубин</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#fleet">Автопарк</a></li>
+          <li><a href="#portfolio">Объекты</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-phones">
+          <a class="phone-main num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a>
+          <a class="phone-sub num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a>
+        </div>
+        <a class="btn btn-primary btn-sm header-cta" href="#contact">Рассчитать</a>
+        <button
+          class="burger-btn"
+          type="button"
+          id="burger-btn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
 
-    <div class="dmap rv" data-d="120" id="dmap">
-      <div class="dm-head">
-        <span class="dm-badge"><i></i><span>КАРТА ГЛУБИН · ЛИПЕЦКАЯ ОБЛАСТЬ</span></span>
-        <span class="dm-base">БАЗА 900+</span>
-      </div>
-      <div class="dm-ctrl">
-        <label class="dm-sel" for="dmDistrict">
-          <span>Район бурения</span>
-          <select id="dmDistrict"></select>
-        </label>
-        <div class="dm-tabs" id="dmTabs" role="tablist" aria-label="Водоносный горизонт">
-          <button type="button" role="tab" data-h="sand" class="on" aria-selected="true">На песок</button>
-          <button type="button" role="tab" data-h="art" aria-selected="false">Артезианская</button>
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <nav aria-label="Мобильная навигация">
+          <ul class="mobile-nav-list">
+            <li><a href="#depth-map">Карта глубин Липецкой области</a></li>
+            <li><a href="#services">Виды работ и сметы</a></li>
+            <li><a href="#fleet">Собственный автопарк</a></li>
+            <li><a href="#portfolio">Портфолио объектов</a></li>
+            <li><a href="#guarantees">Цифры и гарантии</a></li>
+            <li><a href="#faq">Частые вопросы</a></li>
+            <li><a href="#contact">Выезд инженера и контакты</a></li>
+          </ul>
+        </nav>
+
+        <div class="mobile-menu-services">
+          <p class="mobile-menu-label">Страницы услуг</p>
+          <div class="mobile-service-links">
+            <a href="services/burenie-skvazhin.html">Бурение скважин</a>
+            <a href="services/obustroistvo.html">Обустройство</a>
+            <a href="services/remont-skvazhin.html">Ремонт скважин</a>
+            <a href="services/servis.html">Сервис</a>
+            <a href="services/vodosnabzhenie.html">Водоснабжение</a>
+            <a href="services/vodoochistka.html">Водоочистка</a>
+          </div>
+        </div>
+
+        <div class="mobile-menu-contacts">
+          <a class="btn btn-primary btn-block" href="#contact">Заказать бесплатный выезд инженера</a>
+          <div class="mobile-phone-row">
+            <a class="phone-pill num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a>
+            <a class="phone-pill num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a>
+          </div>
+          <p class="mobile-note">г. Липецк, Трубный проезд, 7 · Мессенджеры: [НУЖНО УТОЧНИТЬ]</p>
         </div>
       </div>
-      <div class="dm-scheme">
-        <div class="dm-ruler" id="dmRuler" aria-hidden="true"></div>
-        <div class="dm-field" id="dmField" role="img" aria-label="Инженерный разрез грунта с обсадной колонной и отметкой водоносного горизонта">
-          <div class="dm-layer soil" id="dmL0"><b>Почва · глина</b></div>
-          <div class="dm-layer sand" id="dmL1"><b>Песчаный горизонт</b></div>
-          <div class="dm-layer clay" id="dmL2"><b>Водоупор</b></div>
-          <div class="dm-layer rock" id="dmL3"><b>Известняк</b></div>
-          <div class="dm-grid"></div>
-          <div class="dm-aq" id="dmAq"></div>
-          <div class="dm-casing" id="dmCasing"><i></i></div>
-          <div class="dm-water" id="dmWater"><span class="dm-wlabel" id="dmWLabel">~35 м</span></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ================= 2. HERO + ПЛАШКА БЫСТРОГО РАСЧЁТА ================= -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media" id="hero-media">
+        <!-- Технический фолбэк-слой виден сразу, пока видео/постер не загружены или при prefers-reduced-motion -->
+        <div class="hero-fallback-bg" aria-hidden="true"></div>
+
+        <!--
+          Источники видео (assets/video/hero-desktop.mp4 и assets/video/hero-mobile.mp4)
+          подключаются через matchMedia в js/main.js до старта загрузки.
+        -->
+        <video
+          id="hero-video"
+          class="hero-video"
+          muted
+          playsinline
+          preload="none"
+          poster="assets/video/hero-poster.webp"
+          data-src-desktop="assets/video/hero-desktop.mp4"
+          data-src-mobile="assets/video/hero-mobile.mp4"
+          aria-hidden="true"
+        ></video>
+
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <p class="eyebrow">Собственная техника · Липецк и Липецкая область</p>
+          <h1 class="hero-title" id="hero-title">
+            Бурение и обустройство скважин под ключ
+          </h1>
+          <p class="hero-offer">
+            Без посредников · Оплата по факту глубины · Выезд инженера бесплатно
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#depth-map">Рассчитать глубину и смету</a>
+            <a class="btn btn-outline-light btn-lg num" href="tel:+79107427868" data-ym-goal="phone_click">
+              +7 910 742-78-68
+            </a>
+          </div>
+
+          <div class="hero-meta-row">
+            <span class="hero-badge"><strong class="num">от 2 800 ₽/м</strong> ориентир бурения</span>
+            <span class="hero-badge"><strong class="num">900+</strong> объектов в регионе</span>
+            <button class="hero-replay-btn" id="hero-replay-btn" type="button" hidden>
+              Повторить видео
+            </button>
+          </div>
         </div>
       </div>
-      <div class="dm-legend">
-        <span><i style="background:#3a2d17"></i>Почва / глина</span>
-        <span><i style="background:#4b3a1d"></i>Песок</span>
-        <span><i style="background:#27343e"></i>Известняк</span>
+
+      <!-- Горизонтальная плашка быстрого расчёта на стыке первого экрана -->
+      <div class="container quick-bar-wrap">
+        <form class="quick-bar" id="quick-calc-form" aria-label="Быстрый расчёт параметров скважины">
+          <div class="quick-field">
+            <label for="quick-district">Район Липецкой области</label>
+            <select id="quick-district" name="district">
+              <option value="lipetsky">Липецкий район</option>
+              <option value="gryazinsky">Грязинский район</option>
+              <option value="zadonsky">Задонский район</option>
+              <option value="eletsky">Елецкий район</option>
+              <option value="usmansky">Усманский район</option>
+              <option value="lebedyansky">Лебедянский район</option>
+              <option value="dobrovsky">Добровский район</option>
+            </select>
+          </div>
+
+          <div class="quick-field">
+            <label for="quick-type">Тип скважины</label>
+            <select id="quick-type" name="wellType">
+              <option value="sand">На песок</option>
+              <option value="artesian" selected>Артезианская (на известняк)</option>
+            </select>
+          </div>
+
+          <div class="quick-field">
+            <label for="quick-setup">Обустройство</label>
+            <select id="quick-setup" name="setup">
+              <option value="none">Только бурение</option>
+              <option value="adapter" selected>Скважинный адаптер</option>
+              <option value="caisson">Кессон под ключ</option>
+              <option value="summer">Летний вариант</option>
+            </select>
+          </div>
+
+          <div class="quick-submit">
+            <button class="btn btn-primary btn-block" type="submit">Показать расчёт</button>
+          </div>
+        </form>
       </div>
-      <div class="dm-tel">
-        <div class="dm-cell"><span>Глубина</span><b id="dmDepth">25–45 м</b></div>
-        <div class="dm-cell"><span>Дебит</span><b id="dmDebit">0,5–1,5 м³/ч</b></div>
-        <div class="dm-cell"><span>Срок работ</span><b id="dmTerm">1–2 дня</b></div>
-        <div class="dm-cell price"><span>Ориентир цены</span><b id="dmPrice">от 98 000 ₽</b></div>
-      </div>
-      <button class="btn btn-p btn-bl" type="button" id="dmCalc">Рассчитать для этого района</button>
-      <p class="dm-note">Ориентировочные данные по базе объектов. Точная глубина определяется при бурении.</p>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section id="works">
-  <div class="wrap">
-    <div class="shead rv"><h2>Виды работ — <em>выберите карточку</em></h2><p>В каждой карточке — калькулятор по действующему прайсу. Несколько работ складываются в общую смету внизу экрана.</p></div>
-    <div class="grid" id="grid"></div>
-    <div class="strip">
-      <div class="stat rv" style="--hue:var(--am);--fd:-1s"><div class="ring"><svg viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="25" fill="none" stroke-width="4"/><circle class="fg" cx="30" cy="30" r="25" fill="none" stroke-width="4" data-pct="92" stroke-dasharray="157" stroke-dashoffset="157"/></svg><span class="rv2">900+</span></div><div class="tx"><b>Объектов</b><span>выполнено по Липецкой области</span></div></div>
-      <div class="stat rv" data-d="50" style="--hue:var(--cy);--fd:-2s"><div class="ring"><svg viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="25" fill="none" stroke-width="4"/><circle class="fg" cx="30" cy="30" r="25" fill="none" stroke-width="4" data-pct="98" stroke-dasharray="157" stroke-dashoffset="157"/></svg><span class="rv2">4,9</span></div><div class="tx"><b>Рейтинг</b><span>39 оценок, 33 отзыва · <a href="https://yandex.ru/maps/org/burovyye_tekhnologii/1390758656/reviews/" target="_blank" rel="noopener">читать</a></span></div></div>
-      <div class="stat rv" data-d="100" style="--hue:var(--gr);--fd:-3s"><div class="ring"><svg viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="25" fill="none" stroke-width="4"/><circle class="fg" cx="30" cy="30" r="25" fill="none" stroke-width="4" data-pct="70" stroke-dasharray="157" stroke-dashoffset="157"/></svg><span class="rv2">5 лет</span></div><div class="tx"><b>Гарантия</b><span>на скважины до 5 лет, на монтаж до 3</span></div></div>
-      <div class="stat rv" data-d="150" style="--hue:var(--mg);--fd:-4s"><div class="ring"><svg viewBox="0 0 60 60"><circle class="tr" cx="30" cy="30" r="25" fill="none" stroke-width="4"/><circle class="fg" cx="30" cy="30" r="25" fill="none" stroke-width="4" data-pct="100" stroke-dasharray="157" stroke-dashoffset="157"/></svg><span class="rv2">0%</span></div><div class="tx"><b>Рассрочка</b><span>беспроцентная на все услуги</span></div></div>
-    </div>
-    <div class="trust2">
-      <div class="hl ok rv"><b>Гарантии документально</b>На пробуренные скважины — до 5 лет, на насосы — гарантия завода-изготовителя, на монтаж водопровода, водоочистки и канализации — до 3 лет. Если при предварительном бурении горизонт не найден — вы оплачиваете только геологоразведку.</div>
-      <div class="hl steel rv" data-d="60"><b>Портфолио и фото объектов</b>900+ выполненных объектов: бытовые и промышленные скважины, обустройство, вода и канализация. Реальные фото установок и бригады — в портфолио на <a href="https://bur48.ru/" target="_blank" rel="noopener">bur48.ru</a>.</div>
-    </div>
-  </div>
-</section>
-
-<section id="portfolio">
-  <div class="wrap">
-    <div class="pf-head rv">
-      <div>
-        <h2>Выполненные объекты — <em>типовые кейсы</em></h2>
-        <p>Работы по районам Липецкой области с ключевыми параметрами. Карточки демонстрационные: в рабочей версии сюда встают реальные фотографии, адреса и даты сдачи объектов.</p>
-      </div>
-    </div>
-    <div class="pf-chips rv" id="pfChips">
-      <button class="pf-chip on" data-cat="all">Все</button>
-      <button class="pf-chip" data-cat="drill">Бурение</button>
-      <button class="pf-chip" data-cat="setup">Обустройство</button>
-      <button class="pf-chip" data-cat="home">Вода в дом</button>
-      <span class="pf-count" id="pfCount">6 объектов</span>
-    </div>
-    <div class="pf-grid" id="pfGrid"></div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <span class="eye rv">Вопросы и ответы</span>
-    <h2 class="rv" data-d="40">Из практики компании — <em>без воды</em></h2>
-    <div class="faq-list">
-      <details class="q rv" open><summary>Песчаная или артезианская — что выбрать?</summary><div class="a">Песчаная (15–60 м) дешевле, бурится 1–2 дня, даёт 0,5–1,5 м³/ч — хватит даче или небольшому дому, вода чаще техническая, служит 5–30 лет. Артезианская (20–150 м) дороже, 3–7 дней, 2–9 м³/ч, вода чище, служит 30–70 лет, не заиливается и почти всегда ремонтопригодна. Для ПМЖ обычно рекомендуем известняк.</div></details>
-      <details class="q rv"><summary>Как определяется глубина?</summary><div class="a">По гидрогеологическим картам, геофизике, соседним скважинам и нашей базе объектов. Точный горизонт показывает предварительное бурение. Если горизонт не найден — оплачивается только геологоразведка.</div></details>
-      <details class="q rv"><summary>Нужно ли электричество и много ли места?</summary><div class="a">Оборудование автономное, к вашей сети не подключается. Площадка: фильтровая около 2×3 м, артезианская от 2×6 м. Малогабаритные установки проходят без сноса забора и вырубки деревьев.</div></details>
-      <details class="q rv"><summary>Можно ли бурить зимой?</summary><div class="a">Да, зима — лучшее время: промёрзший грунт не оставляет следов от техники. Артезианскую бурим круглый год с одинаковым качеством.</div></details>
-      <details class="q rv"><summary>Нужны ли разрешения?</summary><div class="a">Частные скважины сейчас не лицензируются. Для юрлиц возможна регистрация и лицензия на недропользование с зоной санитарной охраны 30 м — сопровождаем.</div></details>
-      <details class="q rv"><summary>Обустраиваете чужую скважину?</summary><div class="a">Да. Если паспорта нет — выясним параметры опытным путём. Добуривать чужие скважины не беремся. Делаем ремонт, телеинспекцию, дезинфекцию, тампонаж.</div></details>
-      <details class="q rv"><summary>Вода краснеет и пахнет сероводородом</summary><div class="a">Это неокисленное железо и сероводород. Убираем фильтрующим оборудованием: ионообменная колонна до 1 500 л/ч с монтажом и настройкой — 110 000 ₽. Анализ воды покажет, что именно нужно.</div></details>
-      <details class="q rv"><summary>Какие насосы используете?</summary><div class="a">Grundfos (Дания) и Pedrollo (Италия), с гарантией завода-изготовителя. Подбираем под параметры скважины. Насосная станция поднимает воду, если уровень не глубже 8 м, иначе нужен глубинный.</div></details>
-    </div>
-  </div>
-</section>
-
-<section id="contacts">
-  <div class="wrap">
-    <span class="eye rv">Связь и география</span>
-    <h2 class="rv" data-d="50">Липецк и вся область — <em>и соседние регионы</em></h2>
-    <div class="cgrid">
-      <div class="ccard rv" data-d="100">
-        <h3>Связаться напрямую</h3>
-        <a class="tel" href="tel:+74742397868">+7 (4742) 39-78-68</a>
-        <a class="tel" href="tel:+79107427868">+7 (910) 742-78-68</a>
-        <div class="crow"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="#22d3ee" stroke-width="1.6"><rect x="1.5" y="3" width="11" height="8" rx="1.5"/><path d="M1.5 4l5.5 4 5.5-4"/></svg><a href="mailto:info@bur48.ru">info@bur48.ru</a></div>
-        <div class="crow"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="#f5b544" stroke-width="1.6"><use href="#pinIcon"/></svg><span>Липецк, Трубный проезд, 7, офис 316 · 09:00–19:00</span></div>
-        <div class="cbtns">
-          <button class="btn btn-mx" data-mx><svg class="maxic"><use href="#maxBadge"/></svg> Написать в MAX</button>
+    <!-- ================= 3. КАРТА ГЛУБИН И РАЗРЕЗ ГРУНТА ================= -->
+    <section class="section section-white" id="depth-map" aria-labelledby="depth-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Геология региона</p>
+            <h2 class="section-title" id="depth-title">Карта глубин и разрез грунта</h2>
+          </div>
+          <p class="section-lead">
+            Выберите район Липецкой области и тип водоносного горизонта — покажем ориентир глубины, дебита и стоимости бурения.
+          </p>
         </div>
-        <div class="cbtns">
-          <button class="btn btn-g btn-xs" data-tg>Telegram</button>
-          <button class="btn btn-g btn-xs" data-wa>WhatsApp</button>
-          <a class="btn btn-g btn-xs" href="tel:+74742397868">Позвонить</a>
+
+        <div class="depth-layout">
+          <!-- Левая колонка: управление + показатели -->
+          <div class="depth-panel">
+            <div class="depth-controls">
+              <div class="field-group">
+                <label class="field-label" for="depth-district-select">Район области</label>
+                <select class="select-control" id="depth-district-select">
+                  <option value="lipetsky">Липецкий район</option>
+                  <option value="gryazinsky">Грязинский район</option>
+                  <option value="zadonsky">Задонский район</option>
+                  <option value="eletsky">Елецкий район</option>
+                  <option value="usmansky">Усманский район</option>
+                  <option value="lebedyansky">Лебедянский район</option>
+                  <option value="dobrovsky">Добровский район</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Тип скважины</span>
+                <div class="segmented" role="group" aria-label="Выбор типа скважины">
+                  <button class="segmented-btn" type="button" data-well-type="sand" aria-pressed="false">
+                    На песок
+                  </button>
+                  <button class="segmented-btn is-active" type="button" data-well-type="artesian" aria-pressed="true">
+                    Артезианская
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="depth-metrics" id="depth-metrics">
+              <div class="metric-card">
+                <span class="metric-label">Ориентир глубины</span>
+                <strong class="metric-value num" id="metric-depth">55–85 м</strong>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Ожидаемый дебит</span>
+                <strong class="metric-value num" id="metric-debit">2,5–4,0 м³/ч</strong>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label">Обсадная труба</span>
+                <strong class="metric-value num" id="metric-pipe">нПВХ 125 мм</strong>
+              </div>
+              <div class="metric-card metric-card-accent">
+                <span class="metric-label">Ориентир цены за метр</span>
+                <strong class="metric-value num" id="metric-price">от 2 800 ₽/м</strong>
+              </div>
+            </div>
+
+            <p class="depth-note" id="depth-note">
+              Значения ориентировочные по статистике района и зависят от рельефа участка. Точная глубина определяется по факту вскрытия водоносного слоя.
+            </p>
+
+            <div class="depth-actions">
+              <button
+                class="btn btn-primary"
+                type="button"
+                id="depth-add-estimate"
+                data-add-service="drilling"
+              >
+                Добавить бурение в смету
+              </button>
+              <a class="btn btn-outline-dark" href="services/burenie-skvazhin.html">
+                Подробнее о бурении
+              </a>
+            </div>
+          </div>
+
+          <!-- Правая колонка: инженерный чертёж слоёв грунта -->
+          <div class="strata-card" aria-label="Схема геологического разреза">
+            <div class="strata-header">
+              <span class="strata-district" id="strata-district-label">Липецкий район</span>
+              <span class="strata-type" id="strata-type-label">Артезианская скважина</span>
+            </div>
+
+            <div class="strata-diagram" id="strata-diagram" data-mode="artesian">
+              <div class="strata-borehole" aria-hidden="true">
+                <span class="borehole-pipe"></span>
+                <span class="borehole-water"></span>
+              </div>
+
+              <div class="strata-layer layer-soil">
+                <div class="strata-info">
+                  <strong>Почва, суглинок, глина</strong>
+                  <span>Верхний покровный слой и верховодка</span>
+                </div>
+                <span class="strata-depth num" id="layer-soil-depth">0–15 м</span>
+              </div>
+
+              <div class="strata-layer layer-sand">
+                <div class="strata-info">
+                  <strong>Песчаный горизонт</strong>
+                  <span>Водоносные пески · подходит для дачи</span>
+                </div>
+                <span class="strata-depth num" id="layer-sand-depth">15–35 м</span>
+              </div>
+
+              <div class="strata-layer layer-clay">
+                <div class="strata-info">
+                  <strong>Водоупорная глина</strong>
+                  <span>Перекрытие, отсекающее поверхностные воды</span>
+                </div>
+                <span class="strata-depth num" id="layer-clay-depth">35–55 м</span>
+              </div>
+
+              <div class="strata-layer layer-limestone is-target">
+                <div class="strata-info">
+                  <strong>Водоносный известняк</strong>
+                  <span>Стабильный напорный горизонт для дома</span>
+                </div>
+                <span class="strata-depth num" id="layer-limestone-depth">55–85 м</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <p class="chint">MAX — основной канал связи. Telegram и WhatsApp — запасные, если у вас включён VPN.</p>
       </div>
-      <div class="ccard rv" data-d="160">
-        <h3>География работ</h3>
-        <div class="geo-chips">
-          <span class="main">Липецк</span><span>Грязи</span><span>Елец</span><span>Задонск</span><span>Лебедянь</span><span>Данков</span><span>Усмань</span><span>Хлевное</span><span>Добринка</span>
+    </section>
+
+    <!-- ================= 4. ВИДЫ РАБОТ (01–06) + СМЕТА ================= -->
+    <section class="section section-light" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Направления работы</p>
+            <h2 class="section-title" id="services-title">Виды работ и ориентиры стоимости</h2>
+          </div>
+          <p class="section-lead">
+            Добавляйте нужные этапы в накопительную смету внизу экрана или переходите на страницу услуги для подробного разбора технологии.
+          </p>
         </div>
-        <p style="font-size:13px;color:var(--mut);margin-top:13px;position:relative">Буровые и монтажные работы — по всей Липецкой области. Возможен выезд в Воронежскую, Тульскую и Тамбовскую области. Работаем в любое время года, на любых грунтах, в труднодоступных местах.</p>
-        <p style="font-size:11.5px;color:var(--mut2);margin-top:10px;position:relative">ИП Опенкин Е. Н. · ИНН 482505693828 · ОГРНИП 309482212000044</p>
+
+        <div class="services-grid" id="services-grid">
+          <!-- 01 Бурение -->
+          <article class="service-card" data-service-id="drilling">
+            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/drilling.jpg">
+              <img
+                src="assets/img/drilling.jpg"
+                alt="Буровик в каске и фирменной куртке за рычагами буровой установки"
+                loading="lazy"
+                width="600"
+                height="380"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="service-num num">01</span>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">Бурение скважин на воду</h3>
+              <p class="service-desc">
+                Песчаные и артезианские скважины под ключ: заезд техники, бурение, обсадка нПВХ 125 мм, прокачка до визуально чистой воды.
+              </p>
+              <div class="service-price-row">
+                <span class="service-price-label">Ориентир</span>
+                <strong class="service-price num">от 2 800 ₽/м</strong>
+              </div>
+              <div class="service-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="drilling">
+                  В смету
+                </button>
+                <a class="btn btn-outline-dark btn-sm" href="services/burenie-skvazhin.html">
+                  Подробнее
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Обустройство -->
+          <article class="service-card" data-service-id="setup">
+            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/pump.jpg">
+              <img
+                src="assets/img/pump.jpg"
+                alt="Монтаж погружного насоса и узлов обвязки скважины"
+                loading="lazy"
+                width="600"
+                height="380"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="service-num num">02</span>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">Обустройство скважины</h3>
+              <p class="service-desc">
+                Подбор и монтаж насоса, кессона или скважинного адаптера, гидроаккумулятора, автоматики давления и ввода магистрали в дом.
+              </p>
+              <div class="service-price-row">
+                <span class="service-price-label">Ориентир</span>
+                <strong class="service-price num">от 55 000 ₽</strong>
+              </div>
+              <div class="service-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="setup">
+                  В смету
+                </button>
+                <a class="btn btn-outline-dark btn-sm" href="services/obustroistvo.html">
+                  Подробнее
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Ремонт -->
+          <article class="service-card" data-service-id="repair">
+            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/equip.jpg">
+              <img
+                src="assets/img/equip.jpg"
+                alt="Промышленный насос из нержавеющей стали, трубы и сервисный фургон"
+                loading="lazy"
+                width="600"
+                height="380"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="service-num num">03</span>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">Ремонт скважин</h3>
+              <p class="service-desc">
+                Восстановление дебита, очистка от песка и заиливания, подъём застрявшего насоса, замена изношенной автоматики и труб.
+              </p>
+              <div class="service-price-row">
+                <span class="service-price-label">Ориентир</span>
+                <strong class="service-price num">от 5 000 ₽</strong>
+              </div>
+              <div class="service-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="repair">
+                  В смету
+                </button>
+                <a class="btn btn-outline-dark btn-sm" href="services/remont-skvazhin.html">
+                  Подробнее
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Сервис -->
+          <article class="service-card" data-service-id="service">
+            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/truck.jpg">
+              <img
+                src="assets/img/truck.jpg"
+                alt="Сервисный автомобиль компании Буровые технологии"
+                loading="lazy"
+                width="600"
+                height="380"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="service-num num">04</span>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">Сервисное обслуживание</h3>
+              <p class="service-desc">
+                Плановая диагностика давления в гидробаке, проверка реле, ревизия оголовка, сезонная консервация и запуск системы.
+              </p>
+              <div class="service-price-row">
+                <span class="service-price-label">Ориентир</span>
+                <strong class="service-price num">от 5 500 ₽</strong>
+              </div>
+              <div class="service-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="service">
+                  В смету
+                </button>
+                <a class="btn btn-outline-dark btn-sm" href="services/servis.html">
+                  Подробнее
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 Водоснабжение -->
+          <article class="service-card" data-service-id="water-supply">
+            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/indoor.jpg">
+              <img
+                src="assets/img/indoor.jpg"
+                alt="Узел ввода воды в дом с манометром и блоком автоматики"
+                loading="lazy"
+                width="600"
+                height="380"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="service-num num">05</span>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">Водоснабжение дома</h3>
+              <p class="service-desc">
+                Прокладка наружной магистрали ниже глубины промерзания, ввод в котельную, разводка по точкам водоразбора и настройка автоматики.
+              </p>
+              <div class="service-price-row">
+                <span class="service-price-label">Стоимость</span>
+                <strong class="service-price">[НУЖНО УТОЧНИТЬ]</strong>
+              </div>
+              <div class="service-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="water-supply">
+                  В смету
+                </button>
+                <a class="btn btn-outline-dark btn-sm" href="services/vodosnabzhenie.html">
+                  Подробнее
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 Водоочистка -->
+          <article class="service-card" data-service-id="water-treatment">
+            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/indoor.jpg (узел фильтрации)">
+              <img
+                src="assets/img/indoor.jpg"
+                alt="Инженерный узел водоподготовки и фильтрации воды в доме"
+                loading="lazy"
+                width="600"
+                height="380"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="service-num num">06</span>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">Водоочистка и водоподготовка</h3>
+              <p class="service-desc">
+                Подбор систем обезжелезивания, умягчения и тонкой фильтрации по результатам анализа воды из скважины.
+              </p>
+              <div class="service-price-row">
+                <span class="service-price-label">Стоимость</span>
+                <strong class="service-price">[НУЖНО УТОЧНИТЬ]</strong>
+              </div>
+              <div class="service-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="water-treatment">
+                  В смету
+                </button>
+                <a class="btn btn-outline-dark btn-sm" href="services/vodoochistka.html">
+                  Подробнее
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="services-footnote">
+          Указанные цены носят справочный ориентировочный характер и не являются публичной офертой. Горизонтально-направленное бурение (ГНБ): актуальность направления и расценки — [НУЖНО УТОЧНИТЬ].
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 5. СОБСТВЕННЫЙ АВТОПАРК — БЕЗ ПОСРЕДНИКОВ ================= -->
+    <section class="section section-dark" id="fleet" aria-labelledby="fleet-title">
+      <div class="container fleet-layout">
+        <div class="fleet-content">
+          <p class="section-kicker section-kicker-accent">Собственная производственная база</p>
+          <h2 class="section-title" id="fleet-title">Свой автопарк — работаем без посредников</h2>
+          <p class="fleet-lead">
+            Бригады выезжают на собственной технике с полным комплектом инструмента, труб и расходников. Вы общаетесь напрямую с инженером и мастером, без наценок диспетчерских служб.
+          </p>
+
+          <ul class="fleet-list">
+            <li>
+              <strong>Полноприводные буровые установки</strong>
+              <span>Проходят на участки со сложным грунтом, уклонами и в межсезонье.</span>
+            </li>
+            <li>
+              <strong>Компрессорное оборудование</strong>
+              <span>Профессиональная продувка и прокачка ствола скважины после бурения.</span>
+            </li>
+            <li>
+              <strong>Жилой вагончик для бригады</strong>
+              <span>Автономная работа на удалённых участках Липецкой области без бытовых неудобств для заказчика.</span>
+            </li>
+            <li>
+              <strong>Допуск СРО и договорная ответственность</strong>
+              <span>Работа по договору с фиксацией параметров. Номер и скан допуска СРО: [НУЖНО УТОЧНИТЬ].</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="fleet-media-col">
+          <div class="media-frame fleet-media" data-fallback-label="Фото парка техники: assets/img/park.jpg">
+            <img
+              src="assets/img/park.jpg"
+              alt="Собственный парк техники компании Буровые технологии: буровая установка, компрессор и жилой вагончик"
+              loading="lazy"
+              width="720"
+              height="520"
+              onerror="this.parentElement.classList.add('is-fallback')"
+            >
+          </div>
+          <div class="fleet-caption">
+            <span>База в Липецке: Трубный проезд, 7</span>
+            <span>Выезд по всей Липецкой области</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. ПОРТФОЛИО ОБЪЕКТОВ ================= -->
+    <section class="section section-white" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Практика в регионе</p>
+            <h2 class="section-title" id="portfolio-title">Выполненные объекты</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Фильтр объектов по типу работ">
+            <button class="filter-btn is-active" type="button" data-portfolio-filter="all">Все</button>
+            <button class="filter-btn" type="button" data-portfolio-filter="sand">На песок</button>
+            <button class="filter-btn" type="button" data-portfolio-filter="artesian">Артезианская</button>
+            <button class="filter-btn" type="button" data-portfolio-filter="setup">Обустройство</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+          <article class="case-card" data-category="artesian">
+            <div class="media-frame case-media" data-fallback-label="Фото объекта: assets/img/drilling.jpg">
+              <img
+                src="assets/img/drilling.jpg"
+                alt="Бурение артезианской скважины на частном участке"
+                loading="lazy"
+                width="560"
+                height="360"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="case-tag">Артезианская</span>
+            </div>
+            <div class="case-body">
+              <h3 class="case-title">Липецкий район, село [НУЖНО УТОЧНИТЬ]</h3>
+              <dl class="case-specs">
+                <div>
+                  <dt>Глубина</dt>
+                  <dd class="num">[НУЖНО УТОЧНИТЬ] м</dd>
+                </div>
+                <div>
+                  <dt>Дебит</dt>
+                  <dd class="num">[НУЖНО УТОЧНИТЬ] м³/ч</dd>
+                </div>
+                <div>
+                  <dt>Обсадка</dt>
+                  <dd class="num">нПВХ 125 мм</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="case-card" data-category="setup">
+            <div class="media-frame case-media" data-fallback-label="Фото объекта: assets/img/pump.jpg">
+              <img
+                src="assets/img/pump.jpg"
+                alt="Сборка насосного оборудования перед монтажом в скважину"
+                loading="lazy"
+                width="560"
+                height="360"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="case-tag">Обустройство</span>
+            </div>
+            <div class="case-body">
+              <h3 class="case-title">Грязинский район, село [НУЖНО УТОЧНИТЬ]</h3>
+              <dl class="case-specs">
+                <div>
+                  <dt>Глубина</dt>
+                  <dd class="num">[НУЖНО УТОЧНИТЬ] м</dd>
+                </div>
+                <div>
+                  <dt>Монтаж</dt>
+                  <dd>Насос + адаптер</dd>
+                </div>
+                <div>
+                  <dt>Обсадка</dt>
+                  <dd class="num">нПВХ 125 мм</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="case-card" data-category="sand">
+            <div class="media-frame case-media" data-fallback-label="Фото объекта: assets/img/indoor.jpg">
+              <img
+                src="assets/img/indoor.jpg"
+                alt="Узел ввода воды в дом с манометром и автоматикой"
+                loading="lazy"
+                width="560"
+                height="360"
+                onerror="this.parentElement.classList.add('is-fallback')"
+              >
+              <span class="case-tag">На песок + ввод</span>
+            </div>
+            <div class="case-body">
+              <h3 class="case-title">Задонский район, село [НУЖНО УТОЧНИТЬ]</h3>
+              <dl class="case-specs">
+                <div>
+                  <dt>Глубина</dt>
+                  <dd class="num">[НУЖНО УТОЧНИТЬ] м</dd>
+                </div>
+                <div>
+                  <dt>Дебит</dt>
+                  <dd class="num">[НУЖНО УТОЧНИТЬ] м³/ч</dd>
+                </div>
+                <div>
+                  <dt>Узел ввода</dt>
+                  <dd>Автоматика + манометр</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. ЦИФРЫ И ГАРАНТИИ ================= -->
+    <section class="section section-dark-alt" id="guarantees" aria-labelledby="guarantees-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker section-kicker-accent">Ответственность и опыт</p>
+            <h2 class="section-title" id="guarantees-title">Цифры и условия работы</h2>
+          </div>
+          <p class="section-lead section-lead-dark">
+            Условия гарантии, рассрочки и точный перечень работ закрепляются в индивидуальном договоре до начала бурения.
+          </p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <strong class="kpi-value num">900+</strong>
+            <span class="kpi-label">выполненных объектов</span>
+            <p class="kpi-desc">Опыт работы по геологии всех районов Липецкой области.</p>
+          </div>
+
+          <div class="kpi-card">
+            <strong class="kpi-value num">4,9</strong>
+            <span class="kpi-label">рейтинг на Яндекс.Картах</span>
+            <p class="kpi-desc">Ссылка на карточку и актуальные отзывы: [НУЖНО УТОЧНИТЬ].</p>
+          </div>
+
+          <div class="kpi-card">
+            <strong class="kpi-value num">до 5 лет</strong>
+            <span class="kpi-label">гарантия на скважину</span>
+            <p class="kpi-desc">На монтажные работы — ориентир до 3 лет (уточняется в договоре).</p>
+          </div>
+
+          <div class="kpi-card">
+            <strong class="kpi-value num">0%</strong>
+            <span class="kpi-label">рассрочка и допуск СРО</span>
+            <p class="kpi-desc">Условия рассрочки и реквизиты допуска СРО: [НУЖНО УТОЧНИТЬ].</p>
+          </div>
+        </div>
+
+        <div class="reviews-placeholder">
+          <div>
+            <strong>Отзывы клиентов</strong>
+            <p>
+              Мы не размещаем вымышленные тексты и стоковые портреты. Подтверждённые отзывы с Яндекс.Карт будут добавлены после передачи ссылки на организацию — [НУЖНО УТОЧНИТЬ].
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ (SEO + SCHEMA FAQPage) ================= -->
+    <section class="section section-light" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="section-kicker">Ответы инженера</p>
+          <h2 class="section-title" id="faq-title">Частые вопросы перед бурением</h2>
+          <p class="section-lead">
+            Коротко о главном: как формируется цена, чем отличаются горизонты и что подготовить на участке до приезда машины.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Как рассчитывается итоговая стоимость бурения скважины?</summary>
+            <p>
+              Предварительно мы оцениваем ориентировочную глубину по геологии вашего района Липецкой области. Итоговая сумма рассчитывается по фактически пробуренным метрам после вскрытия водоносного горизонта и замера.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Чем отличается песчаная скважина от артезианской?</summary>
+            <p>
+              Песчаная скважина бурится на верхний песчаный водоносный горизонт, обычно имеет меньшую глубину и подходит для дачи или небольшого дома. Артезианская (на известняк) глубже, обеспечивает более стабильный дебит и рассчитана на круглогодичное водоснабжение с высоким расходом.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Сколько времени занимает бурение и обустройство?</summary>
+            <p>
+              Точный срок зависит от глубины, геологического разреза и выбранного варианта обустройства. Выезд инженера для осмотра подъезда и разметки точки бурения выполняется бесплатно, после чего согласовывается график работ.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Можно ли бурить скважину зимой или в межсезонье?</summary>
+            <p>
+              Да, полноприводная буровая техника позволяет выполнять работы круглый год. Зимой промёрзший грунт дополнительно упрощает заезд тяжёлой техники на участок без повреждения газона и дорожек.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Что нужно подготовить на участке до приезда буровой бригады?</summary>
+            <p>
+              Необходимо обеспечить подъезд шириной не менее 3–3,5 м, свободное пространство над точкой бурения без линий электропередач и, при наличии, указать прохождение подземных коммуникаций. Детали инженер уточняет на бесплатном осмотре.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. ФОРМА ЗАЯВКИ И КОНТАКТЫ ================= -->
+    <section class="section section-white" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <p class="section-kicker">Выезд на участок</p>
+          <h2 class="section-title" id="contact-title">Бесплатный выезд инженера и точный расчёт</h2>
+          <p class="contact-lead">
+            Инженер проверит подъездные пути, оценит геологию по соседним скважинам и составит понятную смету без скрытых доплат.
+          </p>
+
+          <dl class="contact-details">
+            <div>
+              <dt>Мобильный телефон</dt>
+              <dd><a class="num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a></dd>
+            </div>
+            <div>
+              <dt>Городской телефон (Липецк)</dt>
+              <dd><a class="num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a></dd>
+            </div>
+            <div>
+              <dt>Адрес</dt>
+              <dd>г. Липецк, Трубный проезд, 7</dd>
+            </div>
+            <div>
+              <dt>Режим работы</dt>
+              <dd>[НУЖНО УТОЧНИТЬ]</dd>
+            </div>
+            <div>
+              <dt>Мессенджеры</dt>
+              <dd>[НУЖНО УТОЧНИТЬ — ссылки на WhatsApp / Telegram]</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lead-card">
+          <h3 class="lead-card-title">Оставить заявку на расчёт</h3>
+          <p class="lead-card-sub">
+            Перезвоним, уточним населённый пункт и согласуем время выезда инженера.
+          </p>
+
+          <!--
+            data-endpoint="" — оставьте пустым для демо-режима на GitHub Pages
+            или вставьте URL Web3Forms / Formspree без переделки кода.
+          -->
+          <form
+            class="lead-form"
+            id="lead-form"
+            data-endpoint=""
+            data-ym-goal="lead_form"
+            novalidate
+          >
+            <!-- Блок выбранной сметы подставляется из js/main.js -->
+            <div class="form-estimate-summary" id="form-estimate-summary" hidden>
+              <span class="form-estimate-label">Выбрано в смете:</span>
+              <p class="form-estimate-text" id="form-estimate-text"></p>
+              <input type="hidden" name="estimate" id="form-estimate-input" value="">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="lead-name">Ваше имя</label>
+              <input
+                class="input-control"
+                id="lead-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Например, Алексей"
+                required
+              >
+              <span class="field-error" data-error-for="lead-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="lead-phone">Телефон *</label>
+              <input
+                class="input-control num"
+                id="lead-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="+7 (___) ___-__-__"
+                required
+              >
+              <span class="field-error" data-error-for="lead-phone" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="lead-location">Населённый пункт и задача</label>
+              <textarea
+                class="input-control textarea-control"
+                id="lead-location"
+                name="comment"
+                rows="3"
+                placeholder="Район или село, какая услуга интересует (бурение, обустройство, ремонт, водоочистка)"
+              ></textarea>
+            </div>
+
+            <!-- Обязательный чекбокс согласия 152-ФЗ -->
+            <div class="consent-group">
+              <label class="checkbox-label">
+                <input
+                  type="checkbox"
+                  id="lead-consent"
+                  name="consent"
+                  required
+                >
+                <span>
+                  Я согласен(на) на обработку персональных данных в соответствии с ФЗ № 152-ФЗ и
+                  <a href="privacy.html">Политикой конфиденциальности</a>.
+                </span>
+              </label>
+              <span class="field-error" data-error-for="lead-consent" aria-live="polite"></span>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="lead-submit-btn">
+              Отправить заявку
+            </button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+
+            <p class="form-fallback-note">
+              Нужно срочно? Позвоните напрямую:
+              <a class="num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ФУТЕР ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36">
+          <span class="brand-text">
+            <strong class="brand-name">Буровые технологии</strong>
+            <span class="brand-sub">Липецк и Липецкая область</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Бурение песчаных и артезианских скважин, обустройство, ремонт, сервис, водоснабжение и водоочистка.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Услуги</p>
+        <ul class="footer-links">
+          <li><a href="services/burenie-skvazhin.html">Бурение скважин</a></li>
+          <li><a href="services/obustroistvo.html">Обустройство скважин</a></li>
+          <li><a href="services/remont-skvazhin.html">Ремонт скважин</a></li>
+          <li><a href="services/servis.html">Сервисное обслуживание</a></li>
+          <li><a href="services/vodosnabzhenie.html">Водоснабжение дома</a></li>
+          <li><a href="services/vodoochistka.html">Водоочистка</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Контакты</p>
+        <ul class="footer-links">
+          <li><a class="num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a></li>
+          <li><a class="num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a></li>
+          <li>г. Липецк, Трубный проезд, 7</li>
+          <li>Мессенджеры: [НУЖНО УТОЧНИТЬ]</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Документы и реквизиты</p>
+        <ul class="footer-links">
+          <li>Юрлицо / ИП: [НУЖНО УТОЧНИТЬ]</li>
+          <li>ИНН / ОГРН: [НУЖНО УТОЧНИТЬ]</li>
+          <li><a href="privacy.html">Политика конфиденциальности (152-ФЗ)</a></li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
-</main>
 
-<footer>
-  <div class="wrap frow">
-    <span>© 2026 ИП Опенкин Е. Н. · Юр. адрес: Липецк, ул. Бородинская, д. 47, кв. 23 · <a href="https://bur48.ru/" target="_blank" rel="noopener">bur48.ru</a></span>
-    <button class="linkbtn" id="policyOpen">Политика конфиденциальности</button>
-  </div>
-</footer>
-
-<div id="ebar">
-  <div class="wrap ebar-in">
-    <div class="ebar-sum">
-      <div class="l1"><span id="ebarCount">Смета пуста — выберите работу</span></div>
-      <div class="l2" id="ebarTotal">0 ₽</div>
+    <div class="container footer-bottom">
+      <p>© Буровые технологии, Липецк. Информация на сайте не является публичной офертой.</p>
+      <a href="#top">Наверх ↑</a>
     </div>
-    <div class="ebar-cta">
-      <button class="ib mx" data-mx aria-label="MAX"><svg class="maxic"><use href="#maxBadge"/></svg></button>
-      <button class="ib tg" data-tg aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3l-3.1 14.6c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.2 12.9l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.4 1z"/></svg></button>
-      <button class="btn btn-p btn-sm" id="ebarOpen">Смета <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l4-4 4 4"/></svg></button>
+  </footer>
+
+  <!-- ================= НИЖНЯЯ ГРАФИТОВАЯ ПАНЕЛЬ НАКОПИТЕЛЬНОЙ СМЕТЫ ================= -->
+  <aside class="estimate-bar" id="estimate-bar" aria-label="Накопительная смета" hidden>
+    <div class="container estimate-bar-inner">
+      <div class="estimate-bar-info">
+        <span class="estimate-bar-count" id="estimate-count">Выбрано позиций: 0</span>
+        <strong class="estimate-bar-total num" id="estimate-total">Ориентир: 0 ₽</strong>
+      </div>
+      <div class="estimate-bar-actions">
+        <button class="btn btn-primary btn-sm" type="button" id="estimate-go-form">
+          Передать смету в заявку
+        </button>
+        <button class="btn btn-ghost-light btn-sm" type="button" id="estimate-clear">
+          Очистить
+        </button>
+      </div>
     </div>
-  </div>
-</div>
+  </aside>
 
-<div id="scrim"></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="sh-head">
-    <button class="back" id="sheetBack"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2L4 7l5 5"/></svg> Назад</button>
-    <div class="t"><b id="sheetTitle">Карточка</b><span id="sheetSub"></span></div>
-    <button class="sh-x" id="sheetX" aria-label="Закрыть">×</button>
-  </div>
-  <div class="sh-body" id="sheetBody"></div>
-  <div class="sh-foot" id="sheetFoot" hidden></div>
-</div>
-
-<div id="view" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="vw-top">
-    <button class="back" id="viewBack"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2L4 7l5 5"/></svg> Назад</button>
-    <div class="t"><b id="viewTitle">Объект</b><span id="viewCount">1 / 6</span></div>
-    <button class="sh-x" id="viewX" aria-label="Закрыть">×</button>
-  </div>
-  <div class="vw-stage" id="viewStage">
-    <button class="vw-nav prev" id="viewPrev" aria-label="Предыдущий объект"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2L4 8l6 6"/></svg></button>
-    <div class="vw-frame" id="viewFrame"><div class="vw-inner" id="viewBody"></div></div>
-    <button class="vw-nav next" id="viewNext" aria-label="Следующий объект"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l6 6-6 6"/></svg></button>
-  </div>
-  <div class="vw-foot">
-    <div class="meta"><b id="viewMeta">—</b><span id="viewParam">—</span></div>
-    <a class="btn btn-p btn-sm" href="#works" id="viewCalc">Рассчитать похожую работу</a>
-  </div>
-</div>
-
-<div class="modal" id="policy" role="dialog" aria-modal="true" aria-hidden="true">
-  <h3>Политика конфиденциальности</h3>
-  <p><b>Оператор:</b> ИП Опенкин Е. Н., ИНН 482505693828, ОГРНИП 309482212000044. Юр. адрес: 398026, Липецк, ул. Бородинская, д. 47, кв. 23. Контакт: info@bur48.ru, +7 (4742) 39-78-68.</p>
-  <p><b>Данные:</b> имя, телефон и параметры работ, которые вы вводите сами. <b>Цель:</b> консультация и бесплатный выезд специалиста на участок.</p>
-  <p><b>Хранение:</b> в этой демонстрационной версии расчёт сметы и заявка сохраняются только в вашем браузере и не отправляются на сервер. В рабочей версии форма подключается к защищённому каналу компании.</p>
-  <p><b>Отзыв согласия:</b> напишите на info@bur48.ru — данные удалим по запросу.</p>
-  <div class="cr"><button class="btn btn-g btn-sm" id="policyClose">Понятно</button></div>
-</div>
-
-<div id="toasts" aria-live="polite"></div>
-
-<script>
-(function(){
-'use strict';
-var $=function(id){return document.getElementById(id)};
-var q=function(s,r){return (r||document).querySelector(s)};
-var qa=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var COARSE=window.matchMedia('(pointer: coarse)').matches;
-var fmt=function(n){return Math.round(n).toLocaleString('ru-RU')+' ₽'};
-var r10=function(n){return Math.round(n/10)*10};
-var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
-var TG='https://t.me/+79107427868';
-var WA='https://wa.me/79107427868';
-var MAX_PROFILE='';
-var HELLO='Здравствуйте! Нужна консультация по скважине в Липецке.';
-var MAXICON='<svg class="maxic" aria-hidden="true"><use href="#maxBadge"/></svg>';
-
-function toast(msg,tone,action){
-  var t=document.createElement('div');t.className='toast '+(tone||'');
-  var s=document.createElement('span');s.style.flex='1';s.textContent=msg;t.appendChild(s);
-  if(action){var b=document.createElement('button');b.textContent=action.label;b.onclick=function(){action.fn();kill()};t.appendChild(b)}
-  $('toasts').appendChild(t);while($('toasts').children.length>3)$('toasts').firstChild.remove();
-  var tm=setTimeout(kill,action?6500:4200);
-  function kill(){clearTimeout(tm);t.classList.add('out');setTimeout(function(){t.remove()},300)}
-}
-function copyText(txt,cb){
-  var done=function(){cb&&cb(true)};
-  var fb=function(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){cb&&cb(false)}ta.remove()};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
-}
-function openTG(text){copyText(text,function(ok){toast(ok?'Текст скопирован — вставьте в чат Telegram':'Открываем Telegram','ok')});window.open(TG,'_blank','noopener')}
-function openWA(text){copyText(text,function(ok){toast(ok?'Текст скопирован — вставьте в чат WhatsApp':'Открываем WhatsApp','ok')});window.open(WA,'_blank','noopener')}
-function openMAX(){
-  if(MAX_PROFILE){window.open(MAX_PROFILE,'_blank','noopener');return}
-  toast('В рабочей версии здесь откроется прямой чат компании в MAX','warn');
-}
-function bindChannels(root){
-  qa('[data-tg]',root).forEach(function(b){b.onclick=function(){openTG(estimate.length?estimateText():HELLO)}});
-  qa('[data-wa]',root).forEach(function(b){b.onclick=function(){openWA(estimate.length?estimateText():HELLO)}});
-  qa('[data-mx]',root).forEach(function(b){b.onclick=function(){openMAX()}});
-}
-
-var SERVICES={
- drill:{name:'Бурение скважин',hue:'#f5b544',from:'от 2 800 ₽/м',icon:'<path d="M12 3l5 8h-3v10h-4V11H7z"/><path d="M5 21h14"/>',
-  desc:'Бурим на песок и известняк, под насосную станцию и промышленные скважины. Обсадные трубы, подвоз воды, ГСМ и проезд бригады — по прайсу включены. Оборудование автономное, ваше электричество не нужно.',
-  specs:[['Глубина','15–150 м'],['Срок','1–7 дней'],['Гарантия','до 5 лет'],['Площадка','от 2×3 м']],
-  steps:[
-   {key:'type',q:'Какая скважина нужна?',type:'choice',opts:[
-    {v:'sand',t:'На песок',d:'15–60 м · 1–2 дня · дебит 0,5–1,5 м³/ч',p:'от 2 800 ₽/м'},
-    {v:'art',t:'Артезианская',d:'20–150 м · 3–7 дней · дебит 2–9 м³/ч',p:'от 4 000 ₽/м'},
-    {v:'station',t:'Под насосную станцию',d:'8–20 м · вода не глубже 8 м от насоса',p:'25 000 ₽'},
-    {v:'prom',t:'Промышленная',d:'труба Ф219 мм · до 10 м³/ч',p:'от 26 000 ₽/м'},
-    {v:'unknown',t:'Не знаю глубину / посоветуйте',d:'Подберём тип и глубину по карте глубин вашего района',p:'по запросу'}]},
-   {key:'depth',q:'Глубина скважины',type:'slider',unit:' м',hint:'Глубину уточняем по карте глубин и соседним скважинам. Окончательно — по факту.',
-    onlyIf:function(a){return a.type!=='unknown'}}
-  ],
-  range:function(a){return a.type==='sand'?[15,60,35]:a.type==='art'?[20,150,60]:a.type==='station'?[8,30,12]:[20,150,60]},
-  init:function(){return{type:'sand',depth:35}},
-  compute:function(a){
-    if(a.type==='unknown'){
-      return{price:null,lines:[{l:'Подбор скважины и глубины по карте глубин',v:0}],params:'подбор типа и глубины по запросу'};
-    }
-    var lines=[],total;
-    if(a.type==='station'){total=25000+Math.max(0,a.depth-20)*1000;lines.push({l:'Скважина под станцию, '+a.depth+' м',v:total})}
-    else{var rate=a.type==='sand'?2800:a.type==='art'?4000:26000;total=r10(rate*a.depth);
-      lines.push({l:(a.type==='sand'?'Фильтровая «на песок»':a.type==='art'?'Артезианская':'Промышленная Ф219')+', '+a.depth+' м × '+rate.toLocaleString('ru-RU')+' ₽',v:total})}
-    return{price:total,lines:lines,params:(a.type==='sand'?'на песок':a.type==='art'?'артезианская':a.type==='station'?'под станцию':'промышленная')+', '+a.depth+' м'};
-  }},
- setup:{name:'Обустройство скважины',hue:'#22d3ee',from:'от 55 000 ₽',icon:'<rect x="5" y="9" width="14" height="10" rx="2"/><path d="M9 9V6h6v3M12 12v4"/>',
-  desc:'Полностью оснащённая скважина «под ключ»: кессон, насос, автоматика, ввод в дом. Кессон защищает от промерзания и грунтовых вод. Насосы Grundfos и Pedrollo с гарантией завода.',
-  specs:[['Кессон','ж/б или металл'],['Насосы','Grundfos · Pedrollo'],['Гарантия','до 3 лет на монтаж']],
-  steps:[
-   {key:'base',q:'Вариант обустройства',type:'choice',opts:[
-    {v:'turnkey',t:'«Под ключ»',d:'полный цикл с материалами',p:'от 74 000 ₽'},
-    {v:'rb',t:'Кессон из ж/б колец',d:'работа вместе с материалами',p:'от 55 000 ₽'},
-    {v:'metal',t:'Кессон металлический',d:'герметичный, утеплённый, антикор, двойная крышка, замок, летний кран, лестница, выводы',p:'84 000 ₽'}]},
-   {key:'pump',q:'Насосное оборудование',type:'choice',opts:[
-    {v:'sub',t:'Монтаж погружного насоса',d:'с сопутствующим оборудованием',p:'от 18 000 ₽'},
-    {v:'station',t:'Монтаж насосной станции',d:'клапан, ниппель, муфта, кран — отдельно',p:'7 000 ₽'},
-    {v:'none',t:'Без насоса',d:'обустройство без монтажа насоса',p:'0 ₽'}]},
-   {key:'auto',q:'Автоматика подачи воды',type:'choice',opts:[
-    {v:'yes',t:'Нужна автоматика',d:'бесперебойная подача и давление',p:'от 9 100 ₽'},
-    {v:'no',t:'Не нужна',d:'',p:'0 ₽'}]}
-  ],
-  init:function(){return{base:'turnkey',pump:'sub',auto:'yes'}},
-  compute:function(a){
-    var lines=[],total=0;
-    var b={turnkey:['Обустройство «под ключ»',74000],rb:['Кессон из ж/б колец',55000],metal:['Кессон металлический',84000]}[a.base];
-    lines.push({l:b[0],v:b[1]});total+=b[1];
-    if(a.pump==='sub'){lines.push({l:'Монтаж погружного насоса',v:18000});total+=18000}
-    if(a.pump==='station'){lines.push({l:'Монтаж насосной станции',v:7000});total+=7000}
-    if(a.auto==='yes'){lines.push({l:'Автоматизация подачи воды',v:9100});total+=9100}
-    return{price:total,lines:lines,params:b[0].toLowerCase()+(a.pump!=='none'?', '+(a.pump==='sub'?'погружной насос':'насосная станция'):'')+(a.auto==='yes'?', автоматика':'')};
-  }},
- repair:{name:'Ремонт скважины',hue:'#fb7185',from:'от 5 000 ₽',icon:'<path d="M14 7a4 4 0 0 0-5.6 5.6L4 17l3 3 4.4-4.4A4 4 0 0 0 17 10l-2.5 2.5-2-2z"/>',
-  desc:'Упал напор или ухудшилась вода? Диагностируем телеинспекцией, ремонтируем обсадную колонну, меняем насосы, чиним станции. Застрявший насос не пытайтесь достать сами — это заканчивается полным застреванием.',
-  specs:[['Телеинспекция','до 159 / 325 мм'],['Обсадная','трубы включены'],['Автокран','в пром-работах включён']],
-  steps:[
-   {key:'sym',q:'Что случилось?',type:'choice',opts:[
-    {v:'pressure',t:'Упал напор воды',d:'рекомендуем телеинспекцию и проверку насоса'},
-    {v:'dirty',t:'Вода стала мутной / с песком',d:'возможно, разгерметизация обсадной'},
-    {v:'stuck',t:'Застрял насос',d:'извлекаем и меняем, не рискуйте сами'},
-    {v:'station',t:'Не работает насосная станция',d:'ремонт или замена'},
-    {v:'check',t:'Нужна просто проверка',d:'телеинспекция камеры'}]},
-   {key:'works',q:'Какие работы включить?',type:'multi',opts:[
-    {v:'tv',t:'Телеинспекция бытовой скважины',d:'обсадная до 159 мм',p:7300},
-    {v:'tvp',t:'Телеинспекция промышленной',d:'обсадная до 325 мм',p:19000},
-    {v:'casing',t:'Ремонт обсадной колонны',d:'2 000 ₽/м, трубы включены',p:2000},
-    {v:'pump',t:'Замена погружного насоса (бытовая)',d:'для частного дома',p:25000},
-    {v:'pumpProm',t:'Замена насоса в промышленной',d:'ЭЦВ 6-10-110, материалы и автокран включены',p:75000},
-    {v:'station',t:'Ремонт / замена насосной станции',d:'',p:5000}]},
-   {key:'meters',q:'Метров обсадной под ремонт',type:'slider',min:5,max:60,def:10,unit:' м',onlyIf:function(a){return a.works&&a.works.indexOf('casing')>-1}}
-  ],
-  init:function(){return{sym:'pressure',works:['tv'],meters:10}},
-  compute:function(a){
-    var lines=[],total=0,W=a.works||[];
-    var map={tv:['Телеинспекция бытовой скважины',7300],tvp:['Телеинспекция промышленной',19000],pump:['Замена погружного насоса',25000],pumpProm:['Замена насоса в промышленной',75000],station:['Ремонт насосной станции',5000]};
-    W.forEach(function(w){if(map[w]){lines.push({l:map[w][0],v:map[w][1]});total+=map[w][1]}});
-    if(W.indexOf('casing')>-1){var v=r10(2000*(a.meters||10));lines.push({l:'Ремонт обсадной, '+a.meters+' м × 2 000 ₽',v:v});total+=v}
-    if(!lines.length)lines.push({l:'Выберите хотя бы одну работу',v:0});
-    return{price:total,lines:lines,params:W.length?W.map(function(w){return w==='casing'?'обсадная '+a.meters+' м':(map[w]?map[w][0].toLowerCase():w)}).join(', '):'работы не выбраны'};
-  }},
- service:{name:'Сервисное обслуживание',hue:'#4ade80',from:'от 5 500 ₽',icon:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
-  desc:'Регулярный сервис продлевает срок службы оборудования и экономит на ремонте. Обслуживаем скважины, системы водоочистки и септики типа «Топас».',
-  specs:[['Скважина','5 500 ₽ / 6 мес'],['Водоочистка','от 14 000 ₽ / квартал'],['Топас','7 500 ₽ / год']],
-  steps:[
-   {key:'obj',q:'Что обслуживаем?',type:'choice',opts:[
-    {v:'well',t:'Скважина частного дома',d:'5 500 ₽ за 6 месяцев',p:'5 500 ₽'},
-    {v:'clean',t:'Система водоочистки',d:'ионообменная колонна с блоком управления, от 14 000 ₽/квартал',p:'от 14 000 ₽'},
-    {v:'topas',t:'Септик «Топас»',d:'7 500 ₽ в год',p:'7 500 ₽'}]},
-   {key:'plan',q:'Формат',type:'choice',opts:[{v:'once',t:'Разовый выезд',d:'один период обслуживания'},{v:'year',t:'Контракт на год',d:'скважина — 2 выезда, водоочистка — 4, Топас — 1'}]}
-  ],
-  init:function(){return{obj:'well',plan:'once'}},
-  compute:function(a){
-    var base={well:5500,clean:14000,topas:7500}[a.obj];
-    var mult=a.plan==='year'?(a.obj==='well'?2:a.obj==='clean'?4:1):1,total=base*mult;
-    var name={well:'Сервис скважины',clean:'Сервис водоочистки',topas:'Сервис септика «Топас»'}[a.obj];
-    return{price:total,lines:[{l:name+(a.plan==='year'?' — годовой контракт (×'+mult+')':' — разовый выезд'),v:total}],params:name.toLowerCase()+', '+(a.plan==='year'?'на год':'разово')};
-  }},
- gnb:{name:'Горизонтальное бурение (ГНБ)',hue:'#a78bfa',from:'от 2 500 ₽/м',icon:'<path d="M3 8h18M3 8c0 6 4 9 9 9s9-3 9-9"/><path d="M8 8V5M16 8V5"/>',
-  desc:'Бестраншейная прокладка коммуникаций под дорогами и строениями — без разрушения покрытия и ландшафта. Протяжка водопровода диаметром до 32 и до 110 мм.',
-  specs:[['До 32 мм','от 2 500 ₽/м'],['До 110 мм','от 3 500 ₽/м'],['Метод','бестраншейный']],
-  steps:[
-   {key:'dia',q:'Диаметр трубы',type:'choice',opts:[{v:'32',t:'До 32 мм',d:'от 2 500 ₽ за погонный метр',p:'2 500 ₽/м'},{v:'110',t:'До 110 мм',d:'от 3 500 ₽ за погонный метр',p:'3 500 ₽/м'}]},
-   {key:'len',q:'Длина трассы',type:'slider',min:5,max:60,def:15,unit:' м',hint:'Под дорогами, проездами и строениями — покрытие не вскрываем.'}
-  ],
-  init:function(){return{dia:'32',len:15}},
-  compute:function(a){var rate=a.dia==='32'?2500:3500,total=r10(rate*a.len);
-    return{price:total,lines:[{l:'ГНБ до '+a.dia+' мм, '+a.len+' м × '+rate.toLocaleString('ru-RU')+' ₽',v:total}],params:'до '+a.dia+' мм, '+a.len+' м'};
-  }},
- water:{name:'Монтаж водоснабжения',hue:'#38bdf8',from:'от 900 ₽/м',icon:'<path d="M4 12h6l2-3 3 6 2-3h3"/><path d="M4 18h16"/>',
-  desc:'Водопровод от скважины до дома: открытая прокладка экскаватором или вручную на глубину 1,5–1,7 м. Труба входит в стоимость. Для круглогодичного использования заглубляем ниже промерзания.',
-  specs:[['Экскаватор','от 900 ₽/м'],['Вручную','от 2 000 ₽/м'],['Глубина','1,5–1,7 м'],['Труба','включена']],
-  steps:[
-   {key:'method',q:'Способ прокладки',type:'choice',opts:[{v:'exc',t:'Экскаватором',d:'быстро, от 900 ₽/м, труба включена',p:'900 ₽/м'},{v:'hand',t:'Вручную',d:'глубина 1,5–1,7 м, от 2 000 ₽/м, труба включена',p:'2 000 ₽/м'}]},
-   {key:'len',q:'Длина водопровода',type:'slider',min:5,max:60,def:15,unit:' м',hint:'От скважины до ввода в дом. Траншею можно выкопать и самостоятельно.'}
-  ],
-  init:function(){return{method:'exc',len:15}},
-  compute:function(a){var rate=a.method==='exc'?900:2000,total=r10(rate*a.len);
-    return{price:total,lines:[{l:'Водопровод '+(a.method==='exc'?'экскаватором':'вручную')+', '+a.len+' м × '+rate.toLocaleString('ru-RU')+' ₽',v:total}],params:(a.method==='exc'?'экскаватором':'вручную')+', '+a.len+' м'};
-  }},
- clean:{name:'Монтаж водоочистки',hue:'#2dd4bf',from:'110 000 ₽',icon:'<path d="M12 3c3.5 4.5 5.5 7 5.5 9.5a5.5 5.5 0 1 1-11 0C6.5 10 8.5 7.5 12 3z"/><path d="M9.5 13a2.5 2.5 0 0 0 2.5 2.5"/>',
-  desc:'Ионообменная колонна для очистки от железа или умягчения, производительность до 1 500 л/час. В цену входят материалы, оборудование, доставка, монтаж и настройка. Вода — по требованиям СанПиН.',
-  specs:[['Производительность','до 1 500 л/ч'],['В цену','монтаж и настройка'],['Колонна','110 000 ₽']],
-  steps:[
-   {key:'task',q:'Что убираем из воды?',type:'choice',opts:[
-    {v:'iron',t:'Железо',d:'вода краснеет, металлический привкус',p:'1 колонна'},
-    {v:'hard',t:'Жёсткость (умягчение)',d:'накипь, белые разводы',p:'1 колонна'},
-    {v:'both',t:'Железо + жёсткость',d:'комплекс из двух колонн',p:'2 колонны'}]},
-   {key:'cols',q:'Количество колонн',type:'stepper',min:1,max:3,def:1,hint:'До 1 500 л/час на колонну. Для большого дома — несколько колонн.'}
-  ],
-  init:function(){return{task:'iron',cols:1}},
-  compute:function(a){var n=a.task==='both'?Math.max(2,a.cols):a.cols,total=110000*n;
-    return{price:total,lines:[{l:'Ионообменная колонна × '+n+' (до 1 500 л/ч каждая)',v:total}],params:(a.task==='iron'?'от железа':a.task==='hard'?'умягчение':'железо + жёсткость')+', '+n+' кол.'};
-  }},
- sewer:{name:'Монтаж канализации',hue:'#94a3b8',from:'130 000 ₽',icon:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
-  desc:'Септик из двух железобетонных колодцев диаметром 1 м — работа «под ключ». Для оптимизации расходов ж/б колодец часто становится достойной заменой заводскому септику. Заводской «Топас» подберём после выезда.',
-  specs:[['Колодцы','2 × Ф1 м'],['Формат','под ключ'],['Топас','подбор после выезда']],
-  steps:[
-   {key:'sol',q:'Решение',type:'choice',opts:[
-    {v:'rb',t:'Септик из 2 ж/б колодцев',d:'диаметр 1 м, работа под ключ',p:'130 000 ₽'},
-    {v:'topas',t:'Заводской септик «Топас»',d:'подбор модели и смета после выезда специалиста',p:'по запросу'}]},
-   {key:'people',q:'Сколько человек проживает?',type:'choice',opts:[
-    {v:'s',t:'1–2 человека',d:'дача, сезонное проживание'},{v:'m',t:'3–4 человека',d:'дом, постоянное проживание'},{v:'l',t:'5 и более',d:'большая семья, залповые сбросы'}]}
-  ],
-  init:function(){return{sol:'rb',people:'m'}},
-  compute:function(a){
-    if(a.sol==='topas')return{price:null,lines:[{l:'Септик «Топас» — подбор после выезда',v:0}],params:'«Топас», '+({s:'1–2',m:'3–4',l:'5+'}[a.people])+' чел.'};
-    return{price:130000,lines:[{l:'Септик из 2 ж/б колодцев Ф1 м, под ключ',v:130000}],params:'2 ж/б колодца Ф1 м, '+({s:'1–2',m:'3–4',l:'5+'}[a.people])+' чел.'};
-  }}
-};
-var ORDER=['drill','setup','repair','service','gnb','water','clean','sewer'];
-var CARD_SHORT={drill:'Песок, известняк, под станцию, промышленные',setup:'Кессон, насос, автоматика, ввод в дом',repair:'Телеинспекция, обсадная, насосы, станции',service:'Скважина, водоочистка, септик «Топас»',gnb:'Коммуникации под дорогами без вскрытия',water:'Траншея и труба от скважины до дома',clean:'Колонна от железа и умягчения, до 1 500 л/ч',sewer:'2 ж/б колодца Ф1 м под ключ или «Топас»'};
-
-/* ---------- смета ---------- */
-var estimate=[];var uidSeq=1;
-try{var e=JSON.parse(localStorage.getItem('bt-estimate2')||'[]');if(Array.isArray(e))estimate=e.filter(function(x){return x&&SERVICES[x.svc]});
-  estimate.forEach(function(x){if(!x.uid)x.uid=uidSeq++})}catch(err){}
-function saveEst(){try{localStorage.setItem('bt-estimate2',JSON.stringify(estimate))}catch(err){}}
-function estTotal(){return estimate.reduce(function(a,b){return a+(b.price||0)},0)}
-function estRequest(){return estimate.filter(function(x){return x.price==null}).length}
-function updateBadges(){
-  ORDER.forEach(function(id){
-    var el=q('[data-badge="'+id+'"]');if(!el)return;
-    var n=estimate.filter(function(x){return x.svc===id}).length;
-    el.textContent=n?(n+' в смете'):'';
-    el.classList.toggle('on',n>0);
-    var card=el.closest('.card');if(card)card.classList.toggle('has-est',n>0);
-  });
-}
-function renderBar(){
-  var n=estimate.length,t=estTotal(),req=estRequest();
-  $('ebarCount').innerHTML=n?('Позиций в смете: <b>'+n+'</b>'+(req?' · '+req+' по запросу':'')):'Смета пуста — выберите работу';
-  $('ebarTotal').innerHTML=(n?'от ':'')+fmt(t)+(req?' <small>+ по запросу</small>':'');
-  updateBadges();saveEst();
-}
-function pulseBar(){var b=$('ebar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
-function estimateText(){
-  if(!estimate.length)return HELLO;
-  var out=['Смета — Буровые технологии (Липецк)',''];
-  estimate.forEach(function(it,i){out.push((i+1)+'. '+it.title+' — '+(it.price==null?'по запросу':'от '+fmt(it.price)));out.push('   '+it.params);
-    (it.lines||[]).forEach(function(l){if(l.v)out.push('   • '+l.l+' — '+fmt(l.v))})});
-  out.push('','ИТОГО: от '+fmt(estTotal())+(estRequest()?' + '+estRequest()+' поз. по запросу':''));
-  out.push('Рассрочка 0%: '+fmt(r10(estTotal()/12))+' × 12 мес');
-  out.push('Окончательно — после бесплатного выезда специалиста.');
-  out.push('Тел: +7 (4742) 39-78-68 · info@bur48.ru');
-  return out.join('\n');
-}
-function renderGrid(){
-  var html=ORDER.map(function(id,i){var s=SERVICES[id];
-    return '<div class="slot rv" data-d="'+(i*40)+'" style="--hue:'+s.hue+';--fd:-'+(i*0.7)+'s"><div class="float"><button class="card" data-svc="'+id+'" type="button">'+
-      '<span class="idx">'+String(i+1).padStart(2,'0')+'</span>'+
-      '<span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+s.icon+'</svg></span>'+
-      '<b>'+esc(s.name)+'</b><span class="from">'+esc(s.from)+'</span>'+
-      '<span class="in-est" data-badge="'+id+'"></span>'+
-      '<p>'+esc(CARD_SHORT[id])+'</p>'+
-      '<span class="go">Рассчитать <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h8M8 3l4 4-4 4"/></svg></span></button></div><span class="ground"></span></div>';
-  }).join('');
-  html+='<div class="slot rv" data-d="320" style="--hue:#22d3ee;--fd:-5.6s"><div class="float"><button class="card info" data-open="process" type="button"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></span><b>Как работаем и гарантии</b><span class="from">5 шагов · до 5 лет</span><p>Выезд, договор, бурение, обустройство, сервис. Что если воды не будет.</p><span class="go">Открыть →</span></button></div><span class="ground"></span></div>';
-  html+='<div class="slot rv" data-d="360" style="--hue:#f5b544;--fd:-6.3s"><div class="float"><button class="card info" data-goto="#faq" type="button"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"/></svg></span><b>Вопросы и ответы</b><span class="from">из практики компании</span><p>Песок или артезианская, зима, разрешения, насосы, чистота участка.</p><span class="go">Читать →</span></button></div><span class="ground"></span></div>';
-  $('grid').innerHTML=html;
-  qa('#grid [data-svc]').forEach(function(b){b.onclick=function(){openService(b.dataset.svc,null,-1)}});
-  qa('#grid [data-open]').forEach(function(b){b.onclick=function(){toggleNav(false);openInfo()}});
-  qa('#grid [data-goto]').forEach(function(b){b.onclick=function(){
-    toggleNav(false);
-    var el=q(b.dataset.goto);if(!el)return;
-    var hh=q('header').offsetHeight+12;
-    window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-hh,behavior:RM?'auto':'smooth'});
-  }});
-  bindTilt();observeRv();updateBadges();
-}
-function bindTilt(){
-  if(RM||COARSE)return;
-  qa('#grid .card').forEach(function(c){
-    c.addEventListener('pointermove',function(ev){
-      if(ev.pointerType!=='mouse')return;
-      var r=c.getBoundingClientRect();
-      c.style.setProperty('--ry',(((ev.clientX-r.left)/r.width-.5)*10).toFixed(2)+'deg');
-      c.style.setProperty('--rx',((-((ev.clientY-r.top)/r.height-.5))*10).toFixed(2)+'deg');
-    });
-    c.addEventListener('pointerleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')});
-  });
-}
-
-/* ---------- модальное окно услуг и сметы ---------- */
-var sheetMode=null,sheetSvc=null,answers=null,editIndex=-1,lastFocus=null;
-function openSheet(){lastFocus=document.activeElement;$('scrim').classList.add('on');$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(function(){$('sheetBack').focus()},80)}
-function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on');$('sheet').setAttribute('aria-hidden','true');document.body.style.overflow='';sheetMode=null;sheetSvc=null;editIndex=-1;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
-$('sheetBack').onclick=closeSheet;$('sheetX').onclick=closeSheet;
-$('scrim').onclick=function(){closeSheet();closePolicy();closeView()};
-function trapIn(c,ev){
-  var f=qa('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])',c).filter(function(x){return x.offsetParent!==null&&!x.disabled});
-  if(!f.length)return;var first=f[0],last=f[f.length-1];
-  if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last.focus()}
-  else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}
-}
-document.addEventListener('keydown',function(ev){
-  if(ev.key==='Escape'){
-    if($('policy').classList.contains('on'))closePolicy();
-    else if($('view').classList.contains('on'))closeView();
-    else if($('sheet').classList.contains('on'))closeSheet();
-    else if($('nav').classList.contains('open'))toggleNav(false);
-  }
-  if($('view').classList.contains('on')){
-    if(ev.key==='ArrowLeft')viewGo(-1);
-    if(ev.key==='ArrowRight')viewGo(1);
-    if(ev.key==='Tab')trapIn($('view'),ev);
-    return;
-  }
-  if(ev.key==='Tab'){
-    if($('policy').classList.contains('on'))trapIn($('policy'),ev);
-    else if($('sheet').classList.contains('on'))trapIn($('sheet'),ev);
-  }
-});
-function openService(id,prefill,editIdx){
-  var s=SERVICES[id];if(!s)return;
-  sheetMode='service';sheetSvc=id;editIndex=(typeof editIdx==='number')?editIdx:-1;
-  answers=prefill?JSON.parse(JSON.stringify(prefill)):s.init();
-  if(id==='clean'&&answers.task==='both'&&answers.cols<2)answers.cols=2;
-  $('sheetTitle').textContent=s.name;$('sheetSub').textContent=s.from+' · калькулятор';$('sheetFoot').hidden=false;
-  renderQuiz();
-  $('sheetFoot').innerHTML='<div class="row"><div class="pr"><div class="a" id="qPrice"></div><div class="b" id="qParams"></div></div><button class="btn btn-p" id="qAdd" type="button">В смету</button></div>';
-  $('qAdd').onclick=addCurrent;updateQuizPrice();openSheet();$('sheetBody').scrollTop=0;
-}
-function stepVisible(st){return !st.onlyIf||st.onlyIf(answers)}
-function renderQuiz(){
-  var s=SERVICES[sheetSvc],html='<p class="sh-intro">'+esc(s.desc)+'</p><div class="specs">'+s.specs.map(function(sp){return '<span>'+esc(sp[0])+' <b>'+esc(sp[1])+'</b></span>'}).join('')+'</div>',n=0;
-  s.steps.forEach(function(st,si){
-    if(!stepVisible(st))return;n++;
-    html+='<div class="qstep" style="--hue:'+s.hue+'"><div class="qh"><span class="qn">'+n+'</span><b>'+esc(st.q)+'</b></div>';
-    if(st.type==='choice'){
-      html+='<div class="opts'+(st.opts.length===2?' two':'')+'">'+st.opts.map(function(o){
-        return '<button type="button" class="opt'+(answers[st.key]===o.v?' on':'')+'" data-step="'+si+'" data-val="'+esc(o.v)+'"><span class="rd"></span><span class="tx"><b>'+esc(o.t)+'</b>'+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span>'+(o.p?'<span class="pp">'+esc(o.p)+'</span>':'')+'</button>'}).join('')+'</div>';
-    }else if(st.type==='multi'){
-      var arr=answers[st.key]||[];
-      html+='<div class="opts">'+st.opts.map(function(o){
-        return '<button type="button" class="opt'+(arr.indexOf(o.v)>-1?' on':'')+'" data-multi="'+si+'" data-val="'+esc(o.v)+'"><span class="ck"></span><span class="tx"><b>'+esc(o.t)+'</b>'+(o.d?'<small>'+esc(o.d)+'</small>':'')+'</span><span class="pp">'+(o.v==='casing'?'2 000 ₽/м':fmt(o.p))+'</span></button>'}).join('')+'</div>';
-    }else if(st.type==='slider'){
-      var rg=st.min!=null?[st.min,st.max,st.def]:s.range(answers),mn=rg[0],mx=rg[1];
-      if(answers[st.key]==null)answers[st.key]=rg[2];
-      answers[st.key]=Math.min(mx,Math.max(mn,answers[st.key]));
-      var val=answers[st.key];
-      html+='<div class="slider-row"><input type="range" data-slider="'+si+'" min="'+mn+'" max="'+mx+'" step="1" value="'+val+'" style="--p:'+((val-mn)/(mx-mn)*100)+'%" aria-label="'+esc(st.q)+'"><span class="sv" id="sv'+si+'">'+val+esc(st.unit||'')+'</span></div>'+(st.hint?'<div class="qhint">'+esc(st.hint)+'</div>':'');
-    }else if(st.type==='stepper'){
-      var v=answers[st.key]||st.def;
-      html+='<div class="stepper"><button type="button" data-step-dec="'+si+'" aria-label="Уменьшить">−</button><span class="sv" id="st'+si+'">'+v+'</span><button type="button" data-step-inc="'+si+'" aria-label="Увеличить">+</button></div>'+(st.hint?'<div class="qhint">'+esc(st.hint)+'</div>':'');
-    }
-    html+='</div>';
-  });
-  html+='<div class="qnote">Цены «от» — по действующему прайсу. Точная смета — после бесплатного выезда специалиста; окончательная стоимость бурения — по фактической глубине.</div>';
-  $('sheetBody').innerHTML=html;
-}
-function updateQuizPrice(){
-  var c=SERVICES[sheetSvc].compute(answers),pe=$('qPrice');
-  if(pe){pe.textContent=c.price==null?'по запросу':'от '+fmt(c.price);pe.classList.remove('bump');void pe.offsetWidth;pe.classList.add('bump')}
-  var pa=$('qParams');if(pa)pa.textContent=c.params;
-  var add=$('qAdd');if(add)add.textContent=editIndex>-1?'Обновить позицию':'В смету';
-}
-$('sheetBody').addEventListener('click',function(ev){
-  if(sheetMode==='service'){
-    var s=SERVICES[sheetSvc],ob=ev.target.closest('[data-step]');
-    if(ob){var si=+ob.dataset.step,st=s.steps[si];answers[st.key]=ob.dataset.val;
-      if(sheetSvc==='drill'&&st.key==='type')answers.depth=s.range(answers)[2];
-      if(sheetSvc==='clean'&&st.key==='task')answers.cols=answers.task==='both'?2:1;
-      if(sheetSvc==='repair'&&st.key==='sym'){var m={pressure:['tv'],dirty:['tv','casing'],stuck:['pump'],station:['station'],check:['tv']};answers.works=m[answers.sym]||['tv']}
-      var sc=$('sheetBody').scrollTop;renderQuiz();$('sheetBody').scrollTop=sc;updateQuizPrice();return}
-    var mb=ev.target.closest('[data-multi]');
-    if(mb){var mi=+mb.dataset.multi,mst=s.steps[mi],arr=answers[mst.key]||[],v=mb.dataset.val,ix=arr.indexOf(v);
-      if(ix>-1)arr.splice(ix,1);else arr.push(v);answers[mst.key]=arr;
-      var sc2=$('sheetBody').scrollTop;renderQuiz();$('sheetBody').scrollTop=sc2;updateQuizPrice();return}
-    var dec=ev.target.closest('[data-step-dec]'),inc=ev.target.closest('[data-step-inc]');
-    if(dec||inc){var di=+(dec||inc).dataset[dec?'stepDec':'stepInc'],dst=s.steps[di];
-      var nv=(answers[dst.key]||dst.def)+(inc?1:-1);nv=Math.min(dst.max,Math.max(dst.min,nv));answers[dst.key]=nv;
-      var sv=$('st'+di);if(sv)sv.textContent=nv;updateQuizPrice()}
-    return;
-  }
-  if(sheetMode==='estimate'){
-    var qk=ev.target.closest('[data-quick]');if(qk){openService(qk.dataset.quick,null,-1);return}
-    var ed=ev.target.closest('[data-edit]');if(ed){var it=estimate[+ed.dataset.edit];openService(it.svc,it.answers,+ed.dataset.edit);return}
-    var dl=ev.target.closest('[data-del]');
-    if(dl){var i=+dl.dataset.del,removed=estimate[i];estimate.splice(i,1);renderBar();renderEstimate();
-      toast('Убрано: '+removed.title,'warn',{label:'Вернуть',fn:function(){estimate.splice(Math.min(i,estimate.length),0,removed);renderBar();if(sheetMode==='estimate')renderEstimate()}});return}
-    if(ev.target.closest('#eMx')){openMAX();return}
-    if(ev.target.closest('#eTg')){openTG(estimateText());return}
-    if(ev.target.closest('#eWa')){openWA(estimateText());return}
-    if(ev.target.closest('#eCopy')){copyText(estimateText(),function(ok){toast(ok?'Смета скопирована':'Не удалось скопировать',ok?'ok':'bad')});return}
-    if(ev.target.closest('#eSubmit')){submitEst();return}
-    if(ev.target.closest('#eNew')){renderEstimate();return}
-    if(ev.target.closest('#eMx2')){openMAX();return}
-    if(ev.target.closest('#eTg2')){openTG(lastLeadText);return}
-    if(ev.target.closest('#eWa2')){openWA(lastLeadText)}
-  }
-});
-$('sheetBody').addEventListener('input',function(ev){
-  if(sheetMode==='service'){
-    var sl=ev.target.closest('[data-slider]');if(!sl)return;
-    var si=+sl.dataset.slider,st=SERVICES[sheetSvc].steps[si];
-    answers[st.key]=+sl.value;sl.style.setProperty('--p',((sl.value-sl.min)/(sl.max-sl.min)*100)+'%');
-    var sv=$('sv'+si);if(sv)sv.textContent=sl.value+(st.unit||'');updateQuizPrice();return;
-  }
-  if(ev.target.id==='ePhone'){var raw=ev.target.value;ev.target.value=raw.replace(/\D/g,'').length<=1?'':maskPhone(raw);var w=$('wP');if(w)w.classList.remove('err')}
-  if(ev.target.id==='eName'){var w2=$('wN');if(w2)w2.classList.remove('err')}
-});
-$('sheetBody').addEventListener('change',function(ev){if(ev.target.id==='eConsent'){var w=$('wC');if(w)w.classList.remove('err')}});
-function addCurrent(){
-  var s=SERVICES[sheetSvc],c=s.compute(answers);
-  if(sheetSvc==='repair'&&(!answers.works||!answers.works.length)){toast('Выберите хотя бы одну работу','warn');return}
-  var item={uid:uidSeq++,svc:sheetSvc,title:s.name,hue:s.hue,params:c.params,price:c.price,lines:c.lines,answers:JSON.parse(JSON.stringify(answers))};
-  if(editIndex>-1&&estimate[editIndex]){item.uid=estimate[editIndex].uid;estimate[editIndex]=item;toast('Позиция обновлена: '+s.name,'ok')}
-  else{estimate.push(item);toast('Добавлено в смету: '+s.name,'ok')}
-  renderBar();pulseBar();closeSheet();
-}
-function openEstimate(){
-  sheetMode='estimate';sheetSvc=null;editIndex=-1;
-  $('sheetTitle').textContent='Ваша смета';
-  $('sheetSub').textContent=estimate.length?estimate.length+' позиций · рассрочка 0%':'пока пусто';
-  $('sheetFoot').hidden=true;renderEstimate();openSheet();$('sheetBody').scrollTop=0;
-}
-function msgRow(ids){
-  return '<div class="msg-row">'+
-    '<button class="btn btn-mx btn-sm" id="'+ids.mx+'" type="button">'+MAXICON+' MAX</button>'+
-    '<button class="btn btn-g btn-xs" id="'+ids.tg+'" type="button">Telegram</button>'+
-    '<button class="btn btn-g btn-xs" id="'+ids.wa+'" type="button">WhatsApp</button>'+
-    (ids.copy?'<button class="btn btn-g btn-xs" id="'+ids.copy+'" type="button">Копировать</button>':'')+
-    '</div><p class="msg-hint">MAX — основной канал. Telegram и WhatsApp — запасные, если включён VPN.</p>';
-}
-function renderEstimate(){
-  var html='';
-  if(!estimate.length){
-    html='<div class="empty"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#8ca0c2" stroke-width="1.6"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><p>Смета пуста. Откройте карточку работы, ответьте на 2–3 вопроса и нажмите «В смету». Можно добавить несколько позиций одного типа — например, две скважины разной глубины.</p><div class="quick"><button class="btn btn-g btn-sm" data-quick="drill" type="button">Бурение</button><button class="btn btn-g btn-sm" data-quick="setup" type="button">Обустройство</button><button class="btn btn-g btn-sm" data-quick="water" type="button">Водопровод</button></div></div>';
-  }else{
-    html+=estimate.map(function(it,i){
-      return '<div class="eitem" style="--hue:'+it.hue+'"><div class="top"><b>'+esc(it.title)+'</b><span class="pp">'+(it.price==null?'по запросу':'от '+fmt(it.price))+'</span></div><div class="params">'+esc(it.params)+'</div><div class="acts"><button data-edit="'+i+'" type="button">Изменить</button><button class="del" data-del="'+i+'" type="button">Убрать</button></div></div>'}).join('');
-    var t=estTotal(),req=estRequest();
-    html+='<div class="etotal"><div class="r"><span>Позиций в смете</span><b>'+estimate.length+'</b></div>'+(req?'<div class="r"><span>Позиций по запросу</span><b>'+req+'</b></div>':'')+'<div class="r"><span>Рассрочка 0% на 12 мес</span><b>'+fmt(r10(t/12))+' / мес</b></div><div class="r big"><span>Итого предварительно</span><b>от '+fmt(t)+'</b></div></div>'+
-      '<div class="qnote" style="margin-bottom:14px">Окончательная стоимость — после бесплатного выезда специалиста и договора. Бурение — по фактической глубине.</div>'+
-      '<div id="estFormWrap">'+
-      '<div class="field" id="wN"><label for="eName">Как к вам обращаться <i>*</i></label><input id="eName" type="text" autocomplete="name" placeholder="Например, Сергей"><div class="emsg">Минимум 2 символа.</div></div>'+
-      '<div class="field" id="wP"><label for="ePhone">Телефон <i>*</i></label><input id="ePhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"><div class="emsg">Нужен полный номер: +7 и 10 цифр.</div></div>'+
-      '<label class="consent" id="wC"><input type="checkbox" id="eConsent"><span>Согласен на обработку персональных данных и с политикой конфиденциальности.</span></label>'+
-      '<button class="btn btn-p btn-bl" id="eSubmit" type="button">Отправить заявку со сметой</button>'+
-      msgRow({mx:'eMx',tg:'eTg',wa:'eWa',copy:'eCopy'})+
-      '</div><div id="estSuccess"></div>';
-  }
-  $('sheetBody').innerHTML=html;
-}
-function maskPhone(v){var d=v.replace(/\D/g,'');if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);
-  var o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=5)o+=') '+d.slice(4,7);if(d.length>=8)o+='-'+d.slice(7,9);if(d.length>=10)o+='-'+d.slice(9,11);return o}
-var lastLeadText='';
-function submitEst(){
-  var name=($('eName')||{}).value||'',phone=($('ePhone')||{}).value||'',digits=phone.replace(/\D/g,''),ok=true;
-  name=name.trim();phone=phone.trim();
-  if(name.length<2){$('wN').classList.add('err');ok=false}
-  if(digits.length!==11){$('wP').classList.add('err');ok=false}
-  if(!$('eConsent').checked){$('wC').classList.add('err');ok=false}
-  if(!ok){toast('Проверьте отмеченные поля','bad');return}
-  lastLeadText='Заявка — Буровые технологии\nИмя: '+name+'\nТелефон: '+phone+'\n\n'+estimateText();
-  try{var arr=JSON.parse(localStorage.getItem('bt-leads')||'[]');arr.unshift({name:name,phone:phone,ts:new Date().toISOString(),total:estTotal()});localStorage.setItem('bt-leads',JSON.stringify(arr.slice(0,50)))}catch(err){}
-  $('estFormWrap').style.display='none';
-  $('estSuccess').innerHTML='<div class="success"><div class="okico"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="#06231a" stroke-width="3.2"><path d="M6 14.5l5.5 5.5L22 8"/></svg></div>'+
-    '<h3>Заявка принята</h3><p>Смета сохранена. Отправьте её нам в мессенджер или позвоните — перезвоним и согласуем бесплатный выезд.</p>'+
-    '<div class="btns"><button class="btn btn-mx" id="eMx2" type="button">'+MAXICON+' Отправить в MAX</button><a class="btn btn-g" href="tel:+74742397868">Позвонить</a><button class="btn btn-g" id="eNew" type="button">Новая заявка</button></div>'+
-    '<div class="msg-row"><button class="btn btn-g btn-xs" id="eTg2" type="button">Telegram</button><button class="btn btn-g btn-xs" id="eWa2" type="button">WhatsApp</button></div>'+
-    '<p class="msg-hint">Telegram и WhatsApp — запасные каналы, если включён VPN.</p></div>';
-  toast('Заявка сохранена — отправьте её в MAX или позвоните','ok');
-}
-$('ebarOpen').onclick=openEstimate;
-function openInfo(){
-  sheetMode='info';sheetSvc=null;editIndex=-1;$('sheetFoot').hidden=true;
-  $('sheetTitle').textContent='Как работаем и гарантии';$('sheetSub').textContent='5 шагов · документальная гарантия';
-  $('sheetBody').innerHTML=
-    '<div class="pstep"><span class="n">01</span><div><b>Заявка и консультация</b><p>Оставляете контакт и тип работ — связываемся, отвечаем на вопросы, ориентируем по вилке цены.</p></div></div>'+
-    '<div class="pstep"><span class="n">02</span><div><b>Бесплатный выезд специалиста</b><p>Определяем место бурения и подъезд техники, сверяемся с картой глубин и базой пробуренных скважин.</p></div></div>'+
-    '<div class="pstep"><span class="n">03</span><div><b>Договор и предоплата</b><p>Фиксируем условия. Окончательная стоимость бурения — по фактической глубине. Возможна рассрочка.</p></div></div>'+
-    '<div class="pstep"><span class="n">04</span><div><b>Бурение</b><p>Песчаная — 1–2 дня, артезианская — 3–7 дней. Оборудование автономное, площадка от 2×3 м.</p></div></div>'+
-    '<div class="pstep"><span class="n">05</span><div><b>Обустройство и вода в дом</b><p>Кессон, насос Grundfos или Pedrollo, автоматика, водопровод, водоочистка. Паспорт скважины. Мусор увозим с собой.</p></div></div>'+
-    '<div class="hl ok"><b>Гарантии</b>Скважины — до 5 лет, насосы — гарантия завода, монтаж — до 3 лет.</div>'+
-    '<div class="hl sand"><b>А если воды не будет?</b>Если горизонт не найден при предварительном бурении — вы оплачиваете только геологоразведку.</div>'+
-    '<div class="hl ok"><b>Зима — лучшее время</b>Промёрзший грунт не оставляет следов от техники. Артезианскую бурим круглый год.</div>';
-  openSheet();$('sheetBody').scrollTop=0;
-}
-qa('nav [data-open]').forEach(function(b){b.onclick=function(){toggleNav(false);openInfo()}});
-
-/* ---------- ВИДЖЕТ: КАРТА ГЛУБИН ЛИПЕЦКОЙ ОБЛАСТИ ---------- */
-var DISTRICTS=[
- {name:'Липецкий',sand:[25,45,35],art:[50,90,65]},
- {name:'Грязинский',sand:[20,40,30],art:[45,80,60]},
- {name:'Задонский',sand:[25,50,35],art:[55,100,75]},
- {name:'Елецкий',sand:[30,55,40],art:[60,110,80]},
- {name:'Хлевенский',sand:[20,45,30],art:[50,85,65]},
- {name:'Лебедянский',sand:[25,45,35],art:[55,95,70]},
- {name:'Усманский',sand:[15,35,25],art:[45,80,60]},
- {name:'Данковский',sand:[30,55,40],art:[60,115,85]}
-];
-var DM_MAX=120;
-var DM={d:0,h:'sand'};
-try{var saved=JSON.parse(localStorage.getItem('bt-dmap')||'null');
-  if(saved&&typeof saved.d==='number'&&DISTRICTS[saved.d]&&(saved.h==='sand'||saved.h==='art'))DM=saved;}catch(err){}
-function dmPct(m){return (m/DM_MAX*100)}
-function dmInit(){
-  var sel=$('dmDistrict');
-  sel.innerHTML=DISTRICTS.map(function(d,i){return '<option value="'+i+'">'+esc(d.name)+' район</option>'}).join('');
-  sel.value=String(DM.d);
-  sel.addEventListener('change',function(){DM.d=clampInt(+sel.value,0,DISTRICTS.length-1);dmRender();dmSave()});
-  qa('#dmTabs button').forEach(function(b){
-    b.onclick=function(){
-      DM.h=b.dataset.h;
-      qa('#dmTabs button').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
-      dmRender();dmSave();
-    };
-  });
-  $('dmCalc').onclick=function(){
-    var r=DISTRICTS[DM.d][DM.h];
-    openService('drill',{type:DM.h,depth:r[2]},-1);
-  };
-  var ruler=$('dmRuler'),rh='';
-  for(var m=0;m<=DM_MAX;m+=20){rh+='<i style="top:'+dmPct(m)+'%">'+m+'</i>'}
-  ruler.innerHTML=rh;
-  dmRender();
-}
-function clampInt(v,a,b){v=isFinite(v)?Math.round(v):a;return v<a?a:v>b?b:v}
-function dmSave(){try{localStorage.setItem('bt-dmap',JSON.stringify(DM))}catch(err){}}
-function dmRender(){
-  var dist=DISTRICTS[DM.d],sand=dist.sand,art=dist.art,r=dist[DM.h],avg=r[2];
-  var isArt=DM.h==='art',col=isArt?'#22d3ee':'#f5b544';
-  $('dmap').style.setProperty('--dm',col);
-  $('dmDistrict').value=String(DM.d);
-  qa('#dmTabs button').forEach(function(x){var on=x.dataset.h===DM.h;x.classList.toggle('on',on);x.setAttribute('aria-selected',String(on))});
-
-  var bands=[
-    {el:$('dmL0'),from:0,to:sand[0]},
-    {el:$('dmL1'),from:sand[0],to:sand[1]},
-    {el:$('dmL2'),from:sand[1],to:art[0]},
-    {el:$('dmL3'),from:art[0],to:DM_MAX}
-  ];
-  bands.forEach(function(b){
-    var h=Math.max(0,b.to-b.from);
-    b.el.style.top=dmPct(b.from)+'%';
-    b.el.style.height=dmPct(h)+'%';
-    var lab=b.el.querySelector('b');
-    if(lab)lab.style.display=(h/DM_MAX*100)>=11?'block':'none';
-  });
-
-  var aq=$('dmAq');
-  aq.style.top=dmPct(r[0])+'%';
-  aq.style.height=dmPct(r[1]-r[0])+'%';
-
-  $('dmCasing').style.height=dmPct(avg)+'%';
-  $('dmWater').style.top=dmPct(avg)+'%';
-  $('dmWLabel').textContent='~'+avg+' м';
-
-  $('dmDepth').textContent=r[0]+'–'+r[1]+' м';
-  $('dmDebit').textContent=isArt?'2–9 м³/ч':'0,5–1,5 м³/ч';
-  $('dmTerm').textContent=isArt?'3–7 дней':'1–2 дня';
-  $('dmPrice').textContent='от '+fmt(avg*(isArt?4000:2800));
-  $('dmField').setAttribute('aria-label',dist.name+' район, '+(isArt?'артезианская скважина':'скважина на песок')+
-    ': водоносный горизонт '+r[0]+'–'+r[1]+' метров, средняя отметка '+avg+' метров');
-}
-
-/* ---------- портфолио: карточки-кейсы ---------- */
-var OBJECTS=[
- {cat:'drill',hue:'#f5b544',title:'Бурение на известняк',place:'Липецкий район, с. Сырское',
-  tags:['62 м','дебит 3,5 м³/ч','нПВХ 125 мм'],
-  scope:'Артезианская скважина на известняк с обсадной колонной нПВХ, прокачкой до визуально чистой воды и выдачей паспорта скважины.',
-  term:'3 дня',warranty:'до 5 лет'},
- {cat:'drill',hue:'#f5b544',title:'Бурение на песок',place:'Грязинский район, с. Казинка',
-  tags:['38 м','дебит 1,2 м³/ч','фильтр НПВД'],
-  scope:'Фильтровая скважина на песчаный горизонт. Малогабаритная установка зашла на участок без сноса забора и вырубки деревьев.',
-  term:'1 день',warranty:'до 5 лет'},
- {cat:'setup',hue:'#22d3ee',title:'Обустройство с кессоном',place:'Елецкий район, с. Талицы',
-  tags:['кессон металл','автоматика','насос Grundfos'],
-  scope:'Герметичный утеплённый кессон с антикоррозионной обработкой, погружной насос, автоматика подачи и ввод воды в дом.',
-  term:'2 дня',warranty:'до 3 лет'},
- {cat:'setup',hue:'#22d3ee',title:'Кессон из ж/б колец',place:'Хлевнинский район, с. Хлевное',
-  tags:['2 кольца Ф1 м','насос Pedrollo','ввод 12 м'],
-  scope:'Кессон из железобетонных колец с гидроизоляцией швов, монтаж насосного оборудования и прокладка водопровода до дома.',
-  term:'2 дня',warranty:'до 3 лет'},
- {cat:'home',hue:'#4ade80',title:'Ввод воды в дом',place:'Задонский район, с. Хмелинец',
-  tags:['траншея 24 м','глубина 1,7 м','труба ПНД 32'],
-  scope:'Открытая прокладка водопровода экскаватором ниже глубины промерзания, утепление ввода и подключение к системе дома.',
-  term:'1 день',warranty:'до 3 лет'},
- {cat:'home',hue:'#4ade80',title:'Водоочистка от железа',place:'г. Лебедянь, частный дом',
-  tags:['1 500 л/ч','ионообменная колонна','анализ воды'],
-  scope:'Подбор системы по анализу воды, доставка, монтаж и настройка ионообменной колонны для очистки от железа.',
-  term:'1 день',warranty:'до 3 лет'}
-];
-var CATNAME={drill:'Бурение',setup:'Обустройство',home:'Вода в дом'};
-var pfCat='all',pfList=OBJECTS.slice(),viewIdx=0,viewFocus=null;
-function tagsHTML(tags){return '<div class="case-tags">'+tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'}
-function renderPortfolio(){
-  pfList=OBJECTS.filter(function(o){return pfCat==='all'||o.cat===pfCat});
-  var n=pfList.length;
-  $('pfCount').textContent=n+' '+(n===1?'объект':(n>1&&n<5?'объекта':'объектов'));
-  $('pfGrid').innerHTML=pfList.map(function(o,i){
-    var num=String(OBJECTS.indexOf(o)+1).padStart(2,'0');
-    return '<article class="case rv" data-d="'+(i*50)+'" style="--hue:'+o.hue+'">'+
-      '<div class="case-head"><span class="case-badge">'+CATNAME[o.cat]+'</span><span class="case-num">'+num+'</span></div>'+
-      '<div class="case-place"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><use href="#pinIcon"/></svg><span>'+esc(o.place)+'</span></div>'+
-      '<h3 class="case-title">'+esc(o.title)+'</h3>'+
-      tagsHTML(o.tags)+
-      '<div class="case-foot">'+
-        '<span class="case-photo"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><use href="#camIcon"/></svg> Здесь будет реальное фото объекта</span>'+
-        '<button class="case-open" type="button" data-view="'+i+'">Подробнее <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h8M8 3l4 4-4 4"/></svg></button>'+
-      '</div></article>';
-  }).join('');
-  qa('#pfGrid [data-view]').forEach(function(b){b.onclick=function(){openView(+b.dataset.view)}});
-  observeRv();
-}
-qa('#pfChips .pf-chip').forEach(function(c){c.onclick=function(){
-  qa('#pfChips .pf-chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');pfCat=c.dataset.cat;renderPortfolio();
-}});
-function openView(i){
-  var o=pfList[i];if(!o)return;
-  viewIdx=i;viewFocus=document.activeElement;
-  $('viewTitle').textContent=o.title;
-  $('viewCount').textContent=(i+1)+' / '+pfList.length;
-  $('viewFrame').style.setProperty('--hue',o.hue);
-  $('viewBody').style.setProperty('--hue',o.hue);
-  $('viewBody').innerHTML=
-    '<div class="case-head"><span class="case-badge">'+CATNAME[o.cat]+'</span><span class="case-num">ОБЪЕКТ '+String(OBJECTS.indexOf(o)+1).padStart(2,'0')+'</span></div>'+
-    '<div class="case-place"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><use href="#pinIcon"/></svg><span>'+esc(o.place)+'</span></div>'+
-    '<h3 class="vw-title">'+esc(o.title)+'</h3>'+
-    tagsHTML(o.tags)+
-    '<p class="vw-scope">'+esc(o.scope)+'</p>'+
-    '<div class="vw-facts"><div><span>Срок работ</span><b>'+esc(o.term)+'</b></div><div><span>Гарантия</span><b>'+esc(o.warranty)+'</b></div><div><span>Категория</span><b>'+CATNAME[o.cat]+'</b></div></div>'+
-    '<div class="vw-photo"><svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><use href="#camIcon"/></svg> Здесь будет реальное фото объекта</div>';
-  $('viewMeta').textContent=o.place;
-  $('viewParam').innerHTML='<i>'+esc(o.tags[0])+'</i>';
-  $('view').classList.add('on');$('view').setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
-  $('viewFrame').scrollTop=0;
-  setTimeout(function(){$('viewBack').focus()},60);
-}
-function closeView(){
-  if(!$('view').classList.contains('on'))return;
-  $('view').classList.remove('on');$('view').setAttribute('aria-hidden','true');
-  document.body.style.overflow='';
-  if(viewFocus&&viewFocus.focus)viewFocus.focus();
-}
-function viewGo(d){if(!pfList.length)return;openView((viewIdx+d+pfList.length)%pfList.length)}
-$('viewBack').onclick=closeView;$('viewX').onclick=closeView;
-$('viewPrev').onclick=function(){viewGo(-1)};$('viewNext').onclick=function(){viewGo(1)};
-$('viewStage').addEventListener('click',function(e){if(e.target===$('viewStage'))closeView()});
-$('viewCalc').onclick=function(e){
-  e.preventDefault();closeView();toggleNav(false);
-  var el=q('#works');if(!el)return;
-  var hh=q('header').offsetHeight+12;
-  window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-hh,behavior:RM?'auto':'smooth'});
-};
-(function(){var x0=null,st=$('viewStage');
-  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>48)viewGo(dx<0?1:-1);x0=null},{passive:true});
-})();
-
-/* ---------- навигация, политика, анимации ---------- */
-function toggleNav(force){var p=$('nav'),t=$('burger'),open=force!==undefined?force:!p.classList.contains('open');
-  p.classList.toggle('open',open);t.setAttribute('aria-expanded',String(open))}
-$('burger').onclick=function(){toggleNav()};
-qa('#nav a').forEach(function(a){a.addEventListener('click',function(){toggleNav(false)})});
-document.addEventListener('click',function(e){if($('nav').classList.contains('open')&&!e.target.closest('#nav')&&!e.target.closest('#burger'))toggleNav(false)});
-qa('a[href^="#"]').forEach(function(a){
-  if(a.id==='viewCalc')return;
-  a.addEventListener('click',function(e){
-    var id=a.getAttribute('href');if(id.length<2)return;var el=q(id);if(!el)return;
-    e.preventDefault();toggleNav(false);
-    var hh=q('header').offsetHeight+12;
-    window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-hh,behavior:RM?'auto':'smooth'});
-    history.replaceState(null,'',id);
-  });
-});
-var pFocus=null;
-function openPolicy(){pFocus=document.activeElement;$('scrim').classList.add('on');$('policy').classList.add('on');$('policy').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('policyClose').focus()}
-function closePolicy(){if(!$('policy').classList.contains('on'))return;$('policy').classList.remove('on');$('policy').setAttribute('aria-hidden','true');
-  if(!$('sheet').classList.contains('on')&&!$('view').classList.contains('on')){$('scrim').classList.remove('on');document.body.style.overflow=''}
-  if(pFocus&&pFocus.focus)pFocus.focus()}
-$('policyOpen').onclick=openPolicy;$('policyClose').onclick=closePolicy;
-var ro=null;
-function observeRv(){
-  if(!('IntersectionObserver' in window)){qa('.rv').forEach(function(el){el.classList.add('in')});qa('.ring .fg').forEach(function(c){c.style.strokeDashoffset=157*(1-(+c.dataset.pct)/100)});return}
-  if(!ro)ro=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var d=+(en.target.dataset.d||0);
-    setTimeout(function(){en.target.classList.add('in');qa('.ring .fg',en.target).forEach(function(c){c.style.strokeDashoffset=157*(1-(+c.dataset.pct)/100)})},RM?0:d);ro.unobserve(en.target)}})},{threshold:.08,rootMargin:'0px 0px -20px 0px'});
-  qa('.rv:not(.in)').forEach(function(el){ro.observe(el)});
-}
-var ticking=false,docH=1;
-function measure(){docH=Math.max(1,document.documentElement.scrollHeight-window.innerHeight)}
-window.addEventListener('resize',measure);measure();
-window.addEventListener('scroll',function(){
-  if(ticking)return;ticking=true;
-  requestAnimationFrame(function(){$('prog').style.width=(window.pageYOffset/docH*100)+'%';ticking=false});
-},{passive:true});
-if('IntersectionObserver' in window){
-  var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id;
-    qa('#nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)})}})},{rootMargin:'-40% 0px -55% 0px'});
-  qa('section[id]').forEach(function(s){spy.observe(s)});
-}
-
-bindChannels(document);
-renderGrid();renderBar();renderPortfolio();dmInit();observeRv();
-})();
-</script>
+  <!-- Скрипты подключаем на Шаге 2 -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
