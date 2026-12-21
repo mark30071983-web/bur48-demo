@@ -4,311 +4,435 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Бурение скважин на воду в Липецке и области — Буровые технологии</title>
-  <meta name="description" content="Бурение песчаных и артезианских скважин, обустройство, ремонт, сервис, водоснабжение и водоочистка в Липецке и Липецкой области. Собственная техника, оплата по факту глубины.">
-  <meta name="theme-color" content="#121519">
+  <meta name="description" content="Инженерно-геологический расчёт и бурение песчаных и артезианских скважин в Липецке и Липецкой области. Собственная техника, оплата по фактической глубине, бесплатный выезд инженера.">
+  <meta name="theme-color" content="#F2EFE8">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Буровые технологии">
-  <meta property="og:title" content="Бурение и обустройство скважин в Липецкой области — Буровые технологии">
-  <meta property="og:description" content="Собственный автопарк, без посредников, оплата по факту глубины, бесплатный выезд инженера.">
-  <meta property="og:image" content="assets/video/hero-poster.webp">
-
-  <!-- Шрифт Manrope (с безопасным системным фолбэком) -->
+  <!-- Шрифты: IBM Plex Sans (текст) + IBM Plex Mono (шкалы, координаты, глубины) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Schema.org: LocalBusiness + FAQPage -->
+  <!-- Schema.org: LocalBusiness -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://bur48.ru/#organization",
-        "name": "Буровые технологии",
-        "url": "https://bur48.ru/",
-        "logo": "https://bur48.ru/assets/img/logo.svg",
-        "image": "https://bur48.ru/assets/img/park.jpg",
-        "description": "Бурение песчаных и артезианских скважин, обустройство, ремонт, сервисное обслуживание, водоснабжение и водоочистка в Липецке и Липецкой области.",
-        "telephone": [
-          "+7-910-742-78-68",
-          "+7-4742-39-78-68"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "RU",
-          "addressRegion": "Липецкая область",
-          "addressLocality": "Липецк",
-          "streetAddress": "Трубный проезд, 7"
-        },
-        "areaServed": {
-          "@type": "AdministrativeArea",
-          "name": "Липецкая область"
-        },
-        "priceRange": "от 2 800 ₽/м"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://bur48.ru/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Как рассчитывается итоговая стоимость бурения скважины?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Предварительно мы оцениваем ориентировочную глубину по геологии вашего района Липецкой области. Итоговая сумма рассчитывается по фактически пробуренным метрам после вскрытия водоносного горизонта и замера."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Чем отличается песчаная скважина от артезианской?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Песчаная скважина бурится на верхний песчаный водоносный горизонт, обычно имеет меньшую глубину и подходит для дачи или небольшого дома. Артезианская (на известняк) глубже, обеспечивает более стабильный дебит и рассчитана на круглогодичное водоснабжение с высоким расходом."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Сколько времени занимает бурение и обустройство?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Точный срок зависит от глубины, геологического разреза и выбранного варианта обустройства. Выезд инженера для осмотра подъезда и разметки точки бурения выполняется бесплатно, после чего согласовывается график работ."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Можно ли бурить скважину зимой или в межсезонье?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Да, полноприводная буровая техника позволяет выполнять работы круглый год. Зимой промёрзший грунт дополнительно упрощает заезд тяжёлой техники на участок без повреждения газона и дорожек."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Что нужно подготовить на участке до приезда буровой бригады?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Необходимо обеспечить подъезд шириной не менее 3–3,5 м, свободное пространство над точкой бурения без линий электропередач и, при наличии, указать прохождение подземных коммуникаций. Детали инженер уточняет на бесплатном осмотре."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "LocalBusiness",
+    "@id": "https://bur48.ru/#organization",
+    "name": "Буровые технологии",
+    "url": "https://bur48.ru/",
+    "description": "Бурение песчаных и артезианских скважин, обустройство, ремонт, сервисное обслуживание, водоснабжение и водоочистка в Липецке и Липецкой области.",
+    "telephone": [
+      "+7-910-742-78-68",
+      "+7-4742-39-78-68"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "RU",
+      "addressRegion": "Липецкая область",
+      "addressLocality": "Липецк",
+      "streetAddress": "Трубный проезд, 7"
+    },
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Липецкая область"
+    },
+    "priceRange": "от 2 800 ₽/м"
   }
   </script>
 
   <!--
-    Яндекс.Метрика: после уточнения ID счётчика замените [НУЖНО УТОЧНИТЬ]
-    на числовой ID и раскомментируйте стандартный код счётчика, а также
-    укажите этот же ID в js/data.js (METRIKA_ID).
+    Яндекс.Метрика: ID счётчика — [НУЖНО УТОЧНИТЬ].
+    После получения ID подключите код счётчика здесь и пропишите ID в js/main.js (METRIKA_ID).
   -->
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+  <a class="skip-link" href="#main-content">Перейти к разрезу</a>
 
-  <!-- ================= 1. ШАПКА ================= -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Буровые технологии — на главную">
-        <img class="brand-logo" src="assets/img/logo.svg" alt="" width="40" height="40">
-        <span class="brand-text">
-          <strong class="brand-name">Буровые технологии</strong>
-          <span class="brand-sub">Липецк и область</span>
+  <!-- ================= ШАПКА: ПОЛЕВОЙ ШТАМП И ЛИНЕЙКА ГЛУБИНЫ ================= -->
+  <header class="survey-header" id="top">
+    <div class="header-bar">
+      <a class="survey-brand" href="index.html" aria-label="Буровые технологии — на главную">
+        <svg class="survey-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="#EAE5DA" stroke="#1C2321" stroke-width="1.5"/>
+          <line x1="16" y1="3" x2="16" y2="25" stroke="#1C2321" stroke-width="2"/>
+          <line x1="12" y1="3" x2="20" y2="3" stroke="#1C2321" stroke-width="2"/>
+          <line x1="5" y1="12" x2="27" y2="12" stroke="#C9C1B2" stroke-width="1"/>
+          <path d="M5 23.5 Q10.5 21 16 23.5 T27 23.5" fill="none" stroke="#0B6E75" stroke-width="2"/>
+          <path d="M5 27.5 Q10.5 25 16 27.5 T27 27.5" fill="none" stroke="#084F55" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-meta">
+          <strong class="brand-title">Буровые технологии</strong>
+          <span class="brand-coords mono">52°36′N 39°35′E · ЛИПЕЦК</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Основная навигация">
-        <ul class="nav-list">
-          <li><a href="#depth-map">Карта глубин</a></li>
-          <li><a href="#services">Услуги</a></li>
-          <li><a href="#fleet">Автопарк</a></li>
-          <li><a href="#portfolio">Объекты</a></li>
-          <li><a href="#faq">Вопросы</a></li>
-          <li><a href="#contact">Контакты</a></li>
-        </ul>
+      <nav class="survey-nav" aria-label="Разделы полевого журнала">
+        <a href="#strata-hero"><span class="mono">01</span> Разрез</a>
+        <a href="#works-ledger"><span class="mono">02</span> Реестр работ</a>
+        <a href="#field-request"><span class="mono">03</span> Выезд инженера</a>
       </nav>
 
-      <div class="header-actions">
-        <div class="header-phones">
-          <a class="phone-main num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a>
-          <a class="phone-sub num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a>
-        </div>
-        <a class="btn btn-primary btn-sm header-cta" href="#contact">Рассчитать</a>
+      <div class="header-tools">
+        <a class="header-phone mono" href="tel:+79107427868" data-ym-goal="phone_click">
+          +7 910 742-78-68
+        </a>
+        <a class="btn-hairline header-action" href="#field-request">Замер участка</a>
         <button
-          class="burger-btn"
+          class="menu-toggle mono"
           type="button"
-          id="burger-btn"
-          aria-label="Открыть меню"
+          id="menu-toggle"
           aria-expanded="false"
-          aria-controls="mobile-menu"
+          aria-controls="mobile-drawer"
+          aria-label="Открыть меню"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          МЕНЮ
         </button>
       </div>
     </div>
 
-    <!-- Мобильное меню -->
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <div class="container mobile-menu-inner">
-        <nav aria-label="Мобильная навигация">
-          <ul class="mobile-nav-list">
-            <li><a href="#depth-map">Карта глубин Липецкой области</a></li>
-            <li><a href="#services">Виды работ и сметы</a></li>
-            <li><a href="#fleet">Собственный автопарк</a></li>
-            <li><a href="#portfolio">Портфолио объектов</a></li>
-            <li><a href="#guarantees">Цифры и гарантии</a></li>
-            <li><a href="#faq">Частые вопросы</a></li>
-            <li><a href="#contact">Выезд инженера и контакты</a></li>
-          </ul>
-        </nav>
+    <!-- Живая полоса погружения при скролле -->
+    <div class="depth-telemetry" aria-live="polite">
+      <div class="telemetry-inner">
+        <span class="telemetry-item mono">
+          ОТМЕТКА: <strong id="telemetry-depth">00.0 м</strong>
+        </span>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span class="telemetry-item" id="telemetry-layer">Поверхность · 0–15 м Почва и суглинок</span>
+        <span class="telemetry-track" aria-hidden="true">
+          <span class="telemetry-fill" id="telemetry-fill"></span>
+        </span>
+      </div>
+    </div>
 
-        <div class="mobile-menu-services">
-          <p class="mobile-menu-label">Страницы услуг</p>
-          <div class="mobile-service-links">
-            <a href="services/burenie-skvazhin.html">Бурение скважин</a>
-            <a href="services/obustroistvo.html">Обустройство</a>
-            <a href="services/remont-skvazhin.html">Ремонт скважин</a>
-            <a href="services/servis.html">Сервис</a>
-            <a href="services/vodosnabzhenie.html">Водоснабжение</a>
-            <a href="services/vodoochistka.html">Водоочистка</a>
-          </div>
+    <!-- Мобильное меню (инженерный список) -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="drawer-inner">
+        <div class="drawer-links">
+          <a href="#strata-hero"><span class="mono">01</span> Геологический разрез и прибор замера</a>
+          <a href="#works-ledger"><span class="mono">02</span> Реестр услуг (6 направлений)</a>
+          <a href="#field-request"><span class="mono">03</span> Заявка на бесплатный выезд</a>
         </div>
-
-        <div class="mobile-menu-contacts">
-          <a class="btn btn-primary btn-block" href="#contact">Заказать бесплатный выезд инженера</a>
-          <div class="mobile-phone-row">
-            <a class="phone-pill num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a>
-            <a class="phone-pill num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a>
-          </div>
-          <p class="mobile-note">г. Липецк, Трубный проезд, 7 · Мессенджеры: [НУЖНО УТОЧНИТЬ]</p>
+        <div class="drawer-contacts">
+          <a class="mono" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a>
+          <a class="mono" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a>
+          <span class="drawer-address">г. Липецк, Трубный проезд, 7</span>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- Боковая вертикальная шкала погружения (на широких экранах) -->
+  <aside class="rail-scale" aria-hidden="true">
+    <div class="rail-marks mono">
+      <span>0</span>
+      <span>15</span>
+      <span>35</span>
+      <span>55</span>
+      <span>85м</span>
+    </div>
+    <div class="rail-line">
+      <span class="rail-cursor" id="rail-cursor"></span>
+    </div>
+  </aside>
+
   <main id="main-content">
 
-    <!-- ================= 2. HERO + ПЛАШКА БЫСТРОГО РАСЧЁТА ================= -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-media" id="hero-media">
-        <!-- Технический фолбэк-слой виден сразу, пока видео/постер не загружены или при prefers-reduced-motion -->
-        <div class="hero-fallback-bg" aria-hidden="true"></div>
+    <!-- ================= HERO: АСИММЕТРИЧНЫЙ ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ ================= -->
+    <section class="hero-section" id="strata-hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
 
-        <!--
-          Источники видео (assets/video/hero-desktop.mp4 и assets/video/hero-mobile.mp4)
-          подключаются через matchMedia в js/main.js до старта загрузки.
-        -->
-        <video
-          id="hero-video"
-          class="hero-video"
-          muted
-          playsinline
-          preload="none"
-          poster="assets/video/hero-poster.webp"
-          data-src-desktop="assets/video/hero-desktop.mp4"
-          data-src-mobile="assets/video/hero-mobile.mp4"
-          aria-hidden="true"
-        ></video>
+        <!-- Левая верхняя зона: штамп планшета + заголовок (перекрывает верхние слои разреза) -->
+        <div class="hero-copy">
+          <div class="sheet-stamp mono">
+            <span>ПЛАНШЕТ 48-ГР</span>
+            <span>МАСШТАБ 1:500</span>
+            <span>ЛИПЕЦКАЯ ОБЛАСТЬ</span>
+          </div>
 
-        <div class="hero-scrim" aria-hidden="true"></div>
-      </div>
-
-      <div class="container hero-container">
-        <div class="hero-content">
-          <p class="eyebrow">Собственная техника · Липецк и Липецкая область</p>
           <h1 class="hero-title" id="hero-title">
-            Бурение и обустройство скважин под ключ
+            Бурение скважин на воду по геологии вашего участка
           </h1>
-          <p class="hero-offer">
-            Без посредников · Оплата по факту глубины · Выезд инженера бесплатно
+
+          <p class="hero-lead">
+            Песчаные и артезианские горизонты от 15 до 85 м. Собственные буровые установки,
+            обсадка нПВХ 125 мм, оплата строго по фактическим метрам.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#depth-map">Рассчитать глубину и смету</a>
-            <a class="btn btn-outline-light btn-lg num" href="tel:+79107427868" data-ym-goal="phone_click">
-              +7 910 742-78-68
+          <div class="hero-cta-row">
+            <a class="btn-aqua" href="#field-request">Вызвать инженера на замер</a>
+            <a class="btn-hairline mono" href="tel:+74742397868" data-ym-goal="phone_click">
+              +7 4742 39-78-68
             </a>
           </div>
 
-          <div class="hero-meta-row">
-            <span class="hero-badge"><strong class="num">от 2 800 ₽/м</strong> ориентир бурения</span>
-            <span class="hero-badge"><strong class="num">900+</strong> объектов в регионе</span>
-            <button class="hero-replay-btn" id="hero-replay-btn" type="button" hidden>
-              Повторить видео
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Горизонтальная плашка быстрого расчёта на стыке первого экрана -->
-      <div class="container quick-bar-wrap">
-        <form class="quick-bar" id="quick-calc-form" aria-label="Быстрый расчёт параметров скважины">
-          <div class="quick-field">
-            <label for="quick-district">Район Липецкой области</label>
-            <select id="quick-district" name="district">
-              <option value="lipetsky">Липецкий район</option>
-              <option value="gryazinsky">Грязинский район</option>
-              <option value="zadonsky">Задонский район</option>
-              <option value="eletsky">Елецкий район</option>
-              <option value="usmansky">Усманский район</option>
-              <option value="lebedyansky">Лебедянский район</option>
-              <option value="dobrovsky">Добровский район</option>
-            </select>
-          </div>
-
-          <div class="quick-field">
-            <label for="quick-type">Тип скважины</label>
-            <select id="quick-type" name="wellType">
-              <option value="sand">На песок</option>
-              <option value="artesian" selected>Артезианская (на известняк)</option>
-            </select>
-          </div>
-
-          <div class="quick-field">
-            <label for="quick-setup">Обустройство</label>
-            <select id="quick-setup" name="setup">
-              <option value="none">Только бурение</option>
-              <option value="adapter" selected>Скважинный адаптер</option>
-              <option value="caisson">Кессон под ключ</option>
-              <option value="summer">Летний вариант</option>
-            </select>
-          </div>
-
-          <div class="quick-submit">
-            <button class="btn btn-primary btn-block" type="submit">Показать расчёт</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- ================= 3. КАРТА ГЛУБИН И РАЗРЕЗ ГРУНТА ================= -->
-    <section class="section section-white" id="depth-map" aria-labelledby="depth-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Геология региона</p>
-            <h2 class="section-title" id="depth-title">Карта глубин и разрез грунта</h2>
-          </div>
-          <p class="section-lead">
-            Выберите район Липецкой области и тип водоносного горизонта — покажем ориентир глубины, дебита и стоимости бурения.
-          </p>
+          <dl class="hero-facts">
+            <div>
+              <dt>Выполнено</dt>
+              <dd class="mono">900+ скважин</dd>
+            </div>
+            <div>
+              <dt>Выезд и разметка</dt>
+              <dd class="mono">0 ₽</dd>
+            </div>
+            <div>
+              <dt>Гарантия</dt>
+              <dd class="mono">до 5 лет</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="depth-layout">
-          <!-- Левая колонка: управление + показатели -->
-          <div class="depth-panel">
-            <div class="depth-controls">
-              <div class="field-group">
-                <label class="field-label" for="depth-district-select">Район области</label>
-                <select class="select-control" id="depth-district-select">
+        <!-- Правая и нижняя часть: ЖИВОЙ SVG-РАЗРЕЗ ГРУНТА (заходит под текстовую зону) -->
+        <div class="strata-stage" id="strata-stage" data-mode="artesian">
+          <div class="strata-frame-head mono">
+            <span>РАЗРЕЗ: <strong id="svg-district-title">ЛИПЕЦКИЙ РАЙОН</strong></span>
+            <span>АКТИВНЫЙ ГОРИЗОНТ: <strong id="svg-horizon-title">ИЗВЕСТНЯК (55–85 М)</strong></span>
+          </div>
+
+          <div class="strata-canvas-wrap">
+            <svg
+              id="geo-section"
+              class="geo-svg"
+              viewBox="0 0 920 560"
+              role="img"
+              aria-label="Интерактивный геологический разрез Липецкой области по глубинам от 0 до 85 метров"
+            >
+              <defs>
+                <!-- Текстура 1: Почва и суглинок (короткая штриховка) -->
+                <pattern id="pat-soil" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="24" height="24" fill="#EAE5DA"/>
+                  <path d="M0 12 H10 M14 6 H22 M6 20 H18" stroke="#9C9486" stroke-width="1" opacity="0.55"/>
+                  <circle cx="4" cy="5" r="0.9" fill="#847A6B" opacity="0.6"/>
+                  <circle cx="20" cy="18" r="0.9" fill="#847A6B" opacity="0.6"/>
+                </pattern>
+
+                <!-- Текстура 2: Песчаный горизонт (зернистые точки) -->
+                <pattern id="pat-sand" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <rect width="20" height="20" fill="#D8C3A0" fill-opacity="0.52"/>
+                  <circle cx="4" cy="4" r="1.2" fill="#8D734C" opacity="0.7"/>
+                  <circle cx="13" cy="7" r="0.9" fill="#8D734C" opacity="0.6"/>
+                  <circle cx="8" cy="14" r="1.1" fill="#8D734C" opacity="0.7"/>
+                  <circle cx="17" cy="17" r="0.8" fill="#8D734C" opacity="0.55"/>
+                  <circle cx="2" cy="17" r="0.8" fill="#8D734C" opacity="0.45"/>
+                </pattern>
+
+                <!-- Текстура 3: Водоупорная глина (диагональная штриховка охрой) -->
+                <pattern id="pat-clay" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <rect width="16" height="16" fill="#B56E45" fill-opacity="0.30"/>
+                  <line x1="0" y1="0" x2="0" y2="16" stroke="#B56E45" stroke-width="1.2" opacity="0.6"/>
+                  <line x1="8" y1="0" x2="8" y2="16" stroke="#B56E45" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.45"/>
+                </pattern>
+
+                <!-- Текстура 4: Водоносный известняк (блочная кладка + трещиноватость) -->
+                <pattern id="pat-limestone" width="48" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="48" height="24" fill="#DCE7E6"/>
+                  <path d="M0 0 H48 M0 12 H48 M24 0 V12 M10 12 V24 M36 12 V24" stroke="#6E8584" stroke-width="1" opacity="0.6"/>
+                </pattern>
+
+                <!-- Штриховка фильтровой перфорации на трубе -->
+                <pattern id="pat-filter" width="8" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="8" height="6" fill="#084F55"/>
+                  <line x1="1" y1="3" x2="7" y2="3" stroke="#F2EFE8" stroke-width="1.2"/>
+                </pattern>
+              </defs>
+
+              <!-- Линия поверхности земли (0 м) -->
+              <path d="M0 44 Q180 38 380 44 T920 42" fill="none" stroke="#1C2321" stroke-width="2"/>
+              <rect x="0" y="0" width="920" height="44" fill="#F2EFE8" fill-opacity="0.4"/>
+
+              <!-- СЛОЙ 1: 0–15 м Почва / суглинок / верховодка -->
+              <g class="geo-layer" id="layer-soil" data-parallax="0.06">
+                <path
+                  d="M0 44 Q180 38 380 44 T920 42 L920 138 Q680 144 450 136 T0 140 Z"
+                  fill="url(#pat-soil)"
+                  stroke="#C9C1B2"
+                  stroke-width="1"
+                />
+                <text x="86" y="84" class="svg-layer-name">0–15 м · Почва, суглинок, верховодка</text>
+                <text x="86" y="102" class="svg-layer-sub">Сезонные грунтовые воды · перекрываются обсадной колонной</text>
+              </g>
+
+              <!-- СЛОЙ 2: 15–35 м Песчаный горизонт -->
+              <g class="geo-layer" id="layer-sand" data-parallax="0.11">
+                <path
+                  class="layer-shape"
+                  d="M0 140 Q230 132 450 136 T920 138 L920 264 Q710 272 470 262 T0 266 Z"
+                  fill="url(#pat-sand)"
+                  stroke="#C9C1B2"
+                  stroke-width="1"
+                />
+                <!-- Подсветка активного песчаного горизонта -->
+                <path
+                  class="aquifer-tint"
+                  d="M0 140 Q230 132 450 136 T920 138 L920 264 Q710 272 470 262 T0 266 Z"
+                  fill="#0B6E75"
+                />
+                <!-- Линии течения воды в песке -->
+                <g class="water-flow water-flow-sand">
+                  <path d="M12 186 Q120 178 230 186 T450 186 T690 186 T910 186" class="flow-line"/>
+                  <path d="M12 214 Q140 206 260 214 T500 214 T740 214 T910 214" class="flow-line flow-line-slow"/>
+                  <path d="M12 240 Q110 234 220 240 T440 240 T670 240 T910 240" class="flow-line"/>
+                </g>
+                <text x="86" y="176" class="svg-layer-name">15–35 м · Песчаный горизонт</text>
+                <text x="86" y="194" class="svg-layer-sub" id="svg-sand-sub">Водоносный песок · дебит 0,8–1,5 м³/ч · дача и малый дом</text>
+              </g>
+
+              <!-- СЛОЙ 3: 35–55 м Водоупорная глина -->
+              <g class="geo-layer" id="layer-clay" data-parallax="0.15">
+                <path
+                  d="M0 266 Q240 258 470 262 T920 264 L920 384 Q690 392 460 382 T0 386 Z"
+                  fill="url(#pat-clay)"
+                  stroke="#B56E45"
+                  stroke-opacity="0.55"
+                  stroke-width="1"
+                />
+                <text x="86" y="316" class="svg-layer-name">35–55 м · Водоупорная глина</text>
+                <text x="86" y="334" class="svg-layer-sub">Плотный водоупор · защищает нижний горизонт от поверхностных стоков</text>
+              </g>
+
+              <!-- СЛОЙ 4: 55–85 м Водоносный известняк -->
+              <g class="geo-layer is-active" id="layer-limestone" data-parallax="0.20">
+                <path
+                  class="layer-shape"
+                  d="M0 386 Q230 378 460 382 T920 384 L920 536 L0 536 Z"
+                  fill="url(#pat-limestone)"
+                  stroke="#0B6E75"
+                  stroke-opacity="0.45"
+                  stroke-width="1"
+                />
+                <!-- Подсветка активного артезианского горизонта -->
+                <path
+                  class="aquifer-tint"
+                  d="M0 386 Q230 378 460 382 T920 384 L920 536 L0 536 Z"
+                  fill="#0B6E75"
+                />
+                <!-- Линии напорного течения воды в известняке -->
+                <g class="water-flow water-flow-artesian">
+                  <path d="M12 436 Q130 426 250 436 T490 436 T730 436 T910 436" class="flow-line"/>
+                  <path d="M12 468 Q150 458 290 468 T570 468 T820 468 T910 468" class="flow-line flow-line-slow"/>
+                  <path d="M12 500 Q120 492 240 500 T480 500 T720 500 T910 500" class="flow-line"/>
+                </g>
+                <text x="86" y="422" class="svg-layer-name">55–85 м · Водоносный известняк</text>
+                <text x="86" y="440" class="svg-layer-sub" id="svg-artesian-sub">Артезианский напорный слой · дебит 2,5–4,0 м³/ч · круглый год</text>
+              </g>
+
+              <!-- Горизонтальная линия текущего погружения при скролле -->
+              <g id="svg-scroll-cursor" transform="translate(0, 44)">
+                <line x1="64" y1="0" x2="920" y2="0" stroke="#084F55" stroke-width="1" stroke-dasharray="4 4" opacity="0.8"/>
+                <polygon points="64,-4 72,0 64,4" fill="#084F55"/>
+              </g>
+
+              <!-- Вертикальная шкала глубин слева (0 / 15 / 35 / 55 / 85 м) -->
+              <g class="svg-scale" aria-hidden="true">
+                <rect x="0" y="0" width="64" height="560" fill="#F2EFE8" fill-opacity="0.92"/>
+                <line x1="64" y1="0" x2="64" y2="560" stroke="#1C2321" stroke-width="1.2"/>
+
+                <!-- Главные отметки -->
+                <line x1="50" y1="44" x2="64" y2="44" stroke="#1C2321" stroke-width="1.5"/>
+                <text x="45" y="48" class="svg-scale-text" text-anchor="end">0 м</text>
+
+                <line x1="50" y1="140" x2="64" y2="140" stroke="#1C2321" stroke-width="1.5"/>
+                <text x="45" y="144" class="svg-scale-text" text-anchor="end">15 м</text>
+
+                <line x1="50" y1="264" x2="64" y2="264" stroke="#1C2321" stroke-width="1.5"/>
+                <text x="45" y="268" class="svg-scale-text" text-anchor="end">35 м</text>
+
+                <line x1="50" y1="384" x2="64" y2="384" stroke="#1C2321" stroke-width="1.5"/>
+                <text x="45" y="388" class="svg-scale-text" text-anchor="end">55 м</text>
+
+                <line x1="50" y1="534" x2="64" y2="534" stroke="#1C2321" stroke-width="1.5"/>
+                <text x="45" y="538" class="svg-scale-text" text-anchor="end">85 м</text>
+
+                <!-- Промежуточные засечки -->
+                <line x1="56" y1="92" x2="64" y2="92" stroke="#9C9486" stroke-width="1"/>
+                <line x1="56" y1="202" x2="64" y2="202" stroke="#9C9486" stroke-width="1"/>
+                <line x1="56" y1="324" x2="64" y2="324" stroke="#9C9486" stroke-width="1"/>
+                <line x1="56" y1="459" x2="64" y2="459" stroke="#9C9486" stroke-width="1"/>
+              </g>
+
+              <!-- ОБСАДНАЯ ТРУБА И СТВОЛ СКВАЖИНЫ (x = 710) -->
+              <g class="borehole-assembly" id="borehole-assembly">
+                <!-- Оголовок на поверхности -->
+                <rect x="692" y="26" width="36" height="18" fill="#1C2321"/>
+                <rect x="698" y="20" width="24" height="6" fill="#0B6E75"/>
+                <text x="738" y="34" class="svg-pipe-label">ОГОЛОВОК · нПВХ 125 мм</text>
+
+                <!-- Наружная стенка обсадной колонны -->
+                <rect
+                  id="casing-outer"
+                  class="pipe-animated"
+                  x="700"
+                  y="44"
+                  width="20"
+                  height="444"
+                  fill="#F2EFE8"
+                  stroke="#1C2321"
+                  stroke-width="2"
+                />
+
+                <!-- Внутренний столб воды в трубе -->
+                <rect
+                  id="casing-water"
+                  class="pipe-animated"
+                  x="705"
+                  y="148"
+                  width="10"
+                  height="338"
+                  fill="#0B6E75"
+                />
+
+                <!-- Перфорированная зона водоприёмного фильтра -->
+                <rect
+                  id="casing-filter"
+                  class="pipe-animated"
+                  x="702"
+                  y="428"
+                  width="16"
+                  height="56"
+                  fill="url(#pat-filter)"
+                  stroke="#084F55"
+                  stroke-width="1"
+                />
+
+                <!-- Выноска забоя скважины -->
+                <g id="borehole-callout" class="callout-animated" transform="translate(0, 488)">
+                  <line x1="650" y1="0" x2="728" y2="0" stroke="#084F55" stroke-width="1.5"/>
+                  <rect x="728" y="-13" width="176" height="26" fill="#1C2321"/>
+                  <text id="callout-text" x="738" y="4" class="svg-callout-text">ЗАБОЙ: 55–85 М · ИЗВЕСТНЯК</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- ВСТРОЕННАЯ ПРИБОРНАЯ ПАНЕЛЬ ПОЛЕВОГО ЗАМЕРА -->
+          <div class="instrument-panel" id="instrument-panel" aria-label="Приборная панель полевого замера">
+            <div class="panel-top-row">
+              <div class="panel-control">
+                <span class="panel-label mono">01 · ГОРИЗОНТ</span>
+                <div class="horizon-switch" role="group" aria-label="Выбор водоносного горизонта">
+                  <button
+                    class="switch-btn"
+                    type="button"
+                    data-horizon="sand"
+                    aria-pressed="false"
+                  >
+                    На песок <span class="mono">15–35 м</span>
+                  </button>
+                  <button
+                    class="switch-btn is-active"
+                    type="button"
+                    data-horizon="artesian"
+                    aria-pressed="true"
+                  >
+                    Артезианская <span class="mono">55–85 м</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-control">
+                <label class="panel-label mono" for="district-select">02 · РАЙОН ЛИПЕЦКОЙ ОБЛАСТИ</label>
+                <select class="panel-select" id="district-select">
                   <option value="lipetsky">Липецкий район</option>
                   <option value="gryazinsky">Грязинский район</option>
                   <option value="zadonsky">Задонский район</option>
@@ -318,795 +442,212 @@
                   <option value="dobrovsky">Добровский район</option>
                 </select>
               </div>
+            </div>
 
-              <div class="field-group">
-                <span class="field-label">Тип скважины</span>
-                <div class="segmented" role="group" aria-label="Выбор типа скважины">
-                  <button class="segmented-btn" type="button" data-well-type="sand" aria-pressed="false">
-                    На песок
-                  </button>
-                  <button class="segmented-btn is-active" type="button" data-well-type="artesian" aria-pressed="true">
-                    Артезианская
-                  </button>
-                </div>
+            <div class="panel-readouts">
+              <div class="readout-cell">
+                <span class="readout-key mono">ГЛУБИНА</span>
+                <strong class="readout-val mono" id="readout-depth">55–85 м</strong>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key mono">ДЕБИТ</span>
+                <strong class="readout-val mono" id="readout-debit">2,5–4,0 м³/ч</strong>
+              </div>
+              <div class="readout-cell">
+                <span class="readout-key mono">КОЛОННА</span>
+                <strong class="readout-val mono" id="readout-pipe">нПВХ 125 мм</strong>
+              </div>
+              <div class="readout-cell readout-cell-accent">
+                <span class="readout-key mono">ОРИЕНТИР</span>
+                <strong class="readout-val mono" id="readout-price">от 2 800 ₽/м</strong>
               </div>
             </div>
 
-            <div class="depth-metrics" id="depth-metrics">
-              <div class="metric-card">
-                <span class="metric-label">Ориентир глубины</span>
-                <strong class="metric-value num" id="metric-depth">55–85 м</strong>
-              </div>
-              <div class="metric-card">
-                <span class="metric-label">Ожидаемый дебит</span>
-                <strong class="metric-value num" id="metric-debit">2,5–4,0 м³/ч</strong>
-              </div>
-              <div class="metric-card">
-                <span class="metric-label">Обсадная труба</span>
-                <strong class="metric-value num" id="metric-pipe">нПВХ 125 мм</strong>
-              </div>
-              <div class="metric-card metric-card-accent">
-                <span class="metric-label">Ориентир цены за метр</span>
-                <strong class="metric-value num" id="metric-price">от 2 800 ₽/м</strong>
-              </div>
-            </div>
-
-            <p class="depth-note" id="depth-note">
-              Значения ориентировочные по статистике района и зависят от рельефа участка. Точная глубина определяется по факту вскрытия водоносного слоя.
-            </p>
-
-            <div class="depth-actions">
-              <button
-                class="btn btn-primary"
-                type="button"
-                id="depth-add-estimate"
-                data-add-service="drilling"
-              >
-                Добавить бурение в смету
+            <div class="panel-footer">
+              <p class="panel-note" id="readout-note">
+                Липецкий район: стабильный известняковый горизонт, подходит для круглогодичного дома с несколькими точками водоразбора.
+              </p>
+              <button class="btn-aqua btn-compact" type="button" id="apply-to-request">
+                Передать замер в заявку ↓
               </button>
-              <a class="btn btn-outline-dark" href="services/burenie-skvazhin.html">
-                Подробнее о бурении
-              </a>
-            </div>
-          </div>
-
-          <!-- Правая колонка: инженерный чертёж слоёв грунта -->
-          <div class="strata-card" aria-label="Схема геологического разреза">
-            <div class="strata-header">
-              <span class="strata-district" id="strata-district-label">Липецкий район</span>
-              <span class="strata-type" id="strata-type-label">Артезианская скважина</span>
-            </div>
-
-            <div class="strata-diagram" id="strata-diagram" data-mode="artesian">
-              <div class="strata-borehole" aria-hidden="true">
-                <span class="borehole-pipe"></span>
-                <span class="borehole-water"></span>
-              </div>
-
-              <div class="strata-layer layer-soil">
-                <div class="strata-info">
-                  <strong>Почва, суглинок, глина</strong>
-                  <span>Верхний покровный слой и верховодка</span>
-                </div>
-                <span class="strata-depth num" id="layer-soil-depth">0–15 м</span>
-              </div>
-
-              <div class="strata-layer layer-sand">
-                <div class="strata-info">
-                  <strong>Песчаный горизонт</strong>
-                  <span>Водоносные пески · подходит для дачи</span>
-                </div>
-                <span class="strata-depth num" id="layer-sand-depth">15–35 м</span>
-              </div>
-
-              <div class="strata-layer layer-clay">
-                <div class="strata-info">
-                  <strong>Водоупорная глина</strong>
-                  <span>Перекрытие, отсекающее поверхностные воды</span>
-                </div>
-                <span class="strata-depth num" id="layer-clay-depth">35–55 м</span>
-              </div>
-
-              <div class="strata-layer layer-limestone is-target">
-                <div class="strata-info">
-                  <strong>Водоносный известняк</strong>
-                  <span>Стабильный напорный горизонт для дома</span>
-                </div>
-                <span class="strata-depth num" id="layer-limestone-depth">55–85 м</span>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 4. ВИДЫ РАБОТ (01–06) + СМЕТА ================= -->
-    <section class="section section-light" id="services" aria-labelledby="services-title">
+    <!-- ================= КОМПАКТНЫЙ РЕЕСТР РАБОТ (ДЛЯ ПРОВЕРКИ СКРОЛЛА И СЛЕДУЮЩЕГО ШАГА) ================= -->
+    <section class="ledger-section" id="works-ledger" aria-labelledby="ledger-title">
       <div class="container">
-        <div class="section-head">
+        <div class="ledger-head">
           <div>
-            <p class="section-kicker">Направления работы</p>
-            <h2 class="section-title" id="services-title">Виды работ и ориентиры стоимости</h2>
+            <p class="kicker mono">ЖУРНАЛ РАБОТ · 6 НАПРАВЛЕНИЙ</p>
+            <h2 class="section-title" id="ledger-title">Реестр инженерных услуг</h2>
           </div>
-          <p class="section-lead">
-            Добавляйте нужные этапы в накопительную смету внизу экрана или переходите на страницу услуги для подробного разбора технологии.
+          <p class="ledger-note">
+            Полные страницы услуг в папке <code class="mono">services/</code> подключим на следующем шаге. Цены ориентировочные, не являются публичной офертой.
           </p>
         </div>
 
-        <div class="services-grid" id="services-grid">
-          <!-- 01 Бурение -->
-          <article class="service-card" data-service-id="drilling">
-            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/drilling.jpg">
-              <img
-                src="assets/img/drilling.jpg"
-                alt="Буровик в каске и фирменной куртке за рычагами буровой установки"
-                loading="lazy"
-                width="600"
-                height="380"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="service-num num">01</span>
+        <ol class="works-list">
+          <li class="work-row">
+            <span class="work-code mono">01</span>
+            <div class="work-main">
+              <h3>Бурение песчаных и артезианских скважин</h3>
+              <p>Собственная полноприводная техника, обсадка нПВХ 125 мм, прокачка до чистой воды.</p>
             </div>
-            <div class="service-body">
-              <h3 class="service-title">Бурение скважин на воду</h3>
-              <p class="service-desc">
-                Песчаные и артезианские скважины под ключ: заезд техники, бурение, обсадка нПВХ 125 мм, прокачка до визуально чистой воды.
-              </p>
-              <div class="service-price-row">
-                <span class="service-price-label">Ориентир</span>
-                <strong class="service-price num">от 2 800 ₽/м</strong>
-              </div>
-              <div class="service-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="drilling">
-                  В смету
-                </button>
-                <a class="btn btn-outline-dark btn-sm" href="services/burenie-skvazhin.html">
-                  Подробнее
-                </a>
-              </div>
-            </div>
-          </article>
+            <span class="work-price mono">от 2 800 ₽/м</span>
+            <a class="work-link mono" href="services/burenie-skvazhin.html">Лист 01 →</a>
+          </li>
 
-          <!-- 02 Обустройство -->
-          <article class="service-card" data-service-id="setup">
-            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/pump.jpg">
-              <img
-                src="assets/img/pump.jpg"
-                alt="Монтаж погружного насоса и узлов обвязки скважины"
-                loading="lazy"
-                width="600"
-                height="380"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="service-num num">02</span>
+          <li class="work-row">
+            <span class="work-code mono">02</span>
+            <div class="work-main">
+              <h3>Обустройство скважины</h3>
+              <p>Насос, скважинный адаптер или кессон, гидроаккумулятор, автоматика давления.</p>
             </div>
-            <div class="service-body">
-              <h3 class="service-title">Обустройство скважины</h3>
-              <p class="service-desc">
-                Подбор и монтаж насоса, кессона или скважинного адаптера, гидроаккумулятора, автоматики давления и ввода магистрали в дом.
-              </p>
-              <div class="service-price-row">
-                <span class="service-price-label">Ориентир</span>
-                <strong class="service-price num">от 55 000 ₽</strong>
-              </div>
-              <div class="service-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="setup">
-                  В смету
-                </button>
-                <a class="btn btn-outline-dark btn-sm" href="services/obustroistvo.html">
-                  Подробнее
-                </a>
-              </div>
-            </div>
-          </article>
+            <span class="work-price mono">от 55 000 ₽</span>
+            <a class="work-link mono" href="services/obustroistvo.html">Лист 02 →</a>
+          </li>
 
-          <!-- 03 Ремонт -->
-          <article class="service-card" data-service-id="repair">
-            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/equip.jpg">
-              <img
-                src="assets/img/equip.jpg"
-                alt="Промышленный насос из нержавеющей стали, трубы и сервисный фургон"
-                loading="lazy"
-                width="600"
-                height="380"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="service-num num">03</span>
+          <li class="work-row">
+            <span class="work-code mono">03</span>
+            <div class="work-main">
+              <h3>Ремонт и восстановление скважин</h3>
+              <p>Очистка от песка и заиливания, подъём насоса, восстановление дебита.</p>
             </div>
-            <div class="service-body">
-              <h3 class="service-title">Ремонт скважин</h3>
-              <p class="service-desc">
-                Восстановление дебита, очистка от песка и заиливания, подъём застрявшего насоса, замена изношенной автоматики и труб.
-              </p>
-              <div class="service-price-row">
-                <span class="service-price-label">Ориентир</span>
-                <strong class="service-price num">от 5 000 ₽</strong>
-              </div>
-              <div class="service-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="repair">
-                  В смету
-                </button>
-                <a class="btn btn-outline-dark btn-sm" href="services/remont-skvazhin.html">
-                  Подробнее
-                </a>
-              </div>
-            </div>
-          </article>
+            <span class="work-price mono">от 5 000 ₽</span>
+            <a class="work-link mono" href="services/remont-skvazhin.html">Лист 03 →</a>
+          </li>
 
-          <!-- 04 Сервис -->
-          <article class="service-card" data-service-id="service">
-            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/truck.jpg">
-              <img
-                src="assets/img/truck.jpg"
-                alt="Сервисный автомобиль компании Буровые технологии"
-                loading="lazy"
-                width="600"
-                height="380"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="service-num num">04</span>
+          <li class="work-row">
+            <span class="work-code mono">04</span>
+            <div class="work-main">
+              <h3>Сервисное обслуживание</h3>
+              <p>Диагностика реле и давления в гидробаке, ревизия оголовка, сезонная консервация.</p>
             </div>
-            <div class="service-body">
-              <h3 class="service-title">Сервисное обслуживание</h3>
-              <p class="service-desc">
-                Плановая диагностика давления в гидробаке, проверка реле, ревизия оголовка, сезонная консервация и запуск системы.
-              </p>
-              <div class="service-price-row">
-                <span class="service-price-label">Ориентир</span>
-                <strong class="service-price num">от 5 500 ₽</strong>
-              </div>
-              <div class="service-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="service">
-                  В смету
-                </button>
-                <a class="btn btn-outline-dark btn-sm" href="services/servis.html">
-                  Подробнее
-                </a>
-              </div>
-            </div>
-          </article>
+            <span class="work-price mono">от 5 500 ₽</span>
+            <a class="work-link mono" href="services/servis.html">Лист 04 →</a>
+          </li>
 
-          <!-- 05 Водоснабжение -->
-          <article class="service-card" data-service-id="water-supply">
-            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/indoor.jpg">
-              <img
-                src="assets/img/indoor.jpg"
-                alt="Узел ввода воды в дом с манометром и блоком автоматики"
-                loading="lazy"
-                width="600"
-                height="380"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="service-num num">05</span>
+          <li class="work-row">
+            <span class="work-code mono">05</span>
+            <div class="work-main">
+              <h3>Водоснабжение дома</h3>
+              <p>Наружная магистраль ниже промерзания, узел ввода в котельную, разводка.</p>
             </div>
-            <div class="service-body">
-              <h3 class="service-title">Водоснабжение дома</h3>
-              <p class="service-desc">
-                Прокладка наружной магистрали ниже глубины промерзания, ввод в котельную, разводка по точкам водоразбора и настройка автоматики.
-              </p>
-              <div class="service-price-row">
-                <span class="service-price-label">Стоимость</span>
-                <strong class="service-price">[НУЖНО УТОЧНИТЬ]</strong>
-              </div>
-              <div class="service-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="water-supply">
-                  В смету
-                </button>
-                <a class="btn btn-outline-dark btn-sm" href="services/vodosnabzhenie.html">
-                  Подробнее
-                </a>
-              </div>
-            </div>
-          </article>
+            <span class="work-price mono">[НУЖНО УТОЧНИТЬ]</span>
+            <a class="work-link mono" href="services/vodosnabzhenie.html">Лист 05 →</a>
+          </li>
 
-          <!-- 06 Водоочистка -->
-          <article class="service-card" data-service-id="water-treatment">
-            <div class="media-frame service-media" data-fallback-label="Фото: assets/img/indoor.jpg (узел фильтрации)">
-              <img
-                src="assets/img/indoor.jpg"
-                alt="Инженерный узел водоподготовки и фильтрации воды в доме"
-                loading="lazy"
-                width="600"
-                height="380"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="service-num num">06</span>
+          <li class="work-row">
+            <span class="work-code mono">06</span>
+            <div class="work-main">
+              <h3>Водоочистка и водоподготовка</h3>
+              <p>Обезжелезивание, умягчение и фильтрация по лабораторному анализу воды.</p>
             </div>
-            <div class="service-body">
-              <h3 class="service-title">Водоочистка и водоподготовка</h3>
-              <p class="service-desc">
-                Подбор систем обезжелезивания, умягчения и тонкой фильтрации по результатам анализа воды из скважины.
-              </p>
-              <div class="service-price-row">
-                <span class="service-price-label">Стоимость</span>
-                <strong class="service-price">[НУЖНО УТОЧНИТЬ]</strong>
-              </div>
-              <div class="service-actions">
-                <button class="btn btn-primary btn-sm" type="button" data-toggle-estimate="water-treatment">
-                  В смету
-                </button>
-                <a class="btn btn-outline-dark btn-sm" href="services/vodoochistka.html">
-                  Подробнее
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <p class="services-footnote">
-          Указанные цены носят справочный ориентировочный характер и не являются публичной офертой. Горизонтально-направленное бурение (ГНБ): актуальность направления и расценки — [НУЖНО УТОЧНИТЬ].
-        </p>
+            <span class="work-price mono">[НУЖНО УТОЧНИТЬ]</span>
+            <a class="work-link mono" href="services/vodoochistka.html">Лист 06 →</a>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ================= 5. СОБСТВЕННЫЙ АВТОПАРК — БЕЗ ПОСРЕДНИКОВ ================= -->
-    <section class="section section-dark" id="fleet" aria-labelledby="fleet-title">
-      <div class="container fleet-layout">
-        <div class="fleet-content">
-          <p class="section-kicker section-kicker-accent">Собственная производственная база</p>
-          <h2 class="section-title" id="fleet-title">Свой автопарк — работаем без посредников</h2>
-          <p class="fleet-lead">
-            Бригады выезжают на собственной технике с полным комплектом инструмента, труб и расходников. Вы общаетесь напрямую с инженером и мастером, без наценок диспетчерских служб.
+    <!-- ================= ЗАЯВКА НА ПОЛЕВОЙ ЗАМЕР (152-ФЗ) ================= -->
+    <section class="request-section" id="field-request" aria-labelledby="request-title">
+      <div class="container request-grid">
+        <div class="request-info">
+          <p class="kicker mono">ПОЛЕВОЙ ВЫЕЗД · БЕСПЛАТНО</p>
+          <h2 class="section-title" id="request-title">Уточнить глубину на вашем участке</h2>
+          <p class="request-lead">
+            Инженер проверит подъезд техники, сверит отметки по соседним скважинам и составит точную смету до начала работ.
           </p>
 
-          <ul class="fleet-list">
-            <li>
-              <strong>Полноприводные буровые установки</strong>
-              <span>Проходят на участки со сложным грунтом, уклонами и в межсезонье.</span>
-            </li>
-            <li>
-              <strong>Компрессорное оборудование</strong>
-              <span>Профессиональная продувка и прокачка ствола скважины после бурения.</span>
-            </li>
-            <li>
-              <strong>Жилой вагончик для бригады</strong>
-              <span>Автономная работа на удалённых участках Липецкой области без бытовых неудобств для заказчика.</span>
-            </li>
-            <li>
-              <strong>Допуск СРО и договорная ответственность</strong>
-              <span>Работа по договору с фиксацией параметров. Номер и скан допуска СРО: [НУЖНО УТОЧНИТЬ].</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="fleet-media-col">
-          <div class="media-frame fleet-media" data-fallback-label="Фото парка техники: assets/img/park.jpg">
-            <img
-              src="assets/img/park.jpg"
-              alt="Собственный парк техники компании Буровые технологии: буровая установка, компрессор и жилой вагончик"
-              loading="lazy"
-              width="720"
-              height="520"
-              onerror="this.parentElement.classList.add('is-fallback')"
-            >
-          </div>
-          <div class="fleet-caption">
-            <span>База в Липецке: Трубный проезд, 7</span>
-            <span>Выезд по всей Липецкой области</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 6. ПОРТФОЛИО ОБЪЕКТОВ ================= -->
-    <section class="section section-white" id="portfolio" aria-labelledby="portfolio-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Практика в регионе</p>
-            <h2 class="section-title" id="portfolio-title">Выполненные объекты</h2>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Фильтр объектов по типу работ">
-            <button class="filter-btn is-active" type="button" data-portfolio-filter="all">Все</button>
-            <button class="filter-btn" type="button" data-portfolio-filter="sand">На песок</button>
-            <button class="filter-btn" type="button" data-portfolio-filter="artesian">Артезианская</button>
-            <button class="filter-btn" type="button" data-portfolio-filter="setup">Обустройство</button>
-          </div>
-        </div>
-
-        <div class="portfolio-grid" id="portfolio-grid">
-          <article class="case-card" data-category="artesian">
-            <div class="media-frame case-media" data-fallback-label="Фото объекта: assets/img/drilling.jpg">
-              <img
-                src="assets/img/drilling.jpg"
-                alt="Бурение артезианской скважины на частном участке"
-                loading="lazy"
-                width="560"
-                height="360"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="case-tag">Артезианская</span>
-            </div>
-            <div class="case-body">
-              <h3 class="case-title">Липецкий район, село [НУЖНО УТОЧНИТЬ]</h3>
-              <dl class="case-specs">
-                <div>
-                  <dt>Глубина</dt>
-                  <dd class="num">[НУЖНО УТОЧНИТЬ] м</dd>
-                </div>
-                <div>
-                  <dt>Дебит</dt>
-                  <dd class="num">[НУЖНО УТОЧНИТЬ] м³/ч</dd>
-                </div>
-                <div>
-                  <dt>Обсадка</dt>
-                  <dd class="num">нПВХ 125 мм</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="case-card" data-category="setup">
-            <div class="media-frame case-media" data-fallback-label="Фото объекта: assets/img/pump.jpg">
-              <img
-                src="assets/img/pump.jpg"
-                alt="Сборка насосного оборудования перед монтажом в скважину"
-                loading="lazy"
-                width="560"
-                height="360"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="case-tag">Обустройство</span>
-            </div>
-            <div class="case-body">
-              <h3 class="case-title">Грязинский район, село [НУЖНО УТОЧНИТЬ]</h3>
-              <dl class="case-specs">
-                <div>
-                  <dt>Глубина</dt>
-                  <dd class="num">[НУЖНО УТОЧНИТЬ] м</dd>
-                </div>
-                <div>
-                  <dt>Монтаж</dt>
-                  <dd>Насос + адаптер</dd>
-                </div>
-                <div>
-                  <dt>Обсадка</dt>
-                  <dd class="num">нПВХ 125 мм</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="case-card" data-category="sand">
-            <div class="media-frame case-media" data-fallback-label="Фото объекта: assets/img/indoor.jpg">
-              <img
-                src="assets/img/indoor.jpg"
-                alt="Узел ввода воды в дом с манометром и автоматикой"
-                loading="lazy"
-                width="560"
-                height="360"
-                onerror="this.parentElement.classList.add('is-fallback')"
-              >
-              <span class="case-tag">На песок + ввод</span>
-            </div>
-            <div class="case-body">
-              <h3 class="case-title">Задонский район, село [НУЖНО УТОЧНИТЬ]</h3>
-              <dl class="case-specs">
-                <div>
-                  <dt>Глубина</dt>
-                  <dd class="num">[НУЖНО УТОЧНИТЬ] м</dd>
-                </div>
-                <div>
-                  <dt>Дебит</dt>
-                  <dd class="num">[НУЖНО УТОЧНИТЬ] м³/ч</dd>
-                </div>
-                <div>
-                  <dt>Узел ввода</dt>
-                  <dd>Автоматика + манометр</dd>
-                </div>
-              </dl>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 7. ЦИФРЫ И ГАРАНТИИ ================= -->
-    <section class="section section-dark-alt" id="guarantees" aria-labelledby="guarantees-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker section-kicker-accent">Ответственность и опыт</p>
-            <h2 class="section-title" id="guarantees-title">Цифры и условия работы</h2>
-          </div>
-          <p class="section-lead section-lead-dark">
-            Условия гарантии, рассрочки и точный перечень работ закрепляются в индивидуальном договоре до начала бурения.
-          </p>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <strong class="kpi-value num">900+</strong>
-            <span class="kpi-label">выполненных объектов</span>
-            <p class="kpi-desc">Опыт работы по геологии всех районов Липецкой области.</p>
-          </div>
-
-          <div class="kpi-card">
-            <strong class="kpi-value num">4,9</strong>
-            <span class="kpi-label">рейтинг на Яндекс.Картах</span>
-            <p class="kpi-desc">Ссылка на карточку и актуальные отзывы: [НУЖНО УТОЧНИТЬ].</p>
-          </div>
-
-          <div class="kpi-card">
-            <strong class="kpi-value num">до 5 лет</strong>
-            <span class="kpi-label">гарантия на скважину</span>
-            <p class="kpi-desc">На монтажные работы — ориентир до 3 лет (уточняется в договоре).</p>
-          </div>
-
-          <div class="kpi-card">
-            <strong class="kpi-value num">0%</strong>
-            <span class="kpi-label">рассрочка и допуск СРО</span>
-            <p class="kpi-desc">Условия рассрочки и реквизиты допуска СРО: [НУЖНО УТОЧНИТЬ].</p>
-          </div>
-        </div>
-
-        <div class="reviews-placeholder">
-          <div>
-            <strong>Отзывы клиентов</strong>
-            <p>
-              Мы не размещаем вымышленные тексты и стоковые портреты. Подтверждённые отзывы с Яндекс.Карт будут добавлены после передачи ссылки на организацию — [НУЖНО УТОЧНИТЬ].
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= FAQ (SEO + SCHEMA FAQPage) ================= -->
-    <section class="section section-light" id="faq" aria-labelledby="faq-title">
-      <div class="container faq-layout">
-        <div class="faq-intro">
-          <p class="section-kicker">Ответы инженера</p>
-          <h2 class="section-title" id="faq-title">Частые вопросы перед бурением</h2>
-          <p class="section-lead">
-            Коротко о главном: как формируется цена, чем отличаются горизонты и что подготовить на участке до приезда машины.
-          </p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Как рассчитывается итоговая стоимость бурения скважины?</summary>
-            <p>
-              Предварительно мы оцениваем ориентировочную глубину по геологии вашего района Липецкой области. Итоговая сумма рассчитывается по фактически пробуренным метрам после вскрытия водоносного горизонта и замера.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Чем отличается песчаная скважина от артезианской?</summary>
-            <p>
-              Песчаная скважина бурится на верхний песчаный водоносный горизонт, обычно имеет меньшую глубину и подходит для дачи или небольшого дома. Артезианская (на известняк) глубже, обеспечивает более стабильный дебит и рассчитана на круглогодичное водоснабжение с высоким расходом.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Сколько времени занимает бурение и обустройство?</summary>
-            <p>
-              Точный срок зависит от глубины, геологического разреза и выбранного варианта обустройства. Выезд инженера для осмотра подъезда и разметки точки бурения выполняется бесплатно, после чего согласовывается график работ.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Можно ли бурить скважину зимой или в межсезонье?</summary>
-            <p>
-              Да, полноприводная буровая техника позволяет выполнять работы круглый год. Зимой промёрзший грунт дополнительно упрощает заезд тяжёлой техники на участок без повреждения газона и дорожек.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Что нужно подготовить на участке до приезда буровой бригады?</summary>
-            <p>
-              Необходимо обеспечить подъезд шириной не менее 3–3,5 м, свободное пространство над точкой бурения без линий электропередач и, при наличии, указать прохождение подземных коммуникаций. Детали инженер уточняет на бесплатном осмотре.
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 8. ФОРМА ЗАЯВКИ И КОНТАКТЫ ================= -->
-    <section class="section section-white" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-layout">
-        <div class="contact-info">
-          <p class="section-kicker">Выезд на участок</p>
-          <h2 class="section-title" id="contact-title">Бесплатный выезд инженера и точный расчёт</h2>
-          <p class="contact-lead">
-            Инженер проверит подъездные пути, оценит геологию по соседним скважинам и составит понятную смету без скрытых доплат.
-          </p>
-
-          <dl class="contact-details">
+          <dl class="contacts-table">
             <div>
-              <dt>Мобильный телефон</dt>
-              <dd><a class="num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a></dd>
+              <dt class="mono">МОБИЛЬНЫЙ</dt>
+              <dd><a class="mono" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a></dd>
             </div>
             <div>
-              <dt>Городской телефон (Липецк)</dt>
-              <dd><a class="num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a></dd>
+              <dt class="mono">ГОРОДСКОЙ</dt>
+              <dd><a class="mono" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a></dd>
             </div>
             <div>
-              <dt>Адрес</dt>
+              <dt class="mono">БАЗА</dt>
               <dd>г. Липецк, Трубный проезд, 7</dd>
             </div>
             <div>
-              <dt>Режим работы</dt>
+              <dt class="mono">МЕССЕНДЖЕРЫ</dt>
               <dd>[НУЖНО УТОЧНИТЬ]</dd>
-            </div>
-            <div>
-              <dt>Мессенджеры</dt>
-              <dd>[НУЖНО УТОЧНИТЬ — ссылки на WhatsApp / Telegram]</dd>
             </div>
           </dl>
         </div>
 
-        <div class="lead-card">
-          <h3 class="lead-card-title">Оставить заявку на расчёт</h3>
-          <p class="lead-card-sub">
-            Перезвоним, уточним населённый пункт и согласуем время выезда инженера.
-          </p>
+        <!--
+          Для реальной отправки без бэкенда вставьте URL Web3Forms / Formspree
+          в атрибут data-endpoint="" или в константу FORM_ENDPOINT в js/main.js.
+        -->
+        <form
+          class="field-form"
+          id="field-form"
+          data-endpoint=""
+          data-ym-goal="lead_form"
+          novalidate
+        >
+          <div class="form-stamp mono">КАРТА ЗАЯВКИ № 48-ЗМ</div>
 
-          <!--
-            data-endpoint="" — оставьте пустым для демо-режима на GitHub Pages
-            или вставьте URL Web3Forms / Formspree без переделки кода.
-          -->
-          <form
-            class="lead-form"
-            id="lead-form"
-            data-endpoint=""
-            data-ym-goal="lead_form"
-            novalidate
-          >
-            <!-- Блок выбранной сметы подставляется из js/main.js -->
-            <div class="form-estimate-summary" id="form-estimate-summary" hidden>
-              <span class="form-estimate-label">Выбрано в смете:</span>
-              <p class="form-estimate-text" id="form-estimate-text"></p>
-              <input type="hidden" name="estimate" id="form-estimate-input" value="">
-            </div>
+          <div class="form-summary mono" id="form-summary" hidden>
+            <span>ПАРАМЕТРЫ С ПРИБОРА:</span>
+            <strong id="form-summary-text"></strong>
+            <input type="hidden" name="survey_params" id="form-summary-input" value="">
+          </div>
 
-            <div class="field-group">
-              <label class="field-label" for="lead-name">Ваше имя</label>
-              <input
-                class="input-control"
-                id="lead-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                placeholder="Например, Алексей"
-                required
-              >
-              <span class="field-error" data-error-for="lead-name" aria-live="polite"></span>
-            </div>
+          <div class="form-field">
+            <label class="mono" for="req-name">ИМЯ *</label>
+            <input id="req-name" name="name" type="text" autocomplete="name" placeholder="Алексей" required>
+            <span class="err-msg" data-error-for="req-name" aria-live="polite"></span>
+          </div>
 
-            <div class="field-group">
-              <label class="field-label" for="lead-phone">Телефон *</label>
-              <input
-                class="input-control num"
-                id="lead-phone"
-                name="phone"
-                type="tel"
-                inputmode="tel"
-                autocomplete="tel"
-                placeholder="+7 (___) ___-__-__"
-                required
-              >
-              <span class="field-error" data-error-for="lead-phone" aria-live="polite"></span>
-            </div>
+          <div class="form-field">
+            <label class="mono" for="req-phone">ТЕЛЕФОН *</label>
+            <input id="req-phone" name="phone" class="mono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+            <span class="err-msg" data-error-for="req-phone" aria-live="polite"></span>
+          </div>
 
-            <div class="field-group">
-              <label class="field-label" for="lead-location">Населённый пункт и задача</label>
-              <textarea
-                class="input-control textarea-control"
-                id="lead-location"
-                name="comment"
-                rows="3"
-                placeholder="Район или село, какая услуга интересует (бурение, обустройство, ремонт, водоочистка)"
-              ></textarea>
-            </div>
+          <div class="form-field">
+            <label class="mono" for="req-note">НАСЕЛЁННЫЙ ПУНКТ / ЗАДАЧА</label>
+            <textarea id="req-note" name="comment" rows="3" placeholder="Например: с. Сырское, нужна артезианская скважина и ввод в дом"></textarea>
+          </div>
 
-            <!-- Обязательный чекбокс согласия 152-ФЗ -->
-            <div class="consent-group">
-              <label class="checkbox-label">
-                <input
-                  type="checkbox"
-                  id="lead-consent"
-                  name="consent"
-                  required
-                >
-                <span>
-                  Я согласен(на) на обработку персональных данных в соответствии с ФЗ № 152-ФЗ и
-                  <a href="privacy.html">Политикой конфиденциальности</a>.
-                </span>
-              </label>
-              <span class="field-error" data-error-for="lead-consent" aria-live="polite"></span>
-            </div>
+          <div class="consent-row">
+            <label class="consent-check">
+              <input type="checkbox" id="req-consent" name="consent" required>
+              <span>
+                Согласен(на) на обработку персональных данных по ФЗ № 152-ФЗ согласно
+                <a href="privacy.html">Политике конфиденциальности</a>.
+              </span>
+            </label>
+            <span class="err-msg" data-error-for="req-consent" aria-live="polite"></span>
+          </div>
 
-            <button class="btn btn-primary btn-lg btn-block" type="submit" id="lead-submit-btn">
-              Отправить заявку
-            </button>
+          <button class="btn-aqua btn-full" type="submit" id="req-submit">
+            Отправить заявку на выезд
+          </button>
 
-            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
-
-            <p class="form-fallback-note">
-              Нужно срочно? Позвоните напрямую:
-              <a class="num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a>
-            </p>
-          </form>
-        </div>
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- ================= ФУТЕР ================= -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand-col">
-        <a class="brand" href="#top">
-          <img class="brand-logo" src="assets/img/logo.svg" alt="" width="36" height="36">
-          <span class="brand-text">
-            <strong class="brand-name">Буровые технологии</strong>
-            <span class="brand-sub">Липецк и Липецкая область</span>
-          </span>
-        </a>
-        <p class="footer-desc">
-          Бурение песчаных и артезианских скважин, обустройство, ремонт, сервис, водоснабжение и водоочистка.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <p class="footer-heading">Услуги</p>
-        <ul class="footer-links">
-          <li><a href="services/burenie-skvazhin.html">Бурение скважин</a></li>
-          <li><a href="services/obustroistvo.html">Обустройство скважин</a></li>
-          <li><a href="services/remont-skvazhin.html">Ремонт скважин</a></li>
-          <li><a href="services/servis.html">Сервисное обслуживание</a></li>
-          <li><a href="services/vodosnabzhenie.html">Водоснабжение дома</a></li>
-          <li><a href="services/vodoochistka.html">Водоочистка</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <p class="footer-heading">Контакты</p>
-        <ul class="footer-links">
-          <li><a class="num" href="tel:+79107427868" data-ym-goal="phone_click">+7 910 742-78-68</a></li>
-          <li><a class="num" href="tel:+74742397868" data-ym-goal="phone_click">+7 4742 39-78-68</a></li>
-          <li>г. Липецк, Трубный проезд, 7</li>
-          <li>Мессенджеры: [НУЖНО УТОЧНИТЬ]</li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <p class="footer-heading">Документы и реквизиты</p>
-        <ul class="footer-links">
-          <li>Юрлицо / ИП: [НУЖНО УТОЧНИТЬ]</li>
-          <li>ИНН / ОГРН: [НУЖНО УТОЧНИТЬ]</li>
-          <li><a href="privacy.html">Политика конфиденциальности (152-ФЗ)</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>© Буровые технологии, Липецк. Информация на сайте не является публичной офертой.</p>
-      <a href="#top">Наверх ↑</a>
+  <footer class="survey-footer">
+    <div class="container footer-row">
+      <span>© Буровые технологии · Липецк, Трубный проезд, 7</span>
+      <span class="mono">Юрлицо / ИНН: [НУЖНО УТОЧНИТЬ]</span>
+      <a href="privacy.html">Политика 152-ФЗ</a>
     </div>
   </footer>
 
-  <!-- ================= НИЖНЯЯ ГРАФИТОВАЯ ПАНЕЛЬ НАКОПИТЕЛЬНОЙ СМЕТЫ ================= -->
-  <aside class="estimate-bar" id="estimate-bar" aria-label="Накопительная смета" hidden>
-    <div class="container estimate-bar-inner">
-      <div class="estimate-bar-info">
-        <span class="estimate-bar-count" id="estimate-count">Выбрано позиций: 0</span>
-        <strong class="estimate-bar-total num" id="estimate-total">Ориентир: 0 ₽</strong>
-      </div>
-      <div class="estimate-bar-actions">
-        <button class="btn btn-primary btn-sm" type="button" id="estimate-go-form">
-          Передать смету в заявку
-        </button>
-        <button class="btn btn-ghost-light btn-sm" type="button" id="estimate-clear">
-          Очистить
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Скрипты подключаем на Шаге 2 -->
-  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
