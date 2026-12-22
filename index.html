@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Бурение скважин на воду в Липецке и области — Буровые технологии</title>
   <meta name="description" content="Инженерно-геологический расчёт и бурение песчаных и артезианских скважин в Липецке и Липецкой области. Собственная техника, оплата по фактической глубине, бесплатный выезд инженера.">
-  <meta name="theme-color" content="#F2EFE8">
+  <meta name="theme-color" content="#F3F8FA">
 
-  <!-- Современная редакционная пара: Manrope + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -50,16 +49,16 @@
 <body>
   <a class="skip-link" href="#main-content">Перейти к разрезу</a>
 
-  <!-- ================= ШАПКА: ОДНА ТОНКАЯ ПОЛОСА + ЖИВАЯ ОТМЕТКА ГЛУБИНЫ ================= -->
+  <!-- ================= ШАПКА: КОМПАКТНАЯ ПОЛОСА + ДАТЧИК ГЛУБИНЫ ================= -->
   <header class="site-header" id="top">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Буровые технологии — на главную">
         <svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-          <rect x="1" y="1" width="26" height="26" rx="3" fill="#EAE5DA" stroke="#1C2321" stroke-width="1.2"/>
-          <line x1="14" y1="4" x2="14" y2="20" stroke="#1C2321" stroke-width="1.8"/>
-          <line x1="10" y1="4" x2="18" y2="4" stroke="#1C2321" stroke-width="1.8"/>
+          <rect x="1" y="1" width="26" height="26" rx="4" fill="#E6EFF4" stroke="#0B6E75" stroke-width="1.2"/>
+          <line x1="14" y1="4" x2="14" y2="19" stroke="#162328" stroke-width="1.8"/>
+          <line x1="10" y1="4" x2="18" y2="4" stroke="#162328" stroke-width="1.8"/>
           <path d="M5 19.5 Q9.5 17.5 14 19.5 T23 19.5" fill="none" stroke="#0B6E75" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M6 23 Q10 21.5 14 23 T22 23" fill="none" stroke="#084F55" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+          <path d="M6 23 Q10 21.5 14 23 T22 23" fill="none" stroke="#084F55" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
         </svg>
         <span class="brand-text">
           <strong class="brand-name">Буровые технологии</strong>
@@ -67,7 +66,6 @@
         </span>
       </a>
 
-      <!-- Индикатор погружения встроен в шапку, не съедая высоту экрана -->
       <div class="header-telemetry mono" aria-live="polite">
         <span class="telemetry-dot" aria-hidden="true"></span>
         <strong id="telemetry-depth">00.0 м</strong>
@@ -96,12 +94,10 @@
       </div>
     </div>
 
-    <!-- Прогресс-линия глубины по нижней кромке шапки -->
     <div class="header-progress" aria-hidden="true">
       <span class="header-progress-fill" id="telemetry-fill"></span>
     </div>
 
-    <!-- Мобильное меню -->
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <div class="drawer-inner">
         <nav class="drawer-links" aria-label="Мобильная навигация">
@@ -122,28 +118,8 @@
 
     <!-- ================= HERO: АСИММЕТРИЧНЫЙ ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ ================= -->
     <section class="hero" id="strata-hero" aria-labelledby="hero-title">
-      <!-- Декоративная топографическая подложка: плавно заходит под левый текст на всю ширину -->
-      <svg class="hero-backdrop" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="bg-fade-left" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#F2EFE8" stop-opacity="0.96"/>
-            <stop offset="44%" stop-color="#F2EFE8" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#F2EFE8" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <!-- Мягкие продолжения слоёв грунта на всю ширину экрана -->
-        <path d="M0 156 Q340 120 720 152 T1440 132 L1440 310 Q1060 330 700 302 T0 324 Z" fill="#D8C3A0" opacity="0.18"/>
-        <path d="M0 324 Q360 296 720 318 T1440 298 L1440 490 Q1060 510 700 484 T0 500 Z" fill="#B56E45" opacity="0.11"/>
-        <path d="M0 500 Q380 480 740 496 T1440 482 L1440 760 L0 760 Z" fill="#0B6E75" opacity="0.09"/>
-        <!-- Тонкие топографические изолинии -->
-        <path d="M-40 110 C220 70, 420 150, 740 105 C1020 65, 1220 120, 1480 86" fill="none" stroke="#C9C1B2" stroke-width="1" opacity="0.55"/>
-        <path d="M-40 280 C260 245, 480 315, 790 272 C1060 235, 1260 285, 1480 255" fill="none" stroke="#C9C1B2" stroke-width="1" opacity="0.45"/>
-        <path d="M-40 468 C240 440, 500 498, 820 460 C1080 430, 1260 475, 1480 448" fill="none" stroke="#0B6E75" stroke-width="1" opacity="0.22"/>
-        <rect width="1440" height="760" fill="url(#bg-fade-left)"/>
-      </svg>
-
       <div class="hero-shell">
-        <!-- ЛЕВАЯ КОЛОНКА: типографика + CTA + компактная приборная панель полевого замера -->
+        <!-- ЛЕВАЯ КОЛОНКА: заголовок + CTA + приборная панель замера -->
         <div class="hero-left">
           <div class="hero-meta mono">
             <span class="meta-tag">ГЕОЛОГИЯ ЛИПЕЦКОЙ ОБЛАСТИ</span>
@@ -161,7 +137,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn-primary" href="#field-request">Вызвать инженера бесплатно</a>
+            <a class="btn-primary" href="#field-request">Рассчитать глубину и смету</a>
             <a class="btn-secondary mono" href="tel:+74742397868" data-ym-goal="phone_click">
               +7 4742 39-78-68
             </a>
@@ -223,13 +199,14 @@
           </div>
 
           <div class="trust-strip mono">
-            <span><strong>900+</strong> скважин</span>
-            <span><strong>0 ₽</strong> выезд и разметка</span>
-            <span><strong>до 5 лет</strong> гарантия</span>
+            <span><strong>900+</strong> объектов</span>
+            <span><strong>4,9</strong> рейтинг</span>
+            <span><strong>0 ₽</strong> выезд</span>
+            <span><strong>5/3 года</strong> гарантия</span>
           </div>
         </div>
 
-        <!-- ПРАВАЯ КОЛОНКА: ЧИСТЫЙ ЖИВОЙ SVG-РАЗРЕЗ (100% ВИДИМ, БЕЗ НАЛОЖЕНИЙ) -->
+        <!-- ПРАВАЯ КОЛОНКА: ОБЪЁМНЫЙ ИНТЕРАКТИВНЫЙ SVG-РАЗРЕЗ С БУРОВОЙ (СИНЯЯ КАБИНА, БЕЗ ЛУП) -->
         <div class="hero-right" id="strata-stage" data-mode="artesian">
           <div class="strata-caption mono">
             <span id="svg-district-title">ЛИПЕЦКИЙ РАЙОН</span>
@@ -240,210 +217,389 @@
             <svg
               id="geo-section"
               class="geo-svg"
-              viewBox="0 0 680 540"
+              viewBox="0 0 680 480"
               role="img"
-              aria-label="Геологический разрез Липецкой области от 0 до 85 метров с обсадной трубой"
+              aria-label="Интерактивный геологический разрез Липецкой области от 0 до 85 метров с буровой установкой с синей кабиной"
             >
               <defs>
-                <!-- Мягкие градиенты пород -->
-                <linearGradient id="grad-soil" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#EDE8DD"/>
-                  <stop offset="100%" stop-color="#E2DACB"/>
+                <!-- Небо над поверхностью -->
+                <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D7E9F2"/>
+                  <stop offset="62%" stop-color="#EAF3F7"/>
+                  <stop offset="100%" stop-color="#F4F8FA"/>
                 </linearGradient>
 
-                <linearGradient id="grad-sand" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#E5D5B9"/>
-                  <stop offset="100%" stop-color="#D8C3A0"/>
+                <!-- Синяя кабина буровой установки -->
+                <linearGradient id="cab-blue" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2874A6"/>
+                  <stop offset="55%" stop-color="#1B5680"/>
+                  <stop offset="100%" stop-color="#123C5B"/>
                 </linearGradient>
 
-                <linearGradient id="grad-clay" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#CBA184"/>
-                  <stop offset="100%" stop-color="#BC8663"/>
+                <!-- Металл мачты буровой -->
+                <linearGradient id="mast-steel" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#D79E1E"/>
+                  <stop offset="50%" stop-color="#F0BA36"/>
+                  <stop offset="100%" stop-color="#B98212"/>
                 </linearGradient>
 
-                <linearGradient id="grad-limestone" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#DFE6E4"/>
-                  <stop offset="100%" stop-color="#CBD9D8"/>
+                <!-- Объёмные градиенты пород -->
+                <linearGradient id="g-soil" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5B4634"/>
+                  <stop offset="22%" stop-color="#7E6247"/>
+                  <stop offset="100%" stop-color="#9A7C5E"/>
                 </linearGradient>
 
-                <!-- Глубокое свечение активного водоноса -->
-                <linearGradient id="grad-aquifer" x1="0" y1="0" x2="1" y2="0">
+                <linearGradient id="g-sand" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DFCAA6"/>
+                  <stop offset="55%" stop-color="#D2B68C"/>
+                  <stop offset="100%" stop-color="#C2A071"/>
+                </linearGradient>
+
+                <linearGradient id="g-clay" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#B9734B"/>
+                  <stop offset="55%" stop-color="#A55E39"/>
+                  <stop offset="100%" stop-color="#8A4B2B"/>
+                </linearGradient>
+
+                <linearGradient id="g-limestone" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5A727B"/>
+                  <stop offset="48%" stop-color="#3E5965"/>
+                  <stop offset="100%" stop-color="#223E4B"/>
+                </linearGradient>
+
+                <!-- Свечение активного водоносного горизонта -->
+                <linearGradient id="g-aquifer-sand" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stop-color="#0B6E75" stop-opacity="0.16"/>
-                  <stop offset="55%" stop-color="#0B6E75" stop-opacity="0.34"/>
-                  <stop offset="100%" stop-color="#084F55" stop-opacity="0.22"/>
+                  <stop offset="68%" stop-color="#1299A3" stop-opacity="0.44"/>
+                  <stop offset="100%" stop-color="#0B6E75" stop-opacity="0.24"/>
                 </linearGradient>
 
-                <!-- Тонкие инженерные текстуры (деликатные, без «кирпичей из 2000-х») -->
-                <pattern id="tex-soil" width="32" height="20" patternUnits="userSpaceOnUse">
-                  <path d="M2 7 H11 M18 15 H28" stroke="#7A7265" stroke-width="0.9" opacity="0.28" stroke-linecap="round"/>
-                  <circle cx="24" cy="5" r="0.8" fill="#7A7265" opacity="0.28"/>
+                <linearGradient id="g-aquifer-lime" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0B6E75" stop-opacity="0.22"/>
+                  <stop offset="68%" stop-color="#17B5C0" stop-opacity="0.54"/>
+                  <stop offset="100%" stop-color="#0B6E75" stop-opacity="0.34"/>
+                </linearGradient>
+
+                <!-- Объёмная металлическая/нПВХ колонна -->
+                <linearGradient id="pipe-shell" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#D4E2E8"/>
+                  <stop offset="45%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#9EB4BE"/>
+                </linearGradient>
+
+                <linearGradient id="pipe-water" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#084F55"/>
+                  <stop offset="50%" stop-color="#1CC2CE"/>
+                  <stop offset="100%" stop-color="#0B6E75"/>
+                </linearGradient>
+
+                <!-- Фактура почвы и корней -->
+                <pattern id="pat-soil" width="44" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="8" cy="14" r="1.4" fill="#3B2B1E" opacity="0.35"/>
+                  <circle cx="24" cy="8" r="1.8" fill="#4A3625" opacity="0.28"/>
+                  <circle cx="36" cy="18" r="1.1" fill="#3B2B1E" opacity="0.3"/>
+                  <path d="M4 20 Q12 17 20 20 M28 12 Q35 10 42 13" fill="none" stroke="#3B2B1E" stroke-width="0.8" opacity="0.24"/>
                 </pattern>
 
-                <pattern id="tex-sand" width="18" height="18" patternUnits="userSpaceOnUse">
-                  <circle cx="3" cy="4" r="0.85" fill="#7B623D" opacity="0.35"/>
-                  <circle cx="11" cy="7" r="0.65" fill="#7B623D" opacity="0.3"/>
-                  <circle cx="6" cy="14" r="0.75" fill="#7B623D" opacity="0.32"/>
-                  <circle cx="15" cy="13" r="0.6" fill="#7B623D" opacity="0.25"/>
+                <!-- Фактура песка и мелкого гравия -->
+                <pattern id="pat-sand" width="28" height="20" patternUnits="userSpaceOnUse">
+                  <circle cx="4" cy="5" r="1.1" fill="#7D5D34" opacity="0.4"/>
+                  <circle cx="13" cy="9" r="0.8" fill="#6E512C" opacity="0.36"/>
+                  <circle cx="22" cy="4" r="1.3" fill="#8C6C42" opacity="0.35"/>
+                  <circle cx="8" cy="15" r="0.9" fill="#5E4322" opacity="0.32"/>
+                  <circle cx="19" cy="16" r="1.4" fill="#7D5D34" opacity="0.32"/>
+                  <ellipse cx="25" cy="13" rx="2.2" ry="1.1" fill="#EFE2CB" opacity="0.35"/>
                 </pattern>
 
-                <pattern id="tex-clay" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-                  <line x1="0" y1="0" x2="0" y2="14" stroke="#7F4626" stroke-width="0.9" opacity="0.24"/>
-                  <line x1="7" y1="2" x2="7" y2="10" stroke="#7F4626" stroke-width="0.7" opacity="0.18"/>
+                <!-- Фактура плотной водоупорной глины -->
+                <pattern id="pat-clay" width="26" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+                  <line x1="0" y1="4" x2="26" y2="4" stroke="#5E2F17" stroke-width="1" opacity="0.26"/>
+                  <line x1="0" y1="11" x2="26" y2="11" stroke="#E4AC89" stroke-width="0.8" opacity="0.22"/>
+                  <path d="M4 7 H14 M17 14 H25" stroke="#5E2F17" stroke-width="0.9" opacity="0.2"/>
                 </pattern>
 
-                <pattern id="tex-limestone" width="64" height="22" patternUnits="userSpaceOnUse">
-                  <line x1="0" y1="11" x2="64" y2="11" stroke="#4D6869" stroke-width="0.75" opacity="0.22"/>
-                  <line x1="0" y1="22" x2="64" y2="22" stroke="#4D6869" stroke-width="0.75" opacity="0.22"/>
-                  <line x1="20" y1="0" x2="20" y2="11" stroke="#4D6869" stroke-width="0.75" opacity="0.16"/>
-                  <line x1="48" y1="11" x2="48" y2="22" stroke="#4D6869" stroke-width="0.75" opacity="0.16"/>
+                <!-- Фактура трещиноватого известняка (природные сколы, не кирпичи) -->
+                <pattern id="pat-lime" width="84" height="44" patternUnits="userSpaceOnUse">
+                  <path d="M0 14 L22 11 L46 17 L70 12 L84 15" fill="none" stroke="#9EC0CC" stroke-width="0.8" opacity="0.28"/>
+                  <path d="M0 32 L18 35 L42 29 L64 34 L84 31" fill="none" stroke="#152B36" stroke-width="1.1" opacity="0.35"/>
+                  <path d="M22 11 L18 35 M46 17 L42 29 M70 12 L64 34" fill="none" stroke="#152B36" stroke-width="0.9" opacity="0.32"/>
+                  <polygon points="22,11 46,17 42,29 18,35" fill="#7EA1AE" opacity="0.1"/>
+                  <polygon points="46,17 70,12 64,34 42,29" fill="#132934" opacity="0.14"/>
                 </pattern>
 
-                <pattern id="tex-filter" width="8" height="5" patternUnits="userSpaceOnUse">
-                  <rect width="8" height="5" fill="#084F55"/>
-                  <line x1="1.5" y1="2.5" x2="6.5" y2="2.5" stroke="#F2EFE8" stroke-width="1"/>
+                <!-- Перфорация фильтра колонны -->
+                <pattern id="pat-screen" width="10" height="5" patternUnits="userSpaceOnUse">
+                  <rect width="10" height="5" fill="#084F55"/>
+                  <line x1="1.5" y1="2.5" x2="8.5" y2="2.5" stroke="#8CEAF0" stroke-width="1.2"/>
                 </pattern>
               </defs>
 
-              <!-- Зона поверхности земли (выше 0 м) -->
-              <rect x="0" y="0" width="680" height="56" fill="#F2EFE8"/>
-              <path d="M56 56 Q210 48 370 55 T680 52" fill="none" stroke="#1C2321" stroke-width="1.6"/>
-              <text x="76" y="34" class="svg-surface-tag">УРОВЕНЬ УЧАСТКА · 0.0 М</text>
+              <!-- ================= НЕБО, ГОРИЗОНТ И БУРОВАЯ (СИНЯЯ КАБИНА) ================= -->
+              <rect x="54" y="0" width="626" height="122" fill="url(#sky-grad)"/>
 
-              <!-- СЛОЙ 1: 0–15 м Почва, суглинок, верховодка -->
-              <g class="geo-layer" id="layer-soil" data-parallax="0.05">
-                <path d="M56 56 Q210 48 370 55 T680 52 L680 148 Q490 156 320 145 T56 148 Z" fill="url(#grad-soil)"/>
-                <path d="M56 56 Q210 48 370 55 T680 52 L680 148 Q490 156 320 145 T56 148 Z" fill="url(#tex-soil)"/>
-                <path d="M56 148 Q200 142 320 145 T680 148" fill="none" stroke="#C9C1B2" stroke-width="1"/>
-                <text x="76" y="96" class="svg-layer-title">Почва, суглинок, глина</text>
-                <text x="76" y="114" class="svg-layer-sub">0–15 м · верховодка, отсекается колонной</text>
+              <!-- Мягкий силуэт лесополосы на дальнем плане -->
+              <path
+                d="M54 118 L54 102 Q76 88 96 99 Q116 84 138 96 Q158 86 180 99 Q204 88 228 102 L228 118 Z
+                   M524 118 L524 103 Q548 86 574 98 Q598 82 624 96 Q650 86 680 99 L680 118 Z"
+                fill="#AEC5CE"
+                opacity="0.45"
+              />
+
+              <!-- Буровая установка (синяя кабина + жёлтая мачта) над осью скважины x = 472 -->
+              <g class="rig-illustration" aria-hidden="true">
+                <!-- Тень машины на земле -->
+                <ellipse cx="372" cy="118" rx="142" ry="4.5" fill="#2A241E" opacity="0.28"/>
+
+                <!-- Жёлтая решётчатая мачта над точкой бурения x=472 -->
+                <g>
+                  <rect x="459" y="10" width="4.5" height="106" fill="url(#mast-steel)"/>
+                  <rect x="480.5" y="10" width="4.5" height="106" fill="url(#mast-steel)"/>
+                  <rect x="457" y="8" width="30" height="5" rx="1" fill="#2C3A42"/>
+                  <!-- Перекрёстные раскосы мачты -->
+                  <path
+                    d="M463 18 L481 30 M481 18 L463 30
+                       M463 32 L481 44 M481 32 L463 44
+                       M463 46 L481 58 M481 46 L463 58
+                       M463 60 L481 72 M481 60 L463 72
+                       M463 74 L481 86 M481 74 L463 86
+                       M463 88 L481 100 M481 88 L463 100"
+                    stroke="#B98212"
+                    stroke-width="1.3"
+                  />
+                  <!-- Силовой вращатель и буровая штанга -->
+                  <rect x="466" y="48" width="12" height="22" rx="1.5" fill="#1F2D34"/>
+                  <rect x="469.5" y="14" width="5" height="104" fill="#7D939E"/>
+                  <!-- Гидрошланги от кузова к мачте -->
+                  <path d="M438 78 C448 54, 456 54, 466 58" fill="none" stroke="#1E2B31" stroke-width="2"/>
+                  <path d="M442 84 C452 66, 458 66, 466 66" fill="none" stroke="#1E2B31" stroke-width="1.6"/>
+                </g>
+
+                <!-- Гидравлические лапы-аутригеры на подкладках -->
+                <rect x="444" y="96" width="6" height="20" fill="#2F3F47"/>
+                <rect x="440" y="114" width="14" height="4" fill="#473626"/>
+                <rect x="494" y="96" width="6" height="20" fill="#2F3F47"/>
+                <rect x="490" y="114" width="14" height="4" fill="#473626"/>
+
+                <!-- Рама и силовой отсек буровой -->
+                <rect x="252" y="94" width="212" height="9" rx="1.5" fill="#233138"/>
+                <rect x="316" y="64" width="134" height="30" rx="2" fill="#2D414C"/>
+                <rect x="322" y="69" width="58" height="20" rx="1" fill="#3B5360" stroke="#1D2B33" stroke-width="1"/>
+                <!-- Вентиляционные жалюзи компрессора -->
+                <path d="M328 74 H374 M328 78 H374 M328 82 H374 M328 86 H374" stroke="#1A262D" stroke-width="1.1"/>
+                <!-- Фирменная жёлтая полоса на установке -->
+                <rect x="386" y="69" width="58" height="20" rx="1" fill="#D79E1E"/>
+                <rect x="392" y="74" width="46" height="4" fill="#1F2D34" opacity="0.75"/>
+                <!-- Кассета с буровыми штангами -->
+                <rect x="318" y="57" width="126" height="6" rx="1" fill="#5E737E"/>
+
+                <!-- СИНЯЯ КАБИНА ГРУЗОВИКА -->
+                <g>
+                  <path
+                    d="M254 94 L254 67 Q254 58 263 56 L306 56 L306 94 Z"
+                    fill="url(#cab-blue)"
+                    stroke="#0F3049"
+                    stroke-width="1.2"
+                  />
+                  <!-- Лобовое и боковое стекло -->
+                  <path d="M258 72 L262 61 L276 61 L276 72 Z" fill="#C4DFEC" opacity="0.9"/>
+                  <rect x="280" y="61" width="21" height="12" rx="1" fill="#B2D4E4" opacity="0.88"/>
+                  <!-- Дверной стык, ручка, бампер и фара -->
+                  <line x1="278" y1="60" x2="278" y2="93" stroke="#0F3049" stroke-width="0.9"/>
+                  <rect x="295" y="77" width="5" height="2" fill="#E6EFF4"/>
+                  <rect x="249" y="88" width="14" height="7" rx="1" fill="#1E2B31"/>
+                  <rect x="251" y="83" width="4" height="4" rx="0.5" fill="#F2F8FA"/>
+                  <!-- Зеркало -->
+                  <rect x="250" y="65" width="3" height="8" rx="0.5" fill="#1E2B31"/>
+                </g>
+
+                <!-- Полноприводные колёса -->
+                <g>
+                  <circle cx="277" cy="106" r="12" fill="#1B2429"/>
+                  <circle cx="277" cy="106" r="6.2" fill="#7D919C"/>
+                  <circle cx="277" cy="106" r="2.2" fill="#1B2429"/>
+
+                  <circle cx="378" cy="106" r="12" fill="#1B2429"/>
+                  <circle cx="378" cy="106" r="6.2" fill="#7D919C"/>
+                  <circle cx="378" cy="106" r="2.2" fill="#1B2429"/>
+
+                  <circle cx="406" cy="106" r="12" fill="#1B2429"/>
+                  <circle cx="406" cy="106" r="6.2" fill="#7D919C"/>
+                  <circle cx="406" cy="106" r="2.2" fill="#1B2429"/>
+                </g>
+              </g>
+
+              <!-- Линия поверхности участка (0 м) -->
+              <path d="M54 118 Q210 113 380 118 T680 116" fill="none" stroke="#455B34" stroke-width="3.5"/>
+              <text x="68" y="30" class="svg-surface-tag">УРОВЕНЬ УЧАСТКА · 0.0 М</text>
+
+              <!-- ================= 4 ОБЪЁМНЫХ ГЕОЛОГИЧЕСКИХ СЛОЯ ================= -->
+
+              <!-- СЛОЙ 1: 0–15 м Почва, суглинок, глина -->
+              <g class="geo-layer" id="layer-soil" data-parallax="0.04">
+                <path d="M54 118 Q210 113 380 118 T680 116 L680 198 Q490 205 320 195 T54 198 Z" fill="url(#g-soil)"/>
+                <path d="M54 118 Q210 113 380 118 T680 116 L680 198 Q490 205 320 195 T54 198 Z" fill="url(#pat-soil)"/>
+                <path d="M54 198 Q200 192 320 195 T680 198" fill="none" stroke="#4F3B29" stroke-opacity="0.45" stroke-width="1.2"/>
+
+                <g class="layer-plate">
+                  <rect x="66" y="130" width="298" height="40" rx="3" fill="#F4F9FB" fill-opacity="0.9"/>
+                  <rect x="66" y="130" width="3" height="40" rx="1" fill="#7E6247"/>
+                  <text x="78" y="147" class="svg-layer-title">0–15 м · Почва, суглинок, глина</text>
+                  <text x="78" y="162" class="svg-layer-sub">Верховодка · отсекается обсадной трубой</text>
+                </g>
               </g>
 
               <!-- СЛОЙ 2: 15–35 м Песчаный горизонт -->
-              <g class="geo-layer" id="layer-sand" data-parallax="0.10">
-                <path d="M56 148 Q200 142 320 145 T680 148 L680 266 Q490 274 330 262 T56 266 Z" fill="url(#grad-sand)"/>
-                <path d="M56 148 Q200 142 320 145 T680 148 L680 266 Q490 274 330 262 T56 266 Z" fill="url(#tex-sand)"/>
-                <path class="aquifer-glow" d="M56 148 Q200 142 320 145 T680 148 L680 266 Q490 274 330 262 T56 266 Z" fill="url(#grad-aquifer)"/>
+              <g class="geo-layer" id="layer-sand" data-parallax="0.08">
+                <path d="M54 198 Q200 192 320 195 T680 198 L680 288 Q490 296 330 284 T54 288 Z" fill="url(#g-sand)"/>
+                <path d="M54 198 Q200 192 320 195 T680 198 L680 288 Q490 296 330 284 T54 288 Z" fill="url(#pat-sand)"/>
+                <path class="aquifer-glow" d="M54 198 Q200 192 320 195 T680 198 L680 288 Q490 296 330 284 T54 288 Z" fill="url(#g-aquifer-sand)"/>
 
-                <!-- Плавные линии движения воды в песке -->
+                <!-- Волны течения строго в нижней полосе слоя (y=264, 277) — НЕ пересекают подпись -->
                 <g class="water-flow">
-                  <path d="M62 198 Q180 190 300 198 T540 198 T676 198" class="flow-line"/>
-                  <path d="M62 224 Q195 216 330 224 T580 224 T676 224" class="flow-line flow-line-slow"/>
-                  <path d="M62 246 Q170 240 290 246 T530 246 T676 246" class="flow-line"/>
+                  <path d="M62 264 Q180 258 300 264 T540 264 T676 264" class="flow-line"/>
+                  <path d="M62 277 Q200 272 340 277 T600 277 T676 277" class="flow-line flow-line-slow"/>
                 </g>
 
-                <path d="M56 266 Q200 260 330 262 T680 266" fill="none" stroke="#B56E45" stroke-opacity="0.35" stroke-width="1"/>
-                <text x="76" y="186" class="svg-layer-title">Песчаный горизонт</text>
-                <text x="76" y="204" class="svg-layer-sub" id="svg-sand-sub">18–32 м · дебит 0,8–1,5 м³/ч · дача / малый дом</text>
+                <!-- Стрелки притока в скважину при активном песке -->
+                <g class="inflow-arrows">
+                  <path d="M432 246 H456 M451 241 L457 246 L451 251" fill="none" stroke="#8CEAF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M512 246 H488 M493 241 L487 246 L493 251" fill="none" stroke="#8CEAF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <path d="M54 288 Q200 282 330 284 T680 288" fill="none" stroke="#8A4B2B" stroke-opacity="0.45" stroke-width="1.2"/>
+
+                <g class="layer-plate">
+                  <rect x="66" y="208" width="298" height="40" rx="3" fill="#F4F9FB" fill-opacity="0.92"/>
+                  <rect x="66" y="208" width="3" height="40" rx="1" fill="#C29B61"/>
+                  <text x="78" y="225" class="svg-layer-title">15–35 м · Песчаный горизонт</text>
+                  <text x="78" y="240" class="svg-layer-sub" id="svg-sand-sub">18–32 м · дебит 0,8–1,5 м³/ч · дача / малый дом</text>
+                </g>
               </g>
 
               <!-- СЛОЙ 3: 35–55 м Водоупорная глина -->
-              <g class="geo-layer" id="layer-clay" data-parallax="0.14">
-                <path d="M56 266 Q200 260 330 262 T680 266 L680 384 Q490 392 330 381 T56 384 Z" fill="url(#grad-clay)" fill-opacity="0.58"/>
-                <path d="M56 266 Q200 260 330 262 T680 266 L680 384 Q490 392 330 381 T56 384 Z" fill="url(#tex-clay)"/>
-                <path d="M56 384 Q200 378 330 381 T680 384" fill="none" stroke="#0B6E75" stroke-opacity="0.35" stroke-width="1"/>
-                <text x="76" y="318" class="svg-layer-title">Водоупорная глина</text>
-                <text x="76" y="336" class="svg-layer-sub">35–55 м · природный экран от поверхностных вод</text>
+              <g class="geo-layer" id="layer-clay" data-parallax="0.11">
+                <path d="M54 288 Q200 282 330 284 T680 288 L680 372 Q490 380 330 369 T54 372 Z" fill="url(#g-clay)"/>
+                <path d="M54 288 Q200 282 330 284 T680 288 L680 372 Q490 380 330 369 T54 372 Z" fill="url(#pat-clay)"/>
+                <path d="M54 372 Q200 366 330 369 T680 372" fill="none" stroke="#1E3642" stroke-opacity="0.5" stroke-width="1.2"/>
+
+                <g class="layer-plate">
+                  <rect x="66" y="304" width="298" height="40" rx="3" fill="#F4F9FB" fill-opacity="0.92"/>
+                  <rect x="66" y="304" width="3" height="40" rx="1" fill="#B56E45"/>
+                  <text x="78" y="321" class="svg-layer-title">35–55 м · Водоупорная глина</text>
+                  <text x="78" y="336" class="svg-layer-sub">Природный барьер от поверхностных вод</text>
+                </g>
               </g>
 
               <!-- СЛОЙ 4: 55–85 м Водоносный известняк -->
-              <g class="geo-layer is-active" id="layer-limestone" data-parallax="0.18">
-                <path d="M56 384 Q200 378 330 381 T680 384 L680 540 L56 540 Z" fill="url(#grad-limestone)"/>
-                <path d="M56 384 Q200 378 330 381 T680 384 L680 540 L56 540 Z" fill="url(#tex-limestone)"/>
-                <path class="aquifer-glow" d="M56 384 Q200 378 330 381 T680 384 L680 540 L56 540 Z" fill="url(#grad-aquifer)"/>
+              <g class="geo-layer is-active" id="layer-limestone" data-parallax="0.14">
+                <path d="M54 372 Q200 366 330 369 T680 372 L680 480 L54 480 Z" fill="url(#g-limestone)"/>
+                <path d="M54 372 Q200 366 330 369 T680 372 L680 480 L54 480 Z" fill="url(#pat-lime)"/>
+                <path class="aquifer-glow" d="M54 372 Q200 366 330 369 T680 372 L680 480 L54 480 Z" fill="url(#g-aquifer-lime)"/>
 
-                <!-- Плавные линии движения воды в известняке -->
+                <!-- Волны напорной воды строго ниже подписи (y=440, 456, 470) -->
                 <g class="water-flow">
-                  <path d="M62 438 Q190 429 318 438 T566 438 T676 438" class="flow-line"/>
-                  <path d="M62 470 Q210 461 355 470 T610 470 T676 470" class="flow-line flow-line-slow"/>
-                  <path d="M62 502 Q180 494 310 502 T560 502 T676 502" class="flow-line"/>
+                  <path d="M62 440 Q190 432 318 440 T566 440 T676 440" class="flow-line flow-line-bright"/>
+                  <path d="M62 456 Q210 449 355 456 T610 456 T676 456" class="flow-line flow-line-slow flow-line-bright"/>
+                  <path d="M62 470 Q180 464 310 470 T560 470 T676 470" class="flow-line flow-line-bright"/>
                 </g>
 
-                <text x="76" y="424" class="svg-layer-title">Водоносный известняк</text>
-                <text x="76" y="442" class="svg-layer-sub" id="svg-artesian-sub">55–85 м · дебит 2,5–4,0 м³/ч · круглогодичный дом</text>
+                <!-- Стрелки притока в артезианский фильтр -->
+                <g class="inflow-arrows">
+                  <path d="M428 424 H454 M449 419 L455 424 L449 429" fill="none" stroke="#8CEAF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M432 442 H454 M449 437 L455 442 L449 447" fill="none" stroke="#8CEAF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M516 424 H490 M495 419 L489 424 L495 429" fill="none" stroke="#8CEAF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M512 442 H490 M495 437 L489 442 L495 447" fill="none" stroke="#8CEAF0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <g class="layer-plate">
+                  <rect x="66" y="384" width="298" height="40" rx="3" fill="#F4F9FB" fill-opacity="0.94"/>
+                  <rect x="66" y="384" width="3" height="40" rx="1" fill="#0B6E75"/>
+                  <text x="78" y="401" class="svg-layer-title">55–85 м · Водоносный известняк</text>
+                  <text x="78" y="416" class="svg-layer-sub" id="svg-artesian-sub">55–85 м · дебит 2,5–4,0 м³/ч · круглый год</text>
+                </g>
               </g>
 
-              <!-- Индикатор глубины при скролле (скользит по разрезу) -->
-              <g id="svg-scroll-cursor" transform="translate(0, 56)">
-                <line x1="56" y1="0" x2="680" y2="0" stroke="#084F55" stroke-width="1" stroke-dasharray="3 4" opacity="0.75"/>
-                <polygon points="56,-3.5 63,0 56,3.5" fill="#084F55"/>
+              <!-- Горизонтальный индикатор глубины при скролле -->
+              <g id="svg-scroll-cursor" transform="translate(0, 118)">
+                <line x1="54" y1="0" x2="680" y2="0" stroke="#8CEAF0" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.9"/>
+                <polygon points="54,-4 62,0 54,4" fill="#0B6E75"/>
               </g>
 
               <!-- ЛЕВАЯ ШКАЛА ГЛУБИН (0 / 15 / 35 / 55 / 85 м) -->
               <g class="svg-ruler" aria-hidden="true">
-                <rect x="0" y="0" width="56" height="540" fill="#F2EFE8"/>
-                <line x1="56" y1="0" x2="56" y2="540" stroke="#C9C1B2" stroke-width="1"/>
+                <rect x="0" y="0" width="54" height="480" fill="#F3F8FA"/>
+                <line x1="54" y1="0" x2="54" y2="480" stroke="#BFD1DA" stroke-width="1.2"/>
 
-                <line x1="44" y1="56" x2="56" y2="56" stroke="#1C2321" stroke-width="1.3"/>
-                <text x="39" y="60" class="svg-scale-text" text-anchor="end">0 м</text>
+                <line x1="42" y1="118" x2="54" y2="118" stroke="#162328" stroke-width="1.4"/>
+                <text x="37" y="122" class="svg-scale-text" text-anchor="end">0 м</text>
 
-                <line x1="44" y1="148" x2="56" y2="148" stroke="#1C2321" stroke-width="1.3"/>
-                <text x="39" y="152" class="svg-scale-text" text-anchor="end">15 м</text>
+                <line x1="42" y1="198" x2="54" y2="198" stroke="#162328" stroke-width="1.4"/>
+                <text x="37" y="202" class="svg-scale-text" text-anchor="end">15 м</text>
 
-                <line x1="44" y1="266" x2="56" y2="266" stroke="#1C2321" stroke-width="1.3"/>
-                <text x="39" y="270" class="svg-scale-text" text-anchor="end">35 м</text>
+                <line x1="42" y1="288" x2="54" y2="288" stroke="#162328" stroke-width="1.4"/>
+                <text x="37" y="292" class="svg-scale-text" text-anchor="end">35 м</text>
 
-                <line x1="44" y1="384" x2="56" y2="384" stroke="#1C2321" stroke-width="1.3"/>
-                <text x="39" y="388" class="svg-scale-text" text-anchor="end">55 м</text>
+                <line x1="42" y1="372" x2="54" y2="372" stroke="#162328" stroke-width="1.4"/>
+                <text x="37" y="376" class="svg-scale-text" text-anchor="end">55 м</text>
 
-                <line x1="44" y1="516" x2="56" y2="516" stroke="#1C2321" stroke-width="1.3"/>
-                <text x="39" y="520" class="svg-scale-text" text-anchor="end">85 м</text>
+                <line x1="42" y1="462" x2="54" y2="462" stroke="#162328" stroke-width="1.4"/>
+                <text x="37" y="466" class="svg-scale-text" text-anchor="end">85 м</text>
 
                 <!-- Промежуточные риски -->
-                <line x1="50" y1="102" x2="56" y2="102" stroke="#C9C1B2" stroke-width="1"/>
-                <line x1="50" y1="207" x2="56" y2="207" stroke="#C9C1B2" stroke-width="1"/>
-                <line x1="50" y1="325" x2="56" y2="325" stroke="#C9C1B2" stroke-width="1"/>
-                <line x1="50" y1="450" x2="56" y2="450" stroke="#C9C1B2" stroke-width="1"/>
+                <line x1="48" y1="158" x2="54" y2="158" stroke="#BFD1DA" stroke-width="1"/>
+                <line x1="48" y1="243" x2="54" y2="243" stroke="#BFD1DA" stroke-width="1"/>
+                <line x1="48" y1="330" x2="54" y2="330" stroke="#BFD1DA" stroke-width="1"/>
+                <line x1="48" y1="417" x2="54" y2="417" stroke="#BFD1DA" stroke-width="1"/>
               </g>
 
-              <!-- ОБСАДНАЯ КОЛОННА И СТВОЛ СКВАЖИНЫ (x = 508, полностью свободная зона) -->
+              <!-- ОБСАДНАЯ КОЛОННА И СТВОЛ СКВАЖИНЫ (x = 472) -->
               <g class="borehole" id="borehole-assembly">
-                <!-- Лаконичный оголовок на отметке 0 м -->
-                <rect x="492" y="42" width="32" height="14" rx="1.5" fill="#1C2321"/>
-                <rect x="498" y="36" width="20" height="6" rx="1" fill="#0B6E75"/>
-                <text x="534" y="47" class="svg-pipe-tag">нПВХ 125 мм</text>
+                <!-- Подпись трубы у устья -->
+                <rect x="506" y="74" width="90" height="20" rx="2" fill="#F4F9FB" fill-opacity="0.92" stroke="#BFD1DA" stroke-width="1"/>
+                <text x="514" y="88" class="svg-pipe-tag">нПВХ 125 мм</text>
 
-                <!-- Наружная труба -->
+                <!-- Наружная стенка обсадной колонны -->
                 <rect
                   id="casing-outer"
                   class="pipe-animated"
-                  x="499"
-                  y="56"
-                  width="18"
-                  height="432"
-                  fill="#FAF8F3"
-                  stroke="#1C2321"
-                  stroke-width="1.6"
+                  x="462"
+                  y="118"
+                  width="20"
+                  height="334"
+                  fill="url(#pipe-shell)"
+                  stroke="#162328"
+                  stroke-width="1.5"
                 />
 
                 <!-- Столб воды внутри колонны -->
                 <rect
                   id="casing-water"
                   class="pipe-animated"
-                  x="503"
-                  y="162"
+                  x="467"
+                  y="204"
                   width="10"
-                  height="324"
-                  fill="#0B6E75"
-                  opacity="0.88"
+                  height="246"
+                  fill="url(#pipe-water)"
                 />
 
                 <!-- Фильтр водоприёмной части -->
                 <rect
                   id="casing-filter"
                   class="pipe-animated"
-                  x="501"
-                  y="432"
-                  width="14"
-                  height="54"
-                  fill="url(#tex-filter)"
+                  x="464.5"
+                  y="404"
+                  width="15"
+                  height="46"
+                  fill="url(#pat-screen)"
                 />
 
-                <!-- Выноска отметки забоя (справа, в свободной зоне 524..672) -->
-                <g id="borehole-callout" class="callout-animated" transform="translate(0, 488)">
-                  <line x1="486" y1="0" x2="526" y2="0" stroke="#084F55" stroke-width="1.4"/>
-                  <circle cx="508" cy="0" r="3" fill="#084F55"/>
-                  <rect x="526" y="-12" width="144" height="24" rx="2" fill="#1C2321"/>
-                  <text id="callout-text" x="534" y="3.5" class="svg-callout-text">55–85 М · ИЗВЕСТНЯК</text>
+                <!-- Выноска отметки забоя (справа, в свободной зоне 494..668) -->
+                <g id="borehole-callout" class="callout-animated" transform="translate(0, 452)">
+                  <line x1="454" y1="0" x2="496" y2="0" stroke="#8CEAF0" stroke-width="1.6"/>
+                  <circle cx="472" cy="0" r="3.2" fill="#8CEAF0" stroke="#084F55" stroke-width="1.2"/>
+                  <rect x="496" y="-12" width="170" height="24" rx="3" fill="#162328"/>
+                  <text id="callout-text" x="505" y="3.5" class="svg-callout-text">55–85 М · ИЗВЕСТНЯК</text>
                 </g>
               </g>
             </svg>
@@ -452,7 +608,7 @@
       </div>
     </section>
 
-    <!-- ================= РЕЕСТР УСЛУГ (МИНИМАЛИСТИЧНЫЙ ИНЖЕНЕРНЫЙ СПИСОК) ================= -->
+    <!-- ================= РЕЕСТР УСЛУГ ================= -->
     <section class="ledger-section" id="works-ledger" aria-labelledby="ledger-title">
       <div class="container">
         <div class="section-head">
@@ -461,7 +617,7 @@
             <h2 class="section-title" id="ledger-title">Реестр инженерных услуг</h2>
           </div>
           <p class="section-note">
-            Ориентировочные расценки для Липецка и области, не являются публичной офертой. Подробные листы услуг в папке <code class="mono">services/</code> подключим следующим шагом.
+            Ориентировочные расценки для Липецка и области, не являются публичной офертой. Подробные страницы услуг в папке <code class="mono">services/</code> подключим следующим этапом. ГНБ — [НУЖНО УТОЧНИТЬ].
           </p>
         </div>
 
@@ -529,14 +685,14 @@
       </div>
     </section>
 
-    <!-- ================= ЗАЯВКА НА БЕСПЛАТНЫЙ ВЫЕЗД ИНЖЕНЕРА (152-ФЗ) ================= -->
+    <!-- ================= ЗАЯВКА НА ПОЛЕВОЙ ЗАМЕР (152-ФЗ) ================= -->
     <section class="request-section" id="field-request" aria-labelledby="request-title">
       <div class="container request-grid">
         <div class="request-info">
           <p class="kicker mono">03 · ВЫЕЗД НА УЧАСТОК · 0 ₽</p>
           <h2 class="section-title" id="request-title">Уточним глубину по вашему адресу</h2>
           <p class="request-lead">
-            Инженер осмотрит подъезд техники, сверит отметки по соседним скважинам и составит понятную смету до начала бурения.
+            Инженер осмотрит подъезд техники, сверит отметки по соседним скважинам и составит понятную смету до начала бурения. Рассрочка 0% и допуск СРО — условия уточняются в договоре.
           </p>
 
           <dl class="contacts-list">
