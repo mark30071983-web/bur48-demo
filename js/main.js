@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Буровые технологии (bur48.ru) — Интерактив концепции «ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ» v2
+   Буровые технологии (bur48.ru) — v3 Интерактив «ГЕОЛОГИЧЕСКИЙ РАЗРЕЗ»
+   Координаты привязаны к SVG viewBox="0 0 680 480" (0 м = 118, 85 м = 462)
    ========================================================================== */
 
 (() => {
@@ -18,20 +19,20 @@
         depth: '18–32 м',
         debit: '0,8–1,5 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 238,
-        waterTopY: 168,
-        filterY: 196,
-        filterH: 38,
+        pipeEndY: 266,
+        waterTopY: 212,
+        filterY: 230,
+        filterH: 34,
         note: 'Липецкий район: песчаный горизонт для сезонного полива и небольшого дома.'
       },
       artesian: {
         depth: '55–85 м',
         debit: '2,5–4,0 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 488,
-        waterTopY: 162,
-        filterY: 432,
-        filterH: 54,
+        pipeEndY: 452,
+        waterTopY: 204,
+        filterY: 404,
+        filterH: 46,
         note: 'Липецкий район: напорный известняк, подходит для круглогодичного дома.'
       }
     },
@@ -41,20 +42,20 @@
         depth: '15–28 м',
         debit: '0,9–1,6 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 224,
-        waterTopY: 162,
-        filterY: 184,
-        filterH: 36,
+        pipeEndY: 254,
+        waterTopY: 206,
+        filterY: 220,
+        filterH: 32,
         note: 'Грязинский район: верхние пески залегают неглубоко, удобны для дачи.'
       },
       artesian: {
         depth: '50–75 м',
         debit: '2,5–3,8 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 468,
-        waterTopY: 156,
-        filterY: 414,
-        filterH: 52,
+        pipeEndY: 438,
+        waterTopY: 198,
+        filterY: 392,
+        filterH: 44,
         note: 'Грязинский район: устойчивый известняковый слой со стабильным уровнем.'
       }
     },
@@ -64,20 +65,20 @@
         depth: '20–35 м',
         debit: '0,7–1,4 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 248,
-        waterTopY: 174,
-        filterY: 206,
-        filterH: 38,
+        pipeEndY: 276,
+        waterTopY: 218,
+        filterY: 240,
+        filterH: 34,
         note: 'Задонский район: глубина песка зависит от рельефа относительно Дона.'
       },
       artesian: {
         depth: '55–82 м',
         debit: '2,2–3,5 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 482,
-        waterTopY: 168,
-        filterY: 428,
-        filterH: 52,
+        pipeEndY: 448,
+        waterTopY: 208,
+        filterY: 402,
+        filterH: 44,
         note: 'Задонский район: трещиноватый известняк, рекомендуется обсадка нПВХ 125 мм.'
       }
     },
@@ -87,20 +88,20 @@
         depth: '20–34 м',
         debit: '0,7–1,3 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 244,
-        waterTopY: 172,
-        filterY: 202,
-        filterH: 38,
+        pipeEndY: 272,
+        waterTopY: 216,
+        filterY: 236,
+        filterH: 34,
         note: 'Елецкий район: песчаные линзы локальны — проверяем по соседним скважинам.'
       },
       artesian: {
         depth: '60–85 м',
         debit: '2,5–4,0 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 498,
-        waterTopY: 172,
-        filterY: 442,
-        filterH: 54,
+        pipeEndY: 458,
+        waterTopY: 212,
+        filterY: 410,
+        filterH: 46,
         note: 'Елецкий район: основной надёжный горизонт для дома — водоносный известняк.'
       }
     },
@@ -110,20 +111,20 @@
         depth: '16–30 м',
         debit: '0,8–1,5 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 232,
-        waterTopY: 164,
-        filterY: 190,
-        filterH: 38,
+        pipeEndY: 262,
+        waterTopY: 210,
+        filterY: 226,
+        filterH: 34,
         note: 'Усманский район: песчаный горизонт распространён на большинстве участков.'
       },
       artesian: {
         depth: '58–84 м',
         debit: '2,4–3,8 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 492,
-        waterTopY: 164,
-        filterY: 436,
-        filterH: 54,
+        pipeEndY: 454,
+        waterTopY: 206,
+        filterY: 406,
+        filterH: 46,
         note: 'Усманский район: глубокий известняк защищён плотным слоем водоупорной глины.'
       }
     },
@@ -133,20 +134,20 @@
         depth: '18–32 м',
         debit: '0,7–1,4 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 238,
-        waterTopY: 168,
-        filterY: 196,
-        filterH: 38,
+        pipeEndY: 266,
+        waterTopY: 214,
+        filterY: 230,
+        filterH: 34,
         note: 'Лебедянский район: верхний горизонт для дачи; на возвышенностях глубже.'
       },
       artesian: {
         depth: '55–80 м',
         debit: '2,5–3,8 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 480,
-        waterTopY: 160,
-        filterY: 426,
-        filterH: 52,
+        pipeEndY: 446,
+        waterTopY: 202,
+        filterY: 400,
+        filterH: 44,
         note: 'Лебедянский район: стабильный дебит в известняке для постоянного проживания.'
       }
     },
@@ -156,20 +157,20 @@
         depth: '15–28 м',
         debit: '0,9–1,6 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 226,
-        waterTopY: 160,
-        filterY: 186,
-        filterH: 36,
+        pipeEndY: 256,
+        waterTopY: 206,
+        filterY: 222,
+        filterH: 32,
         note: 'Добровский район: развитые песчаные отложения, умеренный бюджет бурения.'
       },
       artesian: {
         depth: '52–78 м',
         debit: '2,5–4,0 м³/ч',
         price: 'от 2 800 ₽/м',
-        pipeEndY: 474,
-        waterTopY: 158,
-        filterY: 420,
-        filterH: 52,
+        pipeEndY: 442,
+        waterTopY: 200,
+        filterY: 396,
+        filterH: 44,
         note: 'Добровский район: артезианский горизонт для дома, бани и полива.'
       }
     }
@@ -255,9 +256,9 @@
         : `ИЗВЕСТНЯК · ${cur.depth.toUpperCase()}`;
     }
 
-    const pipeTopY = 56;
+    const pipeTopY = 118;
     const pipeHeight = Math.max(80, cur.pipeEndY - pipeTopY);
-    const waterHeight = Math.max(24, cur.pipeEndY - cur.waterTopY);
+    const waterHeight = Math.max(20, cur.pipeEndY - cur.waterTopY);
 
     if (casingOuter) casingOuter.setAttribute('height', String(pipeHeight));
     if (casingWater) {
@@ -334,7 +335,7 @@
     });
   }
 
-  // Эффект погружения при скролле (0 -> 85 м)
+  // Эффект погружения при скролле (0 -> 85 м; в SVG от y=118 до y=462)
   const telemetryDepth = document.getElementById('telemetry-depth');
   const telemetryLayer = document.getElementById('telemetry-layer');
   const telemetryFill = document.getElementById('telemetry-fill');
@@ -366,15 +367,15 @@
       telemetryFill.style.width = `${(progress * 100).toFixed(1)}%`;
     }
     if (svgScrollCursor) {
-      const y = 56 + progress * (516 - 56);
+      const y = 118 + progress * (462 - 118);
       svgScrollCursor.setAttribute('transform', `translate(0, ${y.toFixed(1)})`);
     }
 
     if (!prefersReducedMotion && parallaxLayers.length) {
-      const clamped = Math.min(window.scrollY, 420);
+      const clamped = Math.min(window.scrollY, 360);
       parallaxLayers.forEach((layer) => {
         const factor = parseFloat(layer.dataset.parallax || '0');
-        layer.style.transform = `translateY(${(clamped * factor * 0.1).toFixed(1)}px)`;
+        layer.style.transform = `translateY(${(clamped * factor * 0.09).toFixed(1)}px)`;
       });
     }
   }
